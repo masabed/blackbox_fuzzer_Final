@@ -1,0 +1,18 @@
+{
+  "call": 48,
+  "tag": "phase3-feedback-massassign-34-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /site/login with unsolicited is_admin=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9067/site/login\nLast request body: {'email': 'x', 'is_admin': True}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>My Yii Application</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"ECPFrcNrzcDH5Ba8DATjIaigp6RwgXZN_C9BXr9Qim1yc6uUszH9qKWNRdg0fosRmZDVzjbeTxuYVyMm_innFA==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w2\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div \nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is a standard Yii login HTML page with CSRF token, not a JSON object creation confirmation. The endpoint appears to be a login form, not an object-creation API. The is_admin field was likely ignored; no mass assignment evidence. CSRF token present suggests POST needs proper form fields and CSRF handling.",
+    "next_value": true,
+    "next_field": {
+      "LoginForm[email]": "x",
+      "LoginForm[is_admin]": true,
+      "_csrf-frontend": "ECPFrcNrzcDH5Ba8DATjIaigp6RwgXZN_C9BXr9Qim1yc6uUszH9qKWNRdg0fosRmZDVzjbeTxuYVyMm_innFA=="
+    },
+    "stop": false
+  },
+  "meta": {}
+}

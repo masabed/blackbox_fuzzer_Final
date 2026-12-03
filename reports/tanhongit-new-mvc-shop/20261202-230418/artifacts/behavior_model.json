@@ -1,0 +1,66 @@
+{
+  "target": "tanhongit-new-mvc-shop",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "An object addressed by id at '/cart/delete/1' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/delete/1",
+        "path": "/cart/delete/1",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "An object addressed by id at '/cart/add/1' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "path": "/cart/add/1",
+        "method": "POST"
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/cart/add/1' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "Creation endpoint '/admin.php' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /admin.php",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "An object addressed by id at '/cart/add/{id}' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/add/{id}",
+        "path": "/cart/add/{id}",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "An object addressed by id at '/admin.php' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /admin.php",
+        "path": "/admin.php",
+        "method": "GET"
+      }
+    }
+  ],
+  "source": "heuristic"
+}

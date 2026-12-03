@@ -1,0 +1,92 @@
+{
+  "call": 1,
+  "tag": "phase0.5-canonicalize",
+  "system": "You are a web-application security analyst. You read a black-box API's observed endpoints and canonicalize each one: assign a semantic ROLE to every path parameter and body field, and classify what the response represents. You never invent endpoints or fields \u2014 you only label the ones given. Roles you may assign: object_id (addresses a specific object), quantity (a count that should stay >= 1), monetary (money that should stay >= 0), privilege_field (role/admin flags a client must not set), or other. Response classes: owner_object (data scoped to one user/owner), collection (a public or multi-owner listing), or other.",
+  "user": "Observed endpoints (templated; {id} already marks a detected object reference):\n- POST /cart/add  body_fields=['id']  params=[]\n- POST /cart/change-quantity  body_fields=['id', 'quantity']  params=[]\n- GET /cart/index  body_fields=[]  params=[]\n- POST /site/login  body_fields=['email']  params=[]\n- GET /  body_fields=[]  params=[]\n- GET /rest/user/whoami  body_fields=[]  params=[]\n- GET /cart/add  body_fields=[]  params=[]\n- GET /profile/index  body_fields=[]  params=[]\n- GET /cart/delete  body_fields=[]  params=['id']\n- GET /cart/checkout  body_fields=[]  params=[]\n- GET /profile/update-address  body_fields=[]  params=[]\n- GET /profile/update-account  body_fields=[]  params=[]\n\nCanonicalize each. Use the exact endpoint keys above as 'endpoint'. Mark has_object_id=true when the path addresses one object, set returns, and give param_roles only for the listed fields/params.",
+  "response": {
+    "signatures": [
+      {
+        "endpoint": "POST /cart/add",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "POST /cart/change-quantity",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id",
+          "quantity": "quantity"
+        }
+      },
+      {
+        "endpoint": "GET /cart/index",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "POST /site/login",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {
+          "email": "other"
+        }
+      },
+      {
+        "endpoint": "GET /",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /rest/user/whoami",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /cart/add",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /profile/index",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /cart/delete",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "GET /cart/checkout",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /profile/update-address",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /profile/update-account",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      }
+    ]
+  },
+  "meta": {}
+}

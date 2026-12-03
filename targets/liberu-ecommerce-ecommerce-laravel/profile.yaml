@@ -1,0 +1,69 @@
+# Target: liberu-ecommerce/ecommerce-laravel (elv-repos BELUGA datapoint).
+# Docker: web container "liberu_ecom_web" (port 9075), MySQL "db".
+# Run:    ./.venv/bin/python run.py --target liberu-ecommerce-ecommerce-laravel --no-llm
+#
+# Laravel + Jetstream/Fortify, cookie session, CSRF-protected web routes.
+#
+# Accounts: both were registered through the app's own public signup
+#         (POST /register, Jetstream form) - nothing was inserted by hand.
+#         Resulting user ids: attacker 3, victim 4.
+# Auth:   POST /login (form: email, password, _token) -> 302 + session cookie.
+#         hints.auth.csrf {} fetches /login first and injects the _token.
+#
+# Cart:   POST /cart/add/{product}  form field `quantity`.
+#           The controller only checks `inventory_count < quantity`, so a
+#           negative quantity passes, and it ADDS to the session line
+#           (`quantity += $quantity`) with no lower bound: -3 yields a
+#           negative line total. Every outcome is a 302 back to /cart, so
+#           accepted and rejected look alike on status alone.
+#         GET /cart renders the Livewire shopping-cart (Subtotal / Total).
+#         There is no HTTP route to empty the session cart, so lines
+#         accumulate across the run.
+#
+# Payment methods (routes/web.php, no auth middleware, no owner check):
+#         POST /payment_methods/store      body user_id, name, details
+#         GET  /payment_methods/edit/{id}  returns the object as JSON
+#         POST /payment_methods/update/{id} body name/details -> updates ANY id
+#         The victim's payment method (id 1, user_id 4) was created through
+#         the app's own POST /payment_methods/store as the victim.
+#         The write goes to /update/{id} (POST only) and is read back from
+#         /edit/{id} (GET), hence a separate read_path.
+name: "liberu-ecommerce-ecommerce-laravel"
+base_url: "http://localhost:9075"
+
+identities:
+  attacker: { email: "fzattacker@example.com", password: "Passw0rd123!", user_id: 3 }
+  victim:   { email: "fzvictim@example.com",   password: "Passw0rd123!", user_id: 4 }
+
+hints:
+  auth:
+    login_path: "/login"
+    method: "POST"
+    body_template: { email: "{email}", password: "{password}" }
+    body_format: "form"
+    session: "cookie"
+    csrf: {}
+
+  flows:
+    order:
+      - name: "add"
+        method: "POST"
+        path: "/cart/add/1"
+        form: true
+        identity: "attacker"
+        mutable_field: "quantity"
+        body:
+          quantity: 1
+      - name: "view_cart"
+        method: "GET"
+        path: "/cart"
+        identity: "attacker"
+        observe: true
+        totals: true
+
+    object_ref_write:
+      - endpoint: "POST /payment_methods/update/{id}"
+        id_source: "victim"
+        object_id: 1
+        write_field: "name"
+        read_path: "/payment_methods/edit/{id}"

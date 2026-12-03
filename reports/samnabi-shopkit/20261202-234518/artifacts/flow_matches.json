@@ -1,0 +1,122 @@
+[
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /shop/cart",
+    "signature": {
+      "method": "POST",
+      "path": "/shop/cart",
+      "param_roles": {
+        "action": "other",
+        "id": "object_id",
+        "uri": "other",
+        "variant": "other",
+        "quantity": "quantity"
+      },
+      "returns": "",
+      "body_fields": [
+        "action",
+        "id",
+        "uri",
+        "variant",
+        "quantity"
+      ],
+      "has_object_id": false,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  },
+  {
+    "pattern_id": "logic_param_mutation",
+    "vuln_class": "logic_param",
+    "oracle": "invariant",
+    "endpoint": "POST /shop/cart",
+    "signature": {
+      "method": "POST",
+      "path": "/shop/cart",
+      "param_roles": {
+        "action": "other",
+        "id": "object_id",
+        "uri": "other",
+        "variant": "other",
+        "quantity": "quantity"
+      },
+      "returns": "",
+      "body_fields": [
+        "action",
+        "id",
+        "uri",
+        "variant",
+        "quantity"
+      ],
+      "has_object_id": false,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A write whose body carries a numeric business field (quantity that should stay >= 1, or monetary that should stay >= 0). Candidate parameter-logic abuse: a valid-typed but semantically abusive value (negative / zero) may pass a naive type check yet break the invariant.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "stateful_total_integrity",
+    "vuln_class": "flow_logic",
+    "oracle": "logic",
+    "endpoint": "POST /shop/cart",
+    "signature": {
+      "method": "POST",
+      "path": "/shop/cart",
+      "param_roles": {
+        "action": "other",
+        "id": "object_id",
+        "uri": "other",
+        "variant": "other",
+        "quantity": "quantity"
+      },
+      "returns": "",
+      "body_fields": [
+        "action",
+        "id",
+        "uri",
+        "variant",
+        "quantity"
+      ],
+      "has_object_id": false,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A write that carries a quantity/monetary field inside a multi-step money flow (cart -> adjust -> checkout), where the SERVER later recomputes an order total. Where logic_param asks \"was the out-of-range value accepted?\", this shape asks the money question: once accepted, does the server-computed total stay arithmetically consistent (total == subtotal + tax + shipping - discount) and non-negative? Driven by a profile `hints.flows.order` recipe that marks one step `mutable_field` and one step `totals: true`; the logic oracle re-runs the honest baseline and the tampered flow live to confirm.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /login",
+    "signature": {
+      "method": "POST",
+      "path": "/login",
+      "param_roles": {
+        "email": "other"
+      },
+      "returns": "",
+      "body_fields": [
+        "email"
+      ],
+      "has_object_id": false,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  }
+]

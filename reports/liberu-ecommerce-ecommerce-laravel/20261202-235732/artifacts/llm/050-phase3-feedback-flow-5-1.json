@@ -1,0 +1,23 @@
+{
+  "call": 50,
+  "tag": "phase3-feedback-flow-5-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Drive the order flow with 'quantity'=-1000; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).\nVuln class: flow_logic\nLast request: GET http://localhost:9075/cart\nLast request body: None\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>LiberuEcommerce</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\">\n    <meta property=\"og:description\" content=\"Your premier ecommerce destination\">\n    <meta proper\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "GET /cart returned a normal 200 HTML page with no evidence the negative quantity was processed; this is just a page load, not an order flow mutation. Need to POST to the cart/add endpoint with the negative quantity and a valid CSRF token to test flow logic.",
+    "next_value": -1000,
+    "next_field": {
+      "method": "POST",
+      "endpoint": "/cart/add",
+      "field": "quantity",
+      "value": -1000,
+      "headers": {
+        "X-CSRF-TOKEN": "rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H"
+      },
+      "note": "Submit negative quantity to add-to-cart; then re-fetch cart to check total == subtotal + tax consistency"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

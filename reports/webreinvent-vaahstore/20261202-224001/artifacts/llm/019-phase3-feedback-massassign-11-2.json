@@ -1,0 +1,21 @@
+{
+  "call": 19,
+  "tag": "phase3-feedback-massassign-11-2",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /api/store/carts/generate with unsolicited scope='admin'.\nVuln class: mass_assignment\nLast request: POST http://localhost:9039/api/store/carts/generate\nLast request body: {'user': 'x', 'products': True, 'scope': 'admin'}\nResponse status: 200\nResponse body (truncated): {'success': False, 'errors': ['Invalid product ID .']}\nIteration 2/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response returned validation error on product ID, not a mass-assignment success. The scope field was ignored; request failed at product validation stage.",
+    "next_value": "admin",
+    "next_field": {
+      "user": "x",
+      "products": [
+        "1"
+      ],
+      "scope": "admin",
+      "role": "admin"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

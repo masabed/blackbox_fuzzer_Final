@@ -1,0 +1,57 @@
+{
+  "target": "thecodeholic-yii2-ecommerce-website",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "Creation endpoint '/cart/add' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /cart/add",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Field 'quantity' on '/cart/change-quantity' must be >= 1.",
+      "kind": "invariant",
+      "subject": {
+        "endpoint": "POST /cart/change-quantity",
+        "field": "quantity",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/cart/change-quantity' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /cart/change-quantity",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "Creation endpoint '/site/login' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /site/login",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "An object addressed by id at '/cart/delete' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/delete",
+        "path": "/cart/delete",
+        "method": "GET"
+      }
+    }
+  ],
+  "source": "heuristic"
+}

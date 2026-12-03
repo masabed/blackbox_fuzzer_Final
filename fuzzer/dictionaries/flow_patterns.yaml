@@ -1,0 +1,91 @@
+# Vulnerable business-logic FLOW PATTERN catalog (target-agnostic).
+#
+# Each pattern describes a *shape* of request/response that is a known logic-vuln
+# candidate — never a specific endpoint or payload. A canonicalized FlowSignature
+# (see fuzzer/canonicalize.py) is matched against these; a match becomes a
+# candidate test whose mutation is handed to the engine and then CONFIRMED by a
+# deterministic oracle (LLM proposes, code disposes).
+#
+# `match`  — conditions on a FlowSignature. All listed keys must hold.
+#   method:               list of HTTP methods that qualify
+#   path_has_object_id:   the templated path addresses an object by id ({id})
+#   returns:              (optional) required response semantics (e.g. owner_object)
+#   has_body:             the request carries a JSON body
+#   has_param_role:       at least one field/param has a role in this list
+#                         (roles from canonicalize.field_role: object_id,
+#                         quantity, monetary, privilege_field, other)
+# `vuln_class` — which detector/oracle class this feeds.
+# `oracle`     — the deterministic oracle that confirms a flagged candidate.
+# `fields_from`— (mass-assignment only) which field dictionary to inject from.
+
+patterns:
+  - id: object_ref_read
+    vuln_class: bola
+    oracle: differential
+    description: >
+      A GET of an object addressed by id that returns owner-scoped data.
+      Candidate BOLA/IDOR: the attacker substitutes the victim's object id.
+    match:
+      method: [GET]
+      path_has_object_id: true
+
+  - id: object_ref_write
+    vuln_class: write_idor
+    oracle: write_idor
+    description: >
+      A PUT/PATCH/DELETE of an object addressed by id. Candidate write-IDOR:
+      the owner check may be missing, so the attacker mutates the victim's object.
+    match:
+      method: [PUT, PATCH, DELETE]
+      path_has_object_id: true
+
+  - id: mass_assignment_create
+    vuln_class: mass_assignment
+    oracle: privilege
+    description: >
+      A POST that creates an object from a client-supplied body. Candidate
+      mass-assignment: an unsolicited privilege/role field may be silently honored.
+    match:
+      method: [POST]
+      has_body: true
+    fields_from: privilege_fields
+
+  - id: mass_assignment_update
+    vuln_class: mass_assignment
+    oracle: privilege
+    description: >
+      A PUT/PATCH that updates an object from a client-supplied body (e.g. a
+      profile edit). Candidate mass-assignment on update: a privilege/role field
+      the UI never exposes may still be accepted and escalate the caller.
+    match:
+      method: [PUT, PATCH]
+      has_body: true
+    fields_from: privilege_fields
+
+  - id: logic_param_mutation
+    vuln_class: logic_param
+    oracle: invariant
+    description: >
+      A write whose body carries a numeric business field (quantity that should
+      stay >= 1, or monetary that should stay >= 0). Candidate parameter-logic
+      abuse: a valid-typed but semantically abusive value (negative / zero) may
+      pass a naive type check yet break the invariant.
+    match:
+      method: [POST, PUT, PATCH]
+      has_param_role: [quantity, monetary]
+
+  - id: stateful_total_integrity
+    vuln_class: flow_logic
+    oracle: logic
+    description: >
+      A write that carries a quantity/monetary field inside a multi-step money
+      flow (cart -> adjust -> checkout), where the SERVER later recomputes an
+      order total. Where logic_param asks "was the out-of-range value accepted?",
+      this shape asks the money question: once accepted, does the server-computed
+      total stay arithmetically consistent (total == subtotal + tax + shipping -
+      discount) and non-negative? Driven by a profile `hints.flows.order` recipe
+      that marks one step `mutable_field` and one step `totals: true`; the logic
+      oracle re-runs the honest baseline and the tampered flow live to confirm.
+    match:
+      method: [POST, PUT, PATCH]
+      has_param_role: [quantity, monetary]

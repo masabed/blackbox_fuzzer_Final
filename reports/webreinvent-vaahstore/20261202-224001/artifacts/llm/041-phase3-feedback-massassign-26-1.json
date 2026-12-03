@@ -1,0 +1,18 @@
+{
+  "call": 41,
+  "tag": "phase3-feedback-massassign-26-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /api/signin with unsolicited scope='admin'.\nVuln class: mass_assignment\nLast request: POST http://localhost:9039/api/signin\nLast request body: {'email': 'x', 'scope': 'admin'}\nResponse status: 200\nResponse body (truncated): {'success': False, 'errors': ['The password field is required.']}\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is a standard validation error requiring the password field; the mass assignment of scope was not confirmed. Need to satisfy validation to observe if scope is honored.",
+    "next_value": "admin",
+    "next_field": {
+      "email": "x@test.com",
+      "password": "Password123!",
+      "scope": "admin"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

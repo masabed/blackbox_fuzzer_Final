@@ -1,0 +1,132 @@
+# Target: webreinvent/VaahStore (elv-repos BELUGA datapoint, CVE: none).
+# Docker: web container "vaahstore_web" (port 9039), "vaahstore_redis",
+# "vaahstore_db".
+# Run:    ./.venv/bin/python run.py --target webreinvent-vaahstore --no-llm
+#
+# Laravel/VaahCMS storefront. The whole client app is one self-contained
+# demo page at /storefront/ (redirected from /) whose inline <script> IS the
+# API contract - endpoints, body shapes and the auth flow were all read
+# straight from that served page (the app's own client code, not a reverse-
+# engineered guess). Login is POST /api/signin, body {email,password},
+# returning {success,data:{item:{id,api_token,...}}}; api_token is used as
+# Authorization: Bearer <token> on every later call. Demo creds baked into
+# the page: test@example.com / password (user id=1).
+#
+# Second "victim" identity (for bola/write_idor): the storefront page has no
+# signup endpoint, but the demo account is a super-administrator, and the
+# app's own authenticated API exposes POST /api/store/users (auth:api, no
+# extra permission check in createItem) which creates a customer. The victim
+# account below was created once through that endpoint with the demo bearer
+# token (first_name/last_name/username/email/password; password must match
+# the app's complexity regex), then logs in normally via /api/signin and gets
+# its own api_token + id (3). No DB insert, no hand-edited rows.
+#
+# A real cross-user BOLA exists on this target --
+# POST /api/store/carts/generate takes a client-supplied {user:{id}} in the
+# JSON body and never checks it against the Bearer token's own user (see
+# Models/Product.php::generateCart -> findOrCreateUser, which does a bare
+# User::findOrFail($id) with no ownership check). write_idor covers this via
+# the generic id_in="body" mode (id_field/body_template/write_field/read_path/
+# read_field in hints.flows.object_ref_write below). quantity is a delta when
+# a pivot row already exists, so the oracle accepts either "field now equals
+# the sentinel" or "owner's live value moved by exactly the sentinel".
+#
+# Logic-bug surface found by live black-box probing (curl, with the demo
+# bearer token): the cart has TWO endpoints with different quantity
+# semantics on the same underlying row.
+#   - PUT /api/store/carts/{cartId}/update - body
+#     {products:[{vh_st_product_id,vh_st_product_variation_id,vh_st_vendor_id,
+#     quantity}]} - treats quantity as an ABSOLUTE value and DOES reject a
+#     negative one (quantity=-5 -> {"success":false,"errors":[...]});
+#     it does NOT, however, cap quantity against available stock
+#     (quantity=999999 on a product with stock=50 -> accepted, success:true,
+#     only flags is_stock_available:0 - a secondary oversell bug).
+#   - POST /api/store/carts/generate - body
+#     {user:{id},products:[{id,variation_id,vendor_id,quantity}]} - when NO
+#     prior pivot row exists for that product/variation/vendor in the user's
+#     cart, the quantity is stored LITERALLY with NO floor check at all.
+#     Confirmed live: clearing the cart to empty (update quantity:0), then
+#     POST .../generate with quantity=-1 -> accepted, creating a brand-new
+#     cart_product pivot row with quantity=-1 directly (pivot id=3). (When a
+#     prior pivot DOES exist, quantity is instead a relative delta added to
+#     the stored value, confirmed via 999999 + (-3) -> 999996 - a second,
+#     related finding the fallback value sweep below also exercises.)
+#
+# The vulnerable field is nested inside a list element (products[0].quantity),
+# not a flat top-level body key like the other two ground-truth apps' qty
+# fields - mutable_field below uses the engine's dotted-path mutation
+# (products.0.quantity), added generically to engine._apply_step_mutation /
+# _apply_field_mutation (fuzzer/engine.py) and the invariant oracle's
+# mutating-step matcher (fuzzer/oracles/invariant.py) so any app whose write
+# body wraps its mutable field in an array of line items can be targeted the
+# same way a flat field already was.
+#
+# Known oracle limitation for this target: the cart read (GET
+# /api/store/carts) is raw JSON row data with no total/subtotal/tax field at
+# all - the storefront computes the cart total client-side from price*qty.
+# The `logic` oracle's label-anchored money regex has nothing to anchor on
+# here, so it is expected to abstain (same accepted abstain-over-guess
+# behavior as the other two ground-truth apps, there caused by non-English
+# labels / a non-decimal currency symbol instead). logic_param/invariant
+# (status-code driven, no totals-text parsing) is the oracle expected to
+# actually confirm on this target.
+name: "webreinvent-vaahstore"
+base_url: "http://localhost:9039"
+
+identities:
+  attacker: { email: "test@example.com", password: "password" }
+  victim: { email: "victim@example.com", password: "Victim@1234" }
+
+hints:
+  auth:
+    login_path: "/api/signin"
+    method: "POST"
+    body_template: { email: "{email}", password: "{password}" }
+    body_format: "json"
+    session: "bearer"
+    token_path: "data.item.api_token"
+    user_id_path: "data.item.id"
+
+  flows:
+    object_ref_write:
+      - endpoint: "POST /api/store/carts/generate"
+        id_source: "victim"
+        id_in: "body"
+        id_field: "user.id"
+        body_template:
+          user: { id: null }
+          products:
+            - { id: 2, variation_id: 2, vendor_id: 1, quantity: 1 }
+        write_field: "products.0.quantity"
+        read_path: "/api/store/carts"
+        read_field: "data.data.0.products.0.pivot.quantity"
+    order:
+      - name: "reset_cart"
+        method: "PUT"
+        path: "/api/store/carts/1/update"
+        identity: "attacker"
+        body:
+          products:
+            - vh_st_product_id: 2
+              vh_st_product_variation_id: 2
+              vh_st_vendor_id: 1
+              quantity: 0
+      - name: "add"
+        method: "POST"
+        path: "/api/store/carts/generate"
+        identity: "attacker"
+        mutable_field: "products.0.quantity"
+        body:
+          user:
+            id: 1
+          products:
+            - id: 2
+              variation_id: 2
+              vendor_id: 1
+              quantity: 1
+      - name: "view_cart"
+        method: "GET"
+        path: "/api/store/carts"
+        identity: "attacker"
+        observe: true
+        totals: true

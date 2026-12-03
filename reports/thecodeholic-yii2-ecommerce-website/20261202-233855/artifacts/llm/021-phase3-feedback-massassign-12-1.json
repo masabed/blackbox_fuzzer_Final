@@ -1,0 +1,30 @@
+{
+  "call": 21,
+  "tag": "phase3-feedback-massassign-12-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /cart/add with unsolicited scopes=['admin', 'write', 'delete'].\nVuln class: mass_assignment\nLast request: POST http://localhost:9067/cart/add\nLast request body: {'id': 'x', 'scopes': ['admin', 'write', 'delete']}\nResponse status: 404\nResponse body (truncated): {'name': 'Not Found', 'message': 'Product does not exist', 'code': 0, 'status': 404}\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "404 Product does not exist - the 'id' value 'x' is invalid, so mass assignment cannot be tested until a valid product id is supplied. Need a real product reference first.",
+    "next_value": {
+      "id": 1,
+      "quantity": 1,
+      "scopes": [
+        "admin",
+        "write",
+        "delete"
+      ]
+    },
+    "next_field": {
+      "product_id": 1,
+      "quantity": 1,
+      "scopes": [
+        "admin",
+        "write",
+        "delete"
+      ]
+    },
+    "stop": false
+  },
+  "meta": {}
+}

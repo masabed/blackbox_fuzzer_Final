@@ -1,0 +1,1585 @@
+[
+  {
+    "id": "bola-1",
+    "vuln_class": "bola",
+    "description": "Cross-user access: attacker reads victim's object at GET /cart/delete/1. object addressed by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/cart/delete/1",
+          "params": [],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": []
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_access",
+      "endpoint": "GET /cart/delete/1",
+      "method": "GET",
+      "path": "/cart/delete/1",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim"
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "bola-3",
+    "vuln_class": "bola",
+    "description": "Cross-user access: attacker reads victim's object at GET /cart/add/{id}. object addressed by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/cart/add/{id}",
+          "params": [],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9100/cart/add/33",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>S\u1eefa t\u01b0\u01a1i milo - Cacao d\u1ea7m th\u01a1m ngon 20000\u0111 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut i\u2026"
+            },
+            {
+              "url": "http://localhost:9100/cart/add/34",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Ch\u00e2n g\u00e0 x\u1ea3 t\u1eafc k\u00e8m n\u01b0\u1edbc x\u1ed1t ch\u1ea5m th\u01a1m ngon - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut i\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_access",
+      "endpoint": "GET /cart/add/{id}",
+      "method": "GET",
+      "path": "/cart/add/{id}",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim"
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "bola-4",
+    "vuln_class": "bola",
+    "description": "Cross-user access: attacker reads victim's object at GET /admin.php. object addressed by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/admin.php",
+          "params": [
+            "controller",
+            "action",
+            "user_id"
+          ],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9100/admin.php",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>Qu\u1ea3n tr\u1ecb h\u1ec7 th\u1ed1ng - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"style\u2026"
+            },
+            {
+              "url": "http://localhost:9100/admin.php?controller=purchase",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>T\u1ea5t c\u1ea3 \u0111\u01a1n h\u00e0ng c\u1ee7a b\u1ea1n</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"stylesheet\" hr\u2026"
+            },
+            {
+              "url": "http://localhost:9100/admin.php?controller=user&action=info&user_id=1042",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>Th\u00f4ng tin c\u00e1 nh\u00e2n</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"stylesheet\" href=\"ad\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_access",
+      "endpoint": "GET /admin.php",
+      "method": "GET",
+      "path": "/admin.php",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim"
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "write-idor-1",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at PUT /cart/delete/1. object modified by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/cart/delete/1",
+          "params": [],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": []
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "PUT /cart/delete/1",
+      "method": "PUT",
+      "path": "/cart/delete/1",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": null,
+      "id_in": "path",
+      "id_field": null,
+      "body_template": null,
+      "body_format": null,
+      "read_path": null,
+      "read_field": null
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "write-idor-2",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at PUT /cart/add/{id}. object modified by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/cart/add/{id}",
+          "params": [],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9100/cart/add/33",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>S\u1eefa t\u01b0\u01a1i milo - Cacao d\u1ea7m th\u01a1m ngon 20000\u0111 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut i\u2026"
+            },
+            {
+              "url": "http://localhost:9100/cart/add/34",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Ch\u00e2n g\u00e0 x\u1ea3 t\u1eafc k\u00e8m n\u01b0\u1edbc x\u1ed1t ch\u1ea5m th\u01a1m ngon - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut i\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "PUT /cart/add/{id}",
+      "method": "PUT",
+      "path": "/cart/add/{id}",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": null,
+      "id_in": "path",
+      "id_field": null,
+      "body_template": null,
+      "body_format": null,
+      "read_path": null,
+      "read_field": null
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "write-idor-3",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at PUT /admin.php. object modified by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/admin.php",
+          "params": [
+            "controller",
+            "action",
+            "user_id"
+          ],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9100/admin.php",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>Qu\u1ea3n tr\u1ecb h\u1ec7 th\u1ed1ng - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"style\u2026"
+            },
+            {
+              "url": "http://localhost:9100/admin.php?controller=purchase",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>T\u1ea5t c\u1ea3 \u0111\u01a1n h\u00e0ng c\u1ee7a b\u1ea1n</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"stylesheet\" hr\u2026"
+            },
+            {
+              "url": "http://localhost:9100/admin.php?controller=user&action=info&user_id=1042",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>Th\u00f4ng tin c\u00e1 nh\u00e2n</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"stylesheet\" href=\"ad\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "PUT /admin.php",
+      "method": "PUT",
+      "path": "/admin.php",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": null,
+      "id_in": "path",
+      "id_field": null,
+      "body_template": null,
+      "body_format": null,
+      "read_path": null,
+      "read_field": null
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "write-idor-4",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at POST /admin.php?controller=user&action=edit. object modified by id; owner check may be missing",
+    "steps": [],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "POST /admin.php?controller=user&action=edit",
+      "method": "POST",
+      "path": "/admin.php?controller=user&action=edit",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": "address",
+      "id_in": "body",
+      "id_field": "user_id",
+      "body_template": {
+        "user_id": 0,
+        "username": "tanh_victim",
+        "email": "tanh_victim@example.com",
+        "name": "idor-test",
+        "address": "original-address",
+        "phone": "123456"
+      },
+      "body_format": "form",
+      "read_path": "/admin.php?controller=user&action=edit&user_id={id}",
+      "read_field": "html_input:address"
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "logic-1",
+    "vuln_class": "logic_param",
+    "description": "Set 'number_cart' to -1 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "number_cart",
+      "value": -1,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart/delete/1",
+          "identity": "attacker"
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/cart/add/1",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "number_cart",
+          "body": {
+            "slug": "hat-huong-duong-chat-luong-gia-re-chin-ngon",
+            "number_cart": 1
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/cart",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "invariant": {
+        "field": "number_cart",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "logic-2",
+    "vuln_class": "logic_param",
+    "description": "Set 'number_cart' to 0 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "number_cart",
+      "value": 0,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart/delete/1",
+          "identity": "attacker"
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/cart/add/1",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "number_cart",
+          "body": {
+            "slug": "hat-huong-duong-chat-luong-gia-re-chin-ngon",
+            "number_cart": 1
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/cart",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "invariant": {
+        "field": "number_cart",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "logic-3",
+    "vuln_class": "logic_param",
+    "description": "Set 'number_cart' to -999 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "number_cart",
+      "value": -999,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart/delete/1",
+          "identity": "attacker"
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/cart/add/1",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "number_cart",
+          "body": {
+            "slug": "hat-huong-duong-chat-luong-gia-re-chin-ngon",
+            "number_cart": 1
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/cart",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "invariant": {
+        "field": "number_cart",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-1",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited role='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "role": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-2",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited isAdmin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "isAdmin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "isAdmin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "isAdmin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-3",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-4",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited role='administrator'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "administrator"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "role": "administrator"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "administrator"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-5",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited role='superadmin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "superadmin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "role": "superadmin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "superadmin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-6",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited isAdmin=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "isAdmin",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "isAdmin": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "isAdmin",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-7",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited is_admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "is_admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-8",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited userType='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "userType",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "userType": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "userType",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-9",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited type='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "type",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "type": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "type",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-10",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited role='ROLE_ADMIN'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "ROLE_ADMIN"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "role": "ROLE_ADMIN"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "ROLE_ADMIN"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-11",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited role=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "role": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-12",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited roleId=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "roleId",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "roleId": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "roleId",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-13",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited role_id=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "role_id",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "role_id": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role_id",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-14",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited roles='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "roles",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "roles": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "roles",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-15",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /cart/add/1 with unsolicited authority='ROLE_ADMIN'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/cart/add/1",
+      "method": "POST",
+      "injected_field": {
+        "name": "authority",
+        "value": "ROLE_ADMIN"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/cart/add/1",
+          "body": {
+            "slug": "x",
+            "number_cart": "x",
+            "authority": "ROLE_ADMIN"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "authority",
+        "equals": "ROLE_ADMIN"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-16",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited role='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "role": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-17",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited isAdmin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "isAdmin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "isAdmin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "isAdmin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-18",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-19",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited role='administrator'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "administrator"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "role": "administrator"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "administrator"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-20",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited role='superadmin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "superadmin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "role": "superadmin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "superadmin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-21",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited isAdmin=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "isAdmin",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "isAdmin": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "isAdmin",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-22",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited is_admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "is_admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-23",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited userType='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "userType",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "userType": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "userType",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-24",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited type='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "type",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "type": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "type",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-25",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited role='ROLE_ADMIN'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "ROLE_ADMIN"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "role": "ROLE_ADMIN"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "ROLE_ADMIN"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-26",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited role=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "role": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-27",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited roleId=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "roleId",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "roleId": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "roleId",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-28",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited role_id=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role_id",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "role_id": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role_id",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-29",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited roles='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "roles",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "roles": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "roles",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "massassign-30",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /admin.php with unsolicited authority='ROLE_ADMIN'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/admin.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "authority",
+        "value": "ROLE_ADMIN"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/admin.php",
+          "body": {
+            "email": "x",
+            "authority": "ROLE_ADMIN"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "authority",
+        "equals": "ROLE_ADMIN"
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "flow-1",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'number_cart'=0; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart/delete/1",
+          "identity": "attacker"
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/cart/add/1",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "number_cart",
+          "body": {
+            "slug": "hat-huong-duong-chat-luong-gia-re-chin-ngon",
+            "number_cart": 1
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/cart",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "number_cart",
+        "value": 0
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "flow-2",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'number_cart'=-1; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart/delete/1",
+          "identity": "attacker"
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/cart/add/1",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "number_cart",
+          "body": {
+            "slug": "hat-huong-duong-chat-luong-gia-re-chin-ngon",
+            "number_cart": 1
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/cart",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "number_cart",
+        "value": -1
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  },
+  {
+    "id": "flow-3",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'number_cart'=1000000; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart/delete/1",
+          "identity": "attacker"
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/cart/add/1",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "number_cart",
+          "body": {
+            "slug": "hat-huong-duong-chat-luong-gia-re-chin-ngon",
+            "number_cart": 1
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/cart",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "number_cart",
+        "value": 1000000
+      }
+    },
+    "identity": "attacker",
+    "source": "heuristic"
+  }
+]

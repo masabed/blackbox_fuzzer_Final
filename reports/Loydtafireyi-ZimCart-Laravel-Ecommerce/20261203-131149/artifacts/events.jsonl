@@ -1,0 +1,54 @@
+{"ts": 1796321515.612612, "kind": "request", "hypothesis_id": "logic-1", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17056}
+{"ts": 1796321515.883511, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321516.287348, "kind": "request", "hypothesis_id": "logic-2", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321516.545078, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321517.1285892, "kind": "request", "hypothesis_id": "logic-3", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321517.3527691, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321517.6412852, "kind": "request", "hypothesis_id": "massassign-1", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321517.912363, "kind": "request", "hypothesis_id": "massassign-2", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321518.211583, "kind": "request", "hypothesis_id": "massassign-3", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321518.497387, "kind": "request", "hypothesis_id": "massassign-4", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321518.784876, "kind": "request", "hypothesis_id": "massassign-5", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321519.095314, "kind": "request", "hypothesis_id": "massassign-6", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321519.421684, "kind": "request", "hypothesis_id": "massassign-7", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321519.703344, "kind": "request", "hypothesis_id": "massassign-8", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321519.988676, "kind": "request", "hypothesis_id": "massassign-9", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321520.273428, "kind": "request", "hypothesis_id": "massassign-10", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321520.542112, "kind": "request", "hypothesis_id": "massassign-11", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321520.8015301, "kind": "request", "hypothesis_id": "massassign-12", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321521.1016011, "kind": "request", "hypothesis_id": "massassign-13", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321521.3645902, "kind": "request", "hypothesis_id": "massassign-14", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321521.6341, "kind": "request", "hypothesis_id": "massassign-15", "method": "POST", "url": "http://localhost:9061/cart", "status": 500, "size": 328812}
+{"ts": 1796321522.243756, "kind": "request", "hypothesis_id": "massassign-16", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321522.7403, "kind": "request", "hypothesis_id": "massassign-17", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321523.2673569, "kind": "request", "hypothesis_id": "massassign-18", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321523.763207, "kind": "request", "hypothesis_id": "massassign-19", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321524.289284, "kind": "request", "hypothesis_id": "massassign-20", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321524.780517, "kind": "request", "hypothesis_id": "massassign-21", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321525.307054, "kind": "request", "hypothesis_id": "massassign-22", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321525.800123, "kind": "request", "hypothesis_id": "massassign-23", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321526.3308249, "kind": "request", "hypothesis_id": "massassign-24", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321526.859176, "kind": "request", "hypothesis_id": "massassign-25", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321527.626016, "kind": "request", "hypothesis_id": "massassign-26", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321528.1513312, "kind": "request", "hypothesis_id": "massassign-27", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321528.680695, "kind": "request", "hypothesis_id": "massassign-28", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321529.1802702, "kind": "request", "hypothesis_id": "massassign-29", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321529.7539608, "kind": "request", "hypothesis_id": "massassign-30", "method": "POST", "url": "http://localhost:9061/login", "status": 200, "size": 20237}
+{"ts": 1796321530.106451, "kind": "request", "hypothesis_id": "flow-1", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321530.324074, "kind": "request", "hypothesis_id": "flow-1", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321530.697648, "kind": "request", "hypothesis_id": "flow-2", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321530.9144, "kind": "request", "hypothesis_id": "flow-2", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321531.283425, "kind": "request", "hypothesis_id": "flow-3", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321531.499237, "kind": "request", "hypothesis_id": "flow-3", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321531.87587, "kind": "request", "hypothesis_id": "flow-4", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321532.127438, "kind": "request", "hypothesis_id": "flow-4", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321532.506262, "kind": "request", "hypothesis_id": "logic-1", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321532.7456331, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321532.7464268, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-1", "status": "confirmed", "detail": "invariant 'quantity >= 1' broken: server accepted quantity=-1 and completed the flow"}
+{"ts": 1796321533.096234, "kind": "request", "hypothesis_id": "logic-2", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321533.359274, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321533.3597782, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-2", "status": "confirmed", "detail": "invariant 'quantity >= 1' broken: server accepted quantity=0 and completed the flow"}
+{"ts": 1796321533.886754, "kind": "request", "hypothesis_id": "logic-3", "method": "POST", "url": "http://localhost:9061/cart", "status": 200, "size": 17045}
+{"ts": 1796321534.108472, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9061/cart", "status": 200, "size": 16980}
+{"ts": 1796321534.108799, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-3", "status": "confirmed", "detail": "invariant 'quantity >= 1' broken: server accepted quantity=-100 and completed the flow"}
+{"ts": 1796321534.113787, "kind": "score_class", "vuln_class": "logic_param", "confirmed": 3, "scored": false}

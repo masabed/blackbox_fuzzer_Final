@@ -1,0 +1,21 @@
+{
+  "call": 9,
+  "tag": "phase3-feedback-write-idor-2-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Cross-user write: attacker modifies victim's object at PUT /panel/users/fzattacker/avatar. User identifier in path addressable without owner enforcement; changing avatar_url on another user's profile proves unauthorized write access.\nVuln class: write_idor\nLast request: GET http://localhost:9091/panel/users/fzattacker/avatar\nLast request body: None\nResponse status: 500\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <meta charset=\"utf-8\" />\n\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n  <title>Test Shop | Panel</title>\n\n  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/panel.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/form.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/plugins/css?v=2.5.14\">\n    <link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/panel.css\">\n<link rel=\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": true,
+    "reason": "GET on the avatar endpoint returned a 500 server error instead of expected JSON/avatar data, indicating the route exists but mishandles the request. The goal requires a PUT with an avatar_url body to prove cross-user write; GET is the wrong method and triggered an error.",
+    "next_value": {
+      "avatar_url": "https://attacker.example/pwned.png"
+    },
+    "next_field": {
+      "method": "PUT",
+      "url": "http://localhost:9091/panel/users/fzattacker/avatar",
+      "content_type": "application/json",
+      "body": "{\"avatar_url\": \"https://attacker.example/pwned.png\"}"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

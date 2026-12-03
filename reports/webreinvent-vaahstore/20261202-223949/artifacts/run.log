@@ -1,0 +1,27 @@
+2026-12-02 22:39:49,468 INFO === run 20261202-223949 target=webreinvent-vaahstore llm=off seed=1337 ===
+2026-12-02 22:39:49,472 INFO target base_url=http://localhost:9039 (black-box)
+2026-12-02 22:39:49,472 INFO llm client: none (enabled=False)
+2026-12-02 22:39:49,935 INFO identity 'attacker' logged in (user_id=1)
+2026-12-02 22:39:50,308 INFO identity 'victim' logged in (user_id=3)
+2026-12-02 22:39:50,308 INFO recon: no capture; bootstrapped 3 endpoints from profile hints
+2026-12-02 22:39:50,366 DEBUG probe GET / -> 200 (as attacker)
+2026-12-02 22:39:50,555 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-02 22:39:50,555 INFO active probe: 2 requests, 2 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-02 22:39:50,555 INFO recon: active probe added 3 endpoint(s); 0 object-ref total
+2026-12-02 22:39:50,558 INFO canonicalize: 6 signatures (0 LLM-labeled); enriched 1 endpoint(s) to object_ref
+2026-12-02 22:39:50,561 INFO flow match: 4 dictionary hit(s); classes in play: ['mass_assignment', 'write_idor']
+2026-12-02 22:39:50,561 INFO modeling: 3 rules (source=heuristic)
+2026-12-02 22:39:50,561 INFO detector bola: 0 hypotheses
+2026-12-02 22:39:50,561 INFO detector write_idor: 1 hypotheses
+2026-12-02 22:39:50,561 INFO detector logic_param: 3 hypotheses
+2026-12-02 22:39:50,564 INFO detector mass_assignment: 30 hypotheses
+2026-12-02 22:39:50,565 INFO flow_logic: 3 hypothesis(es) over flow 'order' tampering 'products.0.quantity'
+2026-12-02 22:39:50,565 INFO detector flow_logic: 3 hypotheses
+2026-12-02 22:39:59,330 INFO engine: executed 37 hypotheses
+2026-12-02 22:39:59,331 INFO oracle differential: 0 flagged for bola
+2026-12-02 22:39:59,331 INFO oracle write_idor: 1 flagged for write_idor
+2026-12-02 22:39:59,884 INFO oracle invariant: 3 flagged for logic_param
+2026-12-02 22:40:01,515 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-02 22:40:01,515 INFO oracle logic: 0 flagged for flow_logic
+2026-12-02 22:40:01,516 INFO confirmed findings: 4
+2026-12-02 22:40:01,521 INFO report: black-box mode, 4 finding(s) confirmed

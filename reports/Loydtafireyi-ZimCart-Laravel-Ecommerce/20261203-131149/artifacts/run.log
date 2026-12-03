@@ -1,0 +1,57 @@
+2026-12-03 13:11:49,343 INFO === run 20261203-131149 target=Loydtafireyi-ZimCart-Laravel-Ecommerce llm=off seed=1337 ===
+2026-12-03 13:11:49,344 INFO target base_url=http://localhost:9061 (black-box)
+2026-12-03 13:11:49,344 INFO llm client: none (enabled=False)
+2026-12-03 13:11:50,309 INFO identity 'attacker' logged in (user_id=3)
+2026-12-03 13:11:51,279 INFO identity 'victim' logged in (user_id=4)
+2026-12-03 13:11:51,279 INFO recon: no capture; bootstrapped 2 endpoints from profile hints
+2026-12-03 13:11:51,534 DEBUG probe GET / -> 200 (as attacker)
+2026-12-03 13:11:51,774 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-03 13:11:52,004 DEBUG probe GET /my-orders -> 200 (as attacker)
+2026-12-03 13:11:52,007 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:52,226 DEBUG probe GET /contact -> 200 (as attacker)
+2026-12-03 13:11:52,459 DEBUG probe GET /product/test-product-b -> 200 (as attacker)
+2026-12-03 13:11:52,679 DEBUG probe GET /terms-and-conditions -> 200 (as attacker)
+2026-12-03 13:11:52,930 DEBUG probe GET /on-sale -> 200 (as attacker)
+2026-12-03 13:11:53,163 DEBUG probe GET /categories -> 200 (as attacker)
+2026-12-03 13:11:53,384 DEBUG probe GET /my-profile -> 200 (as attacker)
+2026-12-03 13:11:53,602 DEBUG probe GET /category/electronics -> 200 (as attacker)
+2026-12-03 13:11:53,865 DEBUG probe GET /privacy-policy -> 200 (as attacker)
+2026-12-03 13:11:54,104 DEBUG probe GET /about -> 200 (as attacker)
+2026-12-03 13:11:54,328 DEBUG probe GET /cart -> 200 (as attacker)
+2026-12-03 13:11:54,557 DEBUG probe GET /product/test-product-a -> 200 (as attacker)
+2026-12-03 13:11:54,782 DEBUG probe GET /wishlist -> 200 (as attacker)
+2026-12-03 13:11:54,787 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,788 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:54,996 DEBUG probe GET /checkout -> 200 (as attacker)
+2026-12-03 13:11:55,244 DEBUG probe GET /coupons -> 405 (as attacker)
+2026-12-03 13:11:55,244 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:55,244 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:55,244 DEBUG probe skip session-destructive /logout
+2026-12-03 13:11:55,244 INFO active probe: 17 requests, 17 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-03 13:11:55,245 INFO recon: active probe added 17 endpoint(s); 0 object-ref total
+2026-12-03 13:11:55,248 INFO canonicalize: 19 signatures (0 LLM-labeled); enriched 0 endpoint(s) to object_ref
+2026-12-03 13:11:55,251 INFO flow match: 4 dictionary hit(s); classes in play: ['flow_logic', 'logic_param', 'mass_assignment']
+2026-12-03 13:11:55,251 INFO modeling: 4 rules (source=heuristic)
+2026-12-03 13:11:55,251 INFO detector bola: 0 hypotheses
+2026-12-03 13:11:55,251 INFO detector write_idor: 0 hypotheses
+2026-12-03 13:11:55,252 INFO detector logic_param: 3 hypotheses
+2026-12-03 13:11:55,254 INFO detector mass_assignment: 30 hypotheses
+2026-12-03 13:11:55,255 INFO flow_logic: 4 hypothesis(es) over flow 'order' tampering 'quantity'
+2026-12-03 13:11:55,255 INFO detector flow_logic: 4 hypotheses
+2026-12-03 13:12:12,127 INFO engine: executed 37 hypotheses
+2026-12-03 13:12:12,127 INFO oracle differential: 0 flagged for bola
+2026-12-03 13:12:12,127 INFO oracle write_idor: 0 flagged for write_idor
+2026-12-03 13:12:12,127 INFO oracle invariant: 3 flagged for logic_param
+2026-12-03 13:12:14,109 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-03 13:12:14,111 INFO oracle logic: 0 flagged for flow_logic
+2026-12-03 13:12:14,112 INFO confirmed findings: 3
+2026-12-03 13:12:14,116 INFO report: black-box mode, 3 finding(s) confirmed

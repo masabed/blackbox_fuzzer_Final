@@ -1,0 +1,58 @@
+{
+  "target": "tomiwa-ecommerce",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "Field 'quantity' on '/item?id=19' must be >= 1.",
+      "kind": "invariant",
+      "subject": {
+        "endpoint": "POST /item?id=19",
+        "field": "quantity",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Monetary field 'price' on '/item?id=19' must be >= 0.",
+      "kind": "invariant",
+      "subject": {
+        "endpoint": "POST /item?id=19",
+        "field": "price",
+        "op": ">=",
+        "value": 0
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/item?id=19' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /item?id=19",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "Creation endpoint '/login' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /login",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "An object addressed by id at '/item' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /item",
+        "path": "/item",
+        "method": "GET"
+      }
+    }
+  ],
+  "source": "heuristic"
+}

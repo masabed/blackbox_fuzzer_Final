@@ -1,0 +1,225 @@
+[
+  {
+    "method": "GET",
+    "path": "/cart-item-delete.php?id=77&size=0&color=0",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/product.php?id=77",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/product.php?id=77",
+    "param_roles": {
+      "form_add_to_cart": "other",
+      "p_qty": "other",
+      "p_current_price": "other",
+      "p_name": "other",
+      "p_featured_photo": "other",
+      "_csrf": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "form_add_to_cart",
+      "p_qty",
+      "p_current_price",
+      "p_name",
+      "p_featured_photo",
+      "_csrf"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/checkout.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/login.php",
+    "param_roles": {
+      "email": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "email"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/rest/user/whoami",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/product.php",
+    "param_roles": {
+      "id": "object_id"
+    },
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/product-category.php",
+    "param_roles": {
+      "id": "object_id",
+      "type": "privilege_field"
+    },
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/about.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/dashboard.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/search-result.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/index.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/contact.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/faq.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/customer-password-update.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/customer-order.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/customer-billing-shipping-update.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/customer-profile-update.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  }
+]

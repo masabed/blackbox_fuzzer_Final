@@ -1,0 +1,380 @@
+{
+  "target": "hammadshahir-ecommerce",
+  "steps": [
+    {
+      "endpoint": {
+        "method": "POST",
+        "path": "/login.php",
+        "params": [],
+        "body_fields": [
+          "email"
+        ],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/login.php",
+            "status": 200,
+            "request_body": {
+              "email": "test@example.com"
+            },
+            "response_body": {}
+          },
+          {
+            "url": "http://localhost:9049/login.php",
+            "status": 200,
+            "request_body": {
+              "email": "wonk.xags@gmail.com"
+            },
+            "response_body": {}
+          }
+        ]
+      },
+      "depends_on": [],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step0"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/rest/user/whoami",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/rest/user/whoami",
+            "status": 404,
+            "request_body": null,
+            "response_body": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on this server.</p>\n<hr>\n<address>Apache/2.4.54 (Debian) Server at localhost Port 9049</address>\n</body></html>\n"
+          }
+        ]
+      },
+      "depends_on": [
+        "step1"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/product-category.php",
+        "params": [
+          "id",
+          "type"
+        ],
+        "body_fields": [],
+        "is_object_ref": true,
+        "examples": [
+          {
+            "url": "http://localhost:9049/product-category.php?id=33&type=end-category",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          },
+          {
+            "url": "http://localhost:9049/product-category.php?id=32&type=end-category",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          },
+          {
+            "url": "http://localhost:9049/product-category.php?id=16&type=end-category",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step2"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/dashboard.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/dashboard.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step3"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/product.php",
+        "params": [
+          "id"
+        ],
+        "body_fields": [],
+        "is_object_ref": true,
+        "examples": [
+          {
+            "url": "http://localhost:9049/product.php?id=81",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          },
+          {
+            "url": "http://localhost:9049/product.php?id=77",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          },
+          {
+            "url": "http://localhost:9049/product.php?id=80",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step4"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/cart.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/cart.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step5"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/faq.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/faq.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step6"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/contact.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/contact.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step7"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/index.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/index.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step8"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/about.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/about.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step9"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/search-result.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/search-result.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step10"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/customer-password-update.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/customer-password-update.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step11"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/customer-billing-shipping-update.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/customer-billing-shipping-update.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step12"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/customer-profile-update.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/customer-profile-update.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step13"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/customer-order.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9049/customer-order.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step14"
+      ],
+      "extracts": {}
+    }
+  ]
+}

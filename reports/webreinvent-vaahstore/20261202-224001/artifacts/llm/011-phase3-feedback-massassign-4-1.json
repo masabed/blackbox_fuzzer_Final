@@ -1,0 +1,21 @@
+{
+  "call": 11,
+  "tag": "phase3-feedback-massassign-4-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /api/store/carts/generate with unsolicited is_admin=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9039/api/store/carts/generate\nLast request body: {'user': 'x', 'products': 'x', 'is_admin': True}\nResponse status: 200\nResponse body (truncated): {'success': False, 'errors': ['Invalid product ID .']}\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response returned 200 but with validation failure on product ID; the request was rejected before mass_assignment could be verified. Need a valid product to pass validation and test is_admin injection.",
+    "next_value": true,
+    "next_field": {
+      "user": "x",
+      "products": [
+        1
+      ],
+      "is_admin": true,
+      "quantity": 1
+    },
+    "stop": false
+  },
+  "meta": {}
+}

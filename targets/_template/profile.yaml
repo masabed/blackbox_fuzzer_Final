@@ -1,0 +1,72 @@
+# Minimum target profile. Copy this folder to targets/<your-target>/ and edit.
+#   cp -r targets/_template targets/my-target
+# Then run:  python run.py --target my-target --no-llm
+#
+# Only these three top-level keys are required: name, base_url, identities.
+# You do NOT need to know every endpoint up front: with just
+# `hints.auth` (login) the Phase 0 ACTIVE PROBE logs in and discovers object-
+# reference (BOLA) endpoints by itself, from the ids/links the target's own
+# responses reveal (read-only, budget-bounded; config.yaml -> recon.probe).
+# Add a flow hint only to cover what the probe can't infer (see `flows` below).
+
+name: "my-target"                     # must equal the folder name
+base_url: "http://127.0.0.1:8080"     # target you control (override: --base-url)
+                                      # black-box: confirmed findings listed with evidence, no scoring
+
+identities:
+  attacker: { email: "attacker@test.local", password: "CHANGEME" }
+  victim:   { email: "victim@test.local",   password: "CHANGEME" }   # needed for BOLA
+
+hints:
+  auth:                               # REQUIRED: how to log an identity in
+    login_path: "/api/login"
+    method: "POST"
+    body_template: { email: "{email}", password: "{password}" }
+    body_format: "json"               # "json" (default) | "form" (form-urlencoded)
+    session: "bearer"                 # "bearer" (default) | "cookie"
+    token_path: "token"               # bearer only: JSON path to the token
+    user_id_path: "id"                # optional: JSON path to the logged-in user's id
+
+    # --- Cookie-session app instead of bearer tokens? Use this shape: ---------
+    # login_path: "/login"
+    # method: "POST"
+    # body_template: { username: "{email}", password: "{password}" }
+    # body_format: "form"             # most cookie-session logins are form posts
+    # session: "cookie"               # auth carried by Set-Cookie, no token
+    # user_id_path: "id"              # optional; often resolved via hints.whoami
+
+  # whoami: (optional) a GET that returns the logged-in user's id, used to pin a
+  #         stable server-side id (helps cookie sessions that return no id at login)
+  #   path: "/api/me"
+  #   user_id_path: "id"
+
+  # Everything below is OPTIONAL — add a flow only to feed a detector the active
+  # probe can't reach on its own:
+  flows:
+    # reject_markers -> for apps that answer a rejected request with HTTP 200 and
+    # an error text instead of a 4xx. If a mutating step's response body matches
+    # any regex here, the invariant oracle treats it as REJECTED (otherwise every
+    # bad value would look "accepted" and be a false positive).
+    # reject_markers: ["data error", "invalid", "failed"]
+
+    # register -> feeds the mass-assignment detector (probe is GET-only, so it
+    # never registers; give it the create endpoint if you want this class).
+    # register:
+    #   method: POST
+    #   path: /api/users
+    #   identity: attacker
+    #   body: { email: "ma${rand}@test.local", password: "CHANGEME" }
+    #   privilege_check: { field: "role", equals: "admin" }
+
+    # object_ref -> BOLA. Usually UNNEEDED: the probe discovers these for self-
+    # describing APIs. Add it only if your API is opaque and the probe missed it.
+    # object_ref:
+    #   endpoint: "GET /api/orders/{id}"
+    #   id_source: "victim"
+
+    # order -> logic_param (stateful numeric/monetary flow). The probe can't
+    # infer this; supply it as a recipe, or capture one checkout with --capture.
+    # order:
+    #   - { name: add,      method: POST, path: /api/cart,            identity: attacker, body: { productId: 1, quantity: 1 }, extract: { item_id: "id" } }
+    #   - { name: set_qty,  method: PUT,  path: /api/cart/${item_id}, identity: attacker, body: { quantity: 1 }, mutable_field: quantity }
+    #   - { name: checkout, method: POST, path: /api/checkout,        identity: attacker, observe: true }

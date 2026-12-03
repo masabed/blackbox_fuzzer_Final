@@ -1,0 +1,108 @@
+{
+  "target": "Shuyun123-AppShopService",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "Creation endpoint '/index.php/Home/Index/uploadOrder' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/uploadOrder",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Creation endpoint '/index.php/Home/Index/login' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/login",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R1",
+      "statement": "A user may only retrieve order data for their own account; the uid in GET /index.php/Home/Index/getAllOrderData?uid={uid} must match the authenticated user's identity.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /index.php/Home/Index/getAllOrderData?uid=38",
+        "field": "uid",
+        "compare_to": "GET /rest/user/whoami"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "When uploading an order, the uid field in POST /index.php/Home/Index/uploadOrder must match the authenticated user; a client must not be able to create orders attributed to another user.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/uploadOrder",
+        "field": "uid",
+        "compare_to": "GET /rest/user/whoami"
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "The 'sum' (monetary total) in POST /index.php/Home/Index/uploadOrder must be positive and must be derived/validated server-side from the product (pid) price rather than trusted from the client.",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/uploadOrder",
+        "field": "sum"
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "The 'sum' field must not be negative or zero, preventing credit/refund abuse via crafted order totals.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/uploadOrder",
+        "field": "sum",
+        "constraint": ">0"
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "The 'pid' (product reference) in POST /index.php/Home/Index/uploadOrder must reference an existing, purchasable product, and its price must be resolved server-side.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/uploadOrder",
+        "field": "pid"
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "Authentication via POST /index.php/Home/Index/login must not grant a session for an arbitrary email without credential verification; identity must not be assertable by email alone.",
+      "kind": "authentication",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/login",
+        "field": "email"
+      }
+    },
+    {
+      "rule_id": "R7",
+      "statement": "Role or privilege attributes must never be accepted as client-settable fields on login or order upload; roles are assigned server-side only.",
+      "kind": "privilege_escalation",
+      "subject": {
+        "endpoints": [
+          "POST /index.php/Home/Index/login",
+          "POST /index.php/Home/Index/uploadOrder"
+        ],
+        "forbidden_client_fields": [
+          "role",
+          "admin",
+          "isAdmin",
+          "privilege"
+        ]
+      }
+    },
+    {
+      "rule_id": "R8",
+      "statement": "GET /rest/user/whoami must reflect only the currently authenticated user's identity and must not be influenceable by client-supplied uid/email parameters.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /rest/user/whoami"
+      }
+    }
+  ],
+  "source": "llm"
+}

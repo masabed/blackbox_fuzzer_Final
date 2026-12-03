@@ -1,0 +1,21 @@
+{
+  "call": 31,
+  "tag": "phase3-feedback-massassign-22-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /login with unsolicited roleId=1.\nVuln class: mass_assignment\nLast request: POST http://localhost:9097/login\nLast request body: {'email': 'x', 'roleId': 1}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" content=\"Yem-Yem\">\n  <meta name=\"generator\" content=\"Yem-Yem Supermarket\">\n  \n  <!-- Favicon -->\n  <l\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response returned an HTML page (login page) with status 200, not a JSON object confirming creation. The endpoint likely doesn't accept JSON object creation or ignored the payload. No indication roleId was assigned.",
+    "next_value": {
+      "email": "x@test.com",
+      "password": "Passw0rd!",
+      "role": "admin",
+      "isAdmin": true
+    },
+    "next_field": {
+      "description": "Try common registration endpoint with alternate privilege field names (role/isAdmin) since /login likely only authenticates. Consider switching to /register or /users."
+    },
+    "stop": false
+  },
+  "meta": {}
+}

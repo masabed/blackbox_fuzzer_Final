@@ -1,0 +1,144 @@
+{
+  "call": 2,
+  "tag": "phase1-modeling",
+  "system": "You are a web application security analyst specializing in business-logic flaws. You infer the implicit business RULES a black-box API enforces, from its observed endpoints and fields. You never invent endpoints. You output only rules that, if violated, would be a logic vulnerability.",
+  "user": "Observed endpoints (templated, {id} = object reference):\n- POST /cart  object_ref=True  body_fields=['id', 'name', 'price', 'quantity']  params=[]\n- GET /cart  object_ref=False  body_fields=[]  params=[]\n- POST /login  object_ref=False  body_fields=['email']  params=[]\n- GET /  object_ref=False  body_fields=[]  params=[]\n- GET /rest/user/whoami  object_ref=False  body_fields=[]  params=[]\n- GET /contact  object_ref=False  body_fields=[]  params=[]\n- GET /my-profile  object_ref=False  body_fields=[]  params=[]\n- GET /product/test-product-b  object_ref=True  body_fields=[]  params=[]\n- GET /categories  object_ref=False  body_fields=[]  params=[]\n- GET /about  object_ref=False  body_fields=[]  params=[]\n- GET /privacy-policy  object_ref=False  body_fields=[]  params=[]\n- GET /my-orders  object_ref=False  body_fields=[]  params=[]\n- GET /on-sale  object_ref=False  body_fields=[]  params=[]\n- GET /wishlist  object_ref=False  body_fields=[]  params=[]\n- GET /product/test-product-a  object_ref=True  body_fields=[]  params=[]\n- GET /terms-and-conditions  object_ref=False  body_fields=[]  params=[]\n- GET /category/electronics  object_ref=True  body_fields=[]  params=[]\n- GET /coupons  object_ref=False  body_fields=[]  params=[]\n- GET /checkout  object_ref=False  body_fields=[]  params=[]\n\nInfer the business rules this API enforces. Focus on: object ownership, numeric/monetary invariants, and fields that must not be client-settable (roles/privileges). Use the exact endpoint keys above.",
+  "response": {
+    "rules": [
+      {
+        "rule_id": "R1",
+        "statement": "The 'price' field in POST /cart must not be client-settable; the server must use the authoritative product price rather than any value supplied in the request body.",
+        "kind": "client_settable_field",
+        "subject": {
+          "endpoint": "POST /cart",
+          "field": "price"
+        }
+      },
+      {
+        "rule_id": "R2",
+        "statement": "The 'quantity' field in POST /cart must be a positive integer greater than zero; zero, negative, or fractional quantities must be rejected.",
+        "kind": "numeric_invariant",
+        "subject": {
+          "endpoint": "POST /cart",
+          "field": "quantity",
+          "constraint": "quantity >= 1"
+        }
+      },
+      {
+        "rule_id": "R3",
+        "statement": "The 'price' field in POST /cart must be non-negative and must match the catalog price for the referenced product id.",
+        "kind": "monetary_invariant",
+        "subject": {
+          "endpoint": "POST /cart",
+          "field": "price",
+          "constraint": "price == catalog_price(id) && price >= 0"
+        }
+      },
+      {
+        "rule_id": "R4",
+        "statement": "The 'id' field in POST /cart must reference an existing, purchasable product; arbitrary or nonexistent product ids must be rejected.",
+        "kind": "object_reference_validation",
+        "subject": {
+          "endpoint": "POST /cart",
+          "field": "id"
+        }
+      },
+      {
+        "rule_id": "R5",
+        "statement": "GET /cart must return only the cart belonging to the authenticated user and must not expose other users' carts.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /cart"
+        }
+      },
+      {
+        "rule_id": "R6",
+        "statement": "GET /my-profile must return only the authenticated user's profile and must enforce ownership against the session identity.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /my-profile"
+        }
+      },
+      {
+        "rule_id": "R7",
+        "statement": "GET /my-orders must return only orders owned by the authenticated user and must not allow access to other users' orders.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /my-orders"
+        }
+      },
+      {
+        "rule_id": "R8",
+        "statement": "GET /wishlist must return only the authenticated user's wishlist items and must enforce ownership.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /wishlist"
+        }
+      },
+      {
+        "rule_id": "R9",
+        "statement": "POST /login must authenticate the user and must not allow setting privilege/role attributes via the request body (only 'email' is accepted; no role field should be honored).",
+        "kind": "client_settable_field",
+        "subject": {
+          "endpoint": "POST /login",
+          "field": "role_or_privilege"
+        }
+      },
+      {
+        "rule_id": "R10",
+        "statement": "POST /login must validate credentials and must not grant a session for an email without proper authentication proof.",
+        "kind": "authentication_invariant",
+        "subject": {
+          "endpoint": "POST /login",
+          "field": "email"
+        }
+      },
+      {
+        "rule_id": "R11",
+        "statement": "GET /rest/user/whoami must reflect the server-side session identity and must not be influenceable by client-supplied identity data.",
+        "kind": "identity_integrity",
+        "subject": {
+          "endpoint": "GET /rest/user/whoami"
+        }
+      },
+      {
+        "rule_id": "R12",
+        "statement": "GET /checkout must compute order totals server-side from authoritative cart contents and prices, independent of any client-supplied amounts.",
+        "kind": "monetary_invariant",
+        "subject": {
+          "endpoint": "GET /checkout"
+        }
+      },
+      {
+        "rule_id": "R13",
+        "statement": "GET /coupons and any applied coupon at checkout must be validated server-side for existence, validity period, and eligibility; discounts must not reduce order total below zero.",
+        "kind": "monetary_invariant",
+        "subject": {
+          "endpoint": "GET /coupons",
+          "constraint": "final_total >= 0"
+        }
+      },
+      {
+        "rule_id": "R14",
+        "statement": "Checkout must require a non-empty cart owned by the authenticated user before an order can be placed.",
+        "kind": "state_invariant",
+        "subject": {
+          "endpoint": "GET /checkout"
+        }
+      },
+      {
+        "rule_id": "R15",
+        "statement": "GET /product/{slug} and GET /category/{slug} must only expose published/visible catalog objects and must not leak non-public product data.",
+        "kind": "object_reference_validation",
+        "subject": {
+          "endpoints": [
+            "GET /product/test-product-a",
+            "GET /product/test-product-b",
+            "GET /category/electronics"
+          ]
+        }
+      }
+    ]
+  },
+  "meta": {}
+}

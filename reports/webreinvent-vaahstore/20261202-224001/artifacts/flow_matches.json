@@ -1,0 +1,100 @@
+[
+  {
+    "pattern_id": "object_ref_write",
+    "vuln_class": "write_idor",
+    "oracle": "write_idor",
+    "endpoint": "PUT /api/store/carts/1/update",
+    "signature": {
+      "method": "PUT",
+      "path": "/api/store/carts/1/update",
+      "param_roles": {
+        "products": "other"
+      },
+      "returns": "owner_object",
+      "body_fields": [
+        "products"
+      ],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A PUT/PATCH/DELETE of an object addressed by id. Candidate write-IDOR: the owner check may be missing, so the attacker mutates the victim's object.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_update",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "PUT /api/store/carts/1/update",
+    "signature": {
+      "method": "PUT",
+      "path": "/api/store/carts/1/update",
+      "param_roles": {
+        "products": "other"
+      },
+      "returns": "owner_object",
+      "body_fields": [
+        "products"
+      ],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A PUT/PATCH that updates an object from a client-supplied body (e.g. a profile edit). Candidate mass-assignment on update: a privilege/role field the UI never exposes may still be accepted and escalate the caller.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /api/store/carts/generate",
+    "signature": {
+      "method": "POST",
+      "path": "/api/store/carts/generate",
+      "param_roles": {
+        "user": "object_id",
+        "products": "other"
+      },
+      "returns": "owner_object",
+      "body_fields": [
+        "user",
+        "products"
+      ],
+      "has_object_id": false,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /api/signin",
+    "signature": {
+      "method": "POST",
+      "path": "/api/signin",
+      "param_roles": {
+        "email": "object_id"
+      },
+      "returns": "owner_object",
+      "body_fields": [
+        "email"
+      ],
+      "has_object_id": false,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  }
+]

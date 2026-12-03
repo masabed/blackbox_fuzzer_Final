@@ -1,0 +1,625 @@
+{
+  "target": "tanhongit-new-mvc-shop",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/cart/delete/1",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": []
+    },
+    {
+      "method": "POST",
+      "path": "/cart/add/1",
+      "params": [],
+      "body_fields": [
+        "slug",
+        "number_cart"
+      ],
+      "is_object_ref": false,
+      "examples": []
+    },
+    {
+      "method": "GET",
+      "path": "/cart",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Gi\u1ecf h\u00e0ng - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chi\u2026"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/admin.php",
+      "params": [
+        "controller",
+        "action"
+      ],
+      "body_fields": [
+        "email"
+      ],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/admin.php?controller=home&action=login",
+          "status": 200,
+          "request_body": {
+            "email": "tanh_attacker@example.com"
+          },
+          "response_body": {}
+        },
+        {
+          "url": "http://localhost:9100/admin.php?controller=home&action=login",
+          "status": 200,
+          "request_body": {
+            "email": "tanh_victim@example.com"
+          },
+          "response_body": {}
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/rest/user/whoami",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Error 404 Not Found - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/{id}",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": true,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/11",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>B\u00f2 vi\u00ean chi\u00ean (c\u00f3 th\u1ec3 \u0111\u1eb7t theo ph\u1ea7n t\u00f9y ch\u1ecdn gi\u00e1) - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"sho\u2026"
+        },
+        {
+          "url": "http://localhost:9100/cart/add/24",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>B\u00e1nh x\u00e8o ch\u1ea3o - To, gi\u00f2n ngon, k\u00e8m rau t\u01b0\u01a1i h\u1ea5p d\u1eabn (Lo\u1ea1i \u0103n m\u1eb7n) - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/type/3-san-pham-dang-giam-gia",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/type/3-san-pham-dang-giam-gia",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>S\u1ea2N PH\u1ea8M GI\u1ea2M GI\u00c1 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/fa\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/index.php",
+      "params": [
+        "controller",
+        "action"
+      ],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/index.php",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        },
+        {
+          "url": "http://localhost:9100/index.php?controller=product&action=all",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chikoiquan-tan\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/product/9-ca-vien-chien-co-the-dat-theo-phan-tuy-chon-gia/",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/product/9-ca-vien-chien-co-the-dat-theo-phan-tuy-chon-gia/",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>C\u00e1 vi\u00ean chi\u00ean (c\u00f3 th\u1ec3 \u0111\u1eb7t theo ph\u1ea7n t\u00f9y ch\u1ecdn gi\u00e1) - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"sho\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/product/11-bo-vien-co-the-dat-theo-phan-tuy-chon-gia",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/product/11-bo-vien-co-the-dat-theo-phan-tuy-chon-gia",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>B\u00f2 vi\u00ean chi\u00ean (c\u00f3 th\u1ec3 \u0111\u1eb7t theo ph\u1ea7n t\u00f9y ch\u1ecdn gi\u00e1) - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"sho\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/product/25-banh-xeo-chao-to-gion-ngon-kem-rau-rung-hap-dan-loai-an-chay/",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/product/25-banh-xeo-chao-to-gion-ngon-kem-rau-rung-hap-dan-loai-an-chay/",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>B\u00e1nh x\u00e8o ch\u1ea3o - To, gi\u00f2n ngon, k\u00e8m rau t\u01b0\u01a1i h\u1ea5p d\u1eabn (Lo\u1ea1i \u0103n chay) - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\"\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/type/1-san-pham-hot",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/type/1-san-pham-hot",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>S\u1ea2N PH\u1ea8M N\u1ed4I B\u1eacT (HOT) - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/i\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/type/2-san-pham-moi",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/type/2-san-pham-moi",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>S\u1ea2N PH\u1ea8M M\u1edaI - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/product/10-tom-vien-co-the-dat-theo-phan-tuy-chon-gia",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/product/10-tom-vien-co-the-dat-theo-phan-tuy-chon-gia",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>T\u00f4m vi\u00ean (c\u00f3 th\u1ec3 \u0111\u1eb7t theo ph\u1ea7n t\u00f9y ch\u1ecdn gi\u00e1) - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/category/8-mat-na-duong-da",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/category/8-mat-na-duong-da",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>M\u1eb7t n\u1ea1 d\u01b0\u1ee1ng da - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favi\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/product/1-hat-huong-duong-chat-luong-gia-re-chin-ngon/",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/product/1-hat-huong-duong-chat-luong-gia-re-chin-ngon/",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>H\u1ea1t H\u01b0\u1edbng D\u01b0\u01a1ng Ch\u1ea5t L\u01b0\u1ee3ng Gi\u00e1 R\u1ebb Ch\u00edn Ngon - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut \u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/search/",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/search/",
+          "status": 200,
+          "request_body": null,
+          "response_body": "\n<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chikoiquan-ta\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/shop/2-lam-dep",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/shop/2-lam-dep",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>L\u00e0m \u0110\u1eb9p - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chik\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/home",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/home",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/admin.php",
+      "params": [
+        "controller",
+        "action",
+        "user_id"
+      ],
+      "body_fields": [],
+      "is_object_ref": true,
+      "examples": [
+        {
+          "url": "http://localhost:9100/admin.php?controller=user&action=info&user_id=1042",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>Th\u00f4ng tin c\u00e1 nh\u00e2n</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"stylesheet\" href=\"ad\u2026"
+        },
+        {
+          "url": "http://localhost:9100/admin.php",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>Qu\u1ea3n tr\u1ecb h\u1ec7 th\u1ed1ng - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"style\u2026"
+        },
+        {
+          "url": "http://localhost:9100/admin.php?controller=purchase",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>T\u1ea5t c\u1ea3 \u0111\u01a1n h\u00e0ng c\u1ee7a b\u1ea1n</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"stylesheet\" hr\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/feedback",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/feedback",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>G\u1eedi ph\u1ea3n h\u1ed3i c\u1ee7a b\u1ea1n \u0111\u1ebfn Ch\u1ecb K\u00f2i Qu\u00e1n</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/i\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/shop/3-my-pham",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/shop/3-my-pham",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>M\u1ef9 Ph\u1ea9m - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chik\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/category/4-dau-va-hat",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/category/4-dau-va-hat",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>\u0110\u1eadu & H\u1ea1t - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/shop/1-an-uong",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/shop/1-an-uong",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>\u0102n U\u1ed1ng - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chik\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/page/1-about",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/page/1-about",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>About - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chikoi\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/category/1-banh-xeo",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/category/1-banh-xeo",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>B\u00e1nh X\u00e8o - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chi\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/category/2-do-an-vat",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/category/2-do-an-vat",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>\u0110\u1ed3 \u0102n V\u1eb7t - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/category/3-tra-sua",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/category/3-tra-sua",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Tr\u00e0 S\u1eefa - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chik\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/delete/{id}",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": true,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/delete/1",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Gi\u1ecf h\u00e0ng - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chi\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/search",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/search",
+          "status": 200,
+          "request_body": null,
+          "response_body": "\n<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chikoiquan-ta\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/product/34-chan-ga-xa-tac-kem-nuoc-xot-cham-thom-ngon",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/product/34-chan-ga-xa-tac-kem-nuoc-xot-cham-thom-ngon",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/product/5-tra-sua-vi-socola--chan-chau--pudding--15k--20k",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/product/5-tra-sua-vi-socola--chan-chau--pudding--15k--20k",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/type/1-san-pham-hot",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/type/1-san-pham-hot",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/category/8-mat-na-duong-da",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/category/8-mat-na-duong-da",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/type/2-san-pham-moi",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/type/2-san-pham-moi",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/cart/delete/{id}",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": true,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/cart/delete/1",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/cart/add/{id}",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": true,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/cart/add/27",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add/product/1-hat-huong-duong-chat-luong-gia-re-chin-ngon",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9100/cart/add/product/1-hat-huong-duong-chat-luong-gia-re-chin-ngon",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-ch\u2026"
+        }
+      ]
+    }
+  ]
+}

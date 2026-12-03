@@ -1,0 +1,182 @@
+{
+  "target": "PuneethReddyHC-online-shopping-system",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "An object addressed by id at '/action.php' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "path": "/action.php",
+        "method": "POST"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Field 'qty' on '/action.php' must be >= 1.",
+      "kind": "invariant",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "field": "qty",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/action.php' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "Creation endpoint '/login.php' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /login.php",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "An object addressed by id at '/product.php' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /product.php",
+        "path": "/product.php",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R1",
+      "statement": "A cart item referenced by updateCartItem/update_id on POST /action.php must belong to the authenticated user's own cart; users cannot update items in other users' carts.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "fields": [
+          "updateCartItem",
+          "update_id"
+        ]
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "A cart item referenced by removeItemFromCart/rid on POST /action.php must belong to the authenticated user's own cart; users cannot remove items from other users' carts.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "fields": [
+          "removeItemFromCart",
+          "rid"
+        ]
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Items added via addToCart/proId on POST /action.php are added only to the authenticated user's own cart, not an arbitrary cart.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "fields": [
+          "addToCart",
+          "proId"
+        ]
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "The qty field on POST /action.php must be a positive integer greater than zero and within allowed stock limits; negative or zero quantities must be rejected.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "fields": [
+          "qty"
+        ]
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "The qty value must not be manipulated to produce negative or wrapped cart totals (no integer overflow/underflow affecting monetary totals).",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "fields": [
+          "qty"
+        ]
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "Item price and line totals are derived server-side from the product catalog (proId), not from any client-supplied value; clients cannot set price.",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "fields": [
+          "proId",
+          "qty"
+        ]
+      }
+    },
+    {
+      "rule_id": "R7",
+      "statement": "GET /rest/user/whoami returns identity/role for the authenticated session only and must reflect server-side identity; role/privilege must not be client-settable.",
+      "kind": "privilege",
+      "subject": {
+        "endpoint": "GET /rest/user/whoami",
+        "fields": [
+          "role",
+          "id"
+        ]
+      }
+    },
+    {
+      "rule_id": "R8",
+      "statement": "GET /cart.php must only display the cart belonging to the authenticated user and not expose other users' cart contents.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /cart.php"
+      }
+    },
+    {
+      "rule_id": "R9",
+      "statement": "The product referenced by GET /product.php?p must be an existing, publicly available catalog product; p must not allow access to disabled/hidden products via direct reference.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /product.php",
+        "fields": [
+          "p"
+        ]
+      }
+    },
+    {
+      "rule_id": "R10",
+      "statement": "Authentication on POST /login.php must verify credentials server-side; supplying only an email must not authenticate without valid proof, and email must not be trusted to assign privileges.",
+      "kind": "privilege",
+      "subject": {
+        "endpoint": "POST /login.php",
+        "fields": [
+          "email"
+        ]
+      }
+    },
+    {
+      "rule_id": "R11",
+      "statement": "The update_id/rid/proId object references on POST /action.php must correspond to valid existing objects and be validated against the current session; forging IDs must not bypass ownership checks (IDOR).",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "fields": [
+          "update_id",
+          "rid",
+          "proId"
+        ]
+      }
+    }
+  ],
+  "source": "llm"
+}

@@ -1,0 +1,16 @@
+{
+  "call": 7,
+  "tag": "phase2-flow_logic",
+  "system": "You are a business-logic fuzzer attacking an e-commerce checkout. Given a mutable order field, propose values that are the correct DATA TYPE (valid numbers) but likely to corrupt the server-computed order total if the server fails to re-validate \u2014 e.g. zero, negative quantities, or absurdly large values.",
+  "user": "Mutable order field: p_current_price\nKnown rule (if any): The product price used when adding to cart must be derived server-side from the product {id}, not accepted from the client-submitted p_current_price field.\nPropose 3-5 numeric values that are valid numbers but likely to corrupt the order total.",
+  "response": {
+    "values": [
+      0,
+      -99.99,
+      0.01,
+      -1000000,
+      999999999.99
+    ]
+  },
+  "meta": {}
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "pattern_id": "object_ref_read",
+    "vuln_class": "bola",
+    "oracle": "differential",
+    "endpoint": "GET /cart/delete/1",
+    "signature": {
+      "method": "GET",
+      "path": "/cart/delete/1",
+      "param_roles": {},
+      "returns": "owner_object",
+      "body_fields": [],
+      "has_object_id": true,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A GET of an object addressed by id that returns owner-scoped data. Candidate BOLA/IDOR: the attacker substitutes the victim's object id.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /cart/add/1",
+    "signature": {
+      "method": "POST",
+      "path": "/cart/add/1",
+      "param_roles": {
+        "slug": "other",
+        "number_cart": "other"
+      },
+      "returns": "",
+      "body_fields": [
+        "slug",
+        "number_cart"
+      ],
+      "has_object_id": true,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /admin.php",
+    "signature": {
+      "method": "POST",
+      "path": "/admin.php",
+      "param_roles": {
+        "email": "other",
+        "controller": "other",
+        "action": "other"
+      },
+      "returns": "",
+      "body_fields": [
+        "email"
+      ],
+      "has_object_id": false,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  },
+  {
+    "pattern_id": "object_ref_read",
+    "vuln_class": "bola",
+    "oracle": "differential",
+    "endpoint": "GET /cart/add/{id}",
+    "signature": {
+      "method": "GET",
+      "path": "/cart/add/{id}",
+      "param_roles": {},
+      "returns": "owner_object",
+      "body_fields": [],
+      "has_object_id": true,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A GET of an object addressed by id that returns owner-scoped data. Candidate BOLA/IDOR: the attacker substitutes the victim's object id.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "object_ref_read",
+    "vuln_class": "bola",
+    "oracle": "differential",
+    "endpoint": "GET /admin.php",
+    "signature": {
+      "method": "GET",
+      "path": "/admin.php",
+      "param_roles": {
+        "controller": "other",
+        "action": "other",
+        "user_id": "object_id"
+      },
+      "returns": "owner_object",
+      "body_fields": [],
+      "has_object_id": true,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A GET of an object addressed by id that returns owner-scoped data. Candidate BOLA/IDOR: the attacker substitutes the victim's object id.",
+    "extra": {
+      "fields_from": null
+    }
+  }
+]

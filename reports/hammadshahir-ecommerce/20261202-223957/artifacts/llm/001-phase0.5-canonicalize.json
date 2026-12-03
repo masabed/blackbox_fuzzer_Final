@@ -1,0 +1,152 @@
+{
+  "call": 1,
+  "tag": "phase0.5-canonicalize",
+  "system": "You are a web-application security analyst. You read a black-box API's observed endpoints and canonicalize each one: assign a semantic ROLE to every path parameter and body field, and classify what the response represents. You never invent endpoints or fields \u2014 you only label the ones given. Roles you may assign: object_id (addresses a specific object), quantity (a count that should stay >= 1), monetary (money that should stay >= 0), privilege_field (role/admin flags a client must not set), or other. Response classes: owner_object (data scoped to one user/owner), collection (a public or multi-owner listing), or other.",
+  "user": "Observed endpoints (templated; {id} already marks a detected object reference):\n- GET /cart-item-delete.php?id=77&size=0&color=0  body_fields=[]  params=[]\n- GET /product.php?id=77  body_fields=[]  params=[]\n- POST /product.php?id=77  body_fields=['form_add_to_cart', 'p_qty', 'p_current_price', 'p_name', 'p_featured_photo', '_csrf']  params=[]\n- GET /checkout.php  body_fields=[]  params=[]\n- POST /login.php  body_fields=['email']  params=[]\n- GET /  body_fields=[]  params=[]\n- GET /rest/user/whoami  body_fields=[]  params=[]\n- GET /product-category.php  body_fields=[]  params=['id', 'type']\n- GET /dashboard.php  body_fields=[]  params=[]\n- GET /product.php  body_fields=[]  params=['id']\n- GET /cart.php  body_fields=[]  params=[]\n- GET /faq.php  body_fields=[]  params=[]\n- GET /contact.php  body_fields=[]  params=[]\n- GET /index.php  body_fields=[]  params=[]\n- GET /about.php  body_fields=[]  params=[]\n- GET /search-result.php  body_fields=[]  params=[]\n- GET /customer-password-update.php  body_fields=[]  params=[]\n- GET /customer-billing-shipping-update.php  body_fields=[]  params=[]\n- GET /customer-profile-update.php  body_fields=[]  params=[]\n- GET /customer-order.php  body_fields=[]  params=[]\n\nCanonicalize each. Use the exact endpoint keys above as 'endpoint'. Mark has_object_id=true when the path addresses one object, set returns, and give param_roles only for the listed fields/params.",
+  "response": {
+    "signatures": [
+      {
+        "endpoint": "GET /cart-item-delete.php?id=77&size=0&color=0",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id",
+          "size": "other",
+          "color": "other"
+        }
+      },
+      {
+        "endpoint": "GET /product.php?id=77",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "POST /product.php?id=77",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id",
+          "form_add_to_cart": "other",
+          "p_qty": "quantity",
+          "p_current_price": "monetary",
+          "p_name": "other",
+          "p_featured_photo": "other",
+          "_csrf": "other"
+        }
+      },
+      {
+        "endpoint": "GET /checkout.php",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "POST /login.php",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {
+          "email": "other"
+        }
+      },
+      {
+        "endpoint": "GET /",
+        "has_object_id": false,
+        "returns": "collection",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /rest/user/whoami",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /product-category.php",
+        "has_object_id": false,
+        "returns": "collection",
+        "param_roles": {
+          "id": "object_id",
+          "type": "other"
+        }
+      },
+      {
+        "endpoint": "GET /dashboard.php",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /product.php",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "GET /cart.php",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /faq.php",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /contact.php",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /index.php",
+        "has_object_id": false,
+        "returns": "collection",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /about.php",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /search-result.php",
+        "has_object_id": false,
+        "returns": "collection",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /customer-password-update.php",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /customer-billing-shipping-update.php",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /customer-profile-update.php",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /customer-order.php",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      }
+    ]
+  },
+  "meta": {}
+}

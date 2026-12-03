@@ -1,0 +1,27 @@
+2026-12-02 23:31:35,825 INFO === run 20261202-233135 target=Shuyun123-AppShopService llm=on seed=1337 ===
+2026-12-02 23:31:35,827 INFO target base_url=http://localhost:9088 (black-box)
+2026-12-02 23:31:36,929 INFO llm client: anthropic (enabled=True)
+2026-12-02 23:31:36,988 INFO identity 'attacker' logged in (user_id=38)
+2026-12-02 23:31:37,059 INFO identity 'victim' logged in (user_id=39)
+2026-12-02 23:31:37,059 INFO recon: no capture; bootstrapped 2 endpoints from profile hints
+2026-12-02 23:31:37,118 DEBUG probe GET / -> 200 (as attacker)
+2026-12-02 23:31:37,193 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-02 23:31:37,193 INFO active probe: 2 requests, 2 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-02 23:31:37,193 INFO recon: active probe added 3 endpoint(s); 0 object-ref total
+2026-12-02 23:31:41,123 INFO canonicalize: 5 signatures (2 LLM-labeled); enriched 0 endpoint(s) to object_ref
+2026-12-02 23:31:41,127 INFO flow match: 2 dictionary hit(s); classes in play: ['mass_assignment']
+2026-12-02 23:31:52,217 INFO modeling: 10 rules (source=llm)
+2026-12-02 23:31:52,218 INFO detector bola: 0 hypotheses
+2026-12-02 23:31:55,095 INFO detector write_idor: 1 hypotheses
+2026-12-02 23:31:56,623 INFO detector logic_param: 5 hypotheses
+2026-12-02 23:32:01,331 INFO detector mass_assignment: 30 hypotheses
+2026-12-02 23:32:02,612 INFO flow_logic: 7 hypothesis(es) over flow 'order' tampering 'sum'
+2026-12-02 23:32:02,613 INFO detector flow_logic: 7 hypotheses
+2026-12-02 23:34:15,017 INFO engine: executed 43 hypotheses
+2026-12-02 23:34:15,020 INFO oracle differential: 0 flagged for bola
+2026-12-02 23:34:15,020 INFO oracle write_idor: 1 flagged for write_idor
+2026-12-02 23:34:15,276 INFO oracle invariant: 5 flagged for logic_param
+2026-12-02 23:34:16,146 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-02 23:34:16,146 INFO oracle logic: 0 flagged for flow_logic
+2026-12-02 23:34:16,146 INFO confirmed findings: 3
+2026-12-02 23:34:16,148 INFO report: black-box mode, 3 finding(s) confirmed

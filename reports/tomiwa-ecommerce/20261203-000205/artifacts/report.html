@@ -1,0 +1,126 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Fuzzer report — tomiwa-ecommerce</title>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#6b7280;--line:#e5e7eb;
+  --card:#f9fafb;--accent:#2563eb;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;
+  --code:#f3f4f6;--codefg:#111827;--chip:#eef2ff;--chipfg:#3730a3;}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f1115;--fg:#e5e7eb;--muted:#9ca3af;--line:#272b33;--card:#161a21;
+  --accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;
+  --code:#1b2027;--codefg:#e5e7eb;--chip:#1e293b;--chipfg:#93c5fd;}}
+:root[data-theme=dark]{--bg:#0f1115;--fg:#e5e7eb;--muted:#9ca3af;--line:#272b33;
+  --card:#161a21;--accent:#60a5fa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;
+  --code:#1b2027;--codefg:#e5e7eb;--chip:#1e293b;--chipfg:#93c5fd;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.wrap{max-width:900px;margin:0 auto;padding:32px 16px 64px;}
+h1{font-size:1.6rem;margin:0 0 4px;}
+h2{font-size:1.2rem;margin:36px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px;}
+h3{font-size:1.02rem;margin:22px 0 6px;}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:8px;}
+.meta code{background:var(--code);color:var(--codefg);padding:1px 6px;border-radius:5px;}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);
+  padding:12px 16px;border-radius:8px;margin:16px 0;color:var(--fg);}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem;}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+th{background:var(--card);font-weight:600;}
+tr.total td{font-weight:700;background:var(--card);}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+td code{background:var(--code);color:var(--codefg);padding:1px 6px;border-radius:5px;}
+.chip{display:inline-block;background:var(--chip);color:var(--chipfg);
+  padding:1px 8px;border-radius:999px;font-size:.8rem;font-weight:600;}
+.finding{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:14px 18px;margin:14px 0;}
+.finding .kv{color:var(--muted);font-size:.9rem;margin:2px 0;}
+.repro{margin:8px 0 0;padding-left:20px;}
+.repro li{margin:2px 0;}
+pre{background:var(--code);color:var(--codefg);padding:12px 14px;border-radius:8px;
+  overflow:auto;font-size:.85rem;margin:8px 0 0;white-space:pre-wrap;word-break:break-word;}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--muted)}
+.empty{color:var(--muted);font-style:italic;}
+</style></head><body><div class='wrap'>
+<h1>Fuzzer report — tomiwa-ecommerce</h1>
+<div class='meta'>Run <code>20261203-000205</code> · LLM <strong>disabled</strong> (baseline (no LLM)) · seed <code>1337</code></div>
+<div class='note'><strong>Black-box mode.</strong> No answer key was supplied, so precision/recall/FP are not computed. The findings below were each confirmed by a live re-run — real, reproducible effects, not labelled hits.</div>
+<h2>Confirmed findings per class</h2>
+<table><tr><th>class</th><th>confirmed</th></tr>
+<tr><td>flow_logic</td><td>1</td></tr>
+<tr><td>logic_param</td><td>3</td></tr>
+<tr class='total'><td>total</td><td>4</td></tr></table>
+<h2>Vulnerable endpoints &amp; candidate parameters</h2>
+<table><tr><th>class</th><th>endpoint</th><th>parameter / field</th><th>abusive value</th><th>oracle</th></tr>
+<tr><td><span class='chip'>logic_param</span></td><td><code>POST http://localhost:9097/item?id=19</code></td><td><code>price</code></td><td><code>-1</code></td><td>invariant</td></tr>
+<tr><td><span class='chip'>logic_param</span></td><td><code>POST http://localhost:9097/item?id=19</code></td><td><code>price</code></td><td><code>0</code></td><td>invariant</td></tr>
+<tr><td><span class='chip'>logic_param</span></td><td><code>POST http://localhost:9097/item?id=19</code></td><td><code>price</code></td><td><code>-999</code></td><td>invariant</td></tr>
+<tr><td><span class='chip'>flow_logic</span></td><td><code>POST http://localhost:9097/item?id=19</code></td><td><code>price</code></td><td><code>-1</code></td><td>logic</td></tr>
+</table>
+<h2>Confirmed findings (with evidence)</h2>
+<div class='finding'>
+<h3><span class='chip'>logic_param</span> logic-1</h3>
+<div class='kv'>oracle: <code>invariant</code></div>
+<div class='kv'>endpoint: <code>POST http://localhost:9097/item?id=19</code></div>
+<div class='kv'>candidate parameter/field: <code>price</code> = <code>-1</code></div>
+<div class='kv'>detail: invariant &#x27;price &gt;= 1&#x27; broken: server accepted price=-1 and completed the flow</div>
+<ol class='repro'>
+<li>GET /cart-remove-item?id=19</li>
+<li>GET /item?id=19</li>
+<li>POST /item?id=19</li>
+<li>GET /cart</li>
+</ol>
+<pre>mutating_request: {&#x27;method&#x27;: &#x27;POST&#x27;, &#x27;url&#x27;: &#x27;http://localhost:9097/item?id=19&#x27;, &#x27;identity&#x27;: &#x27;attacker&#x27;, &#x27;body&#x27;: {&#x27;cart&#x27;: &#x27;Add to Cart&#x27;, &#x27;id&#x27;: 19, &#x27;title&#x27;: &#x27;Fresh Produce, Baby Peeled Carrots, 1lb Bag&#x27;, &#x27;price&#x27;: -1, &#x27;description&#x27;: &#x27;Baby peeled carrots, 1lb bag&#x27;, &#x27;category&#x27;: &#x27;Fresh Produce&#x27;, &#x27;quantity&#x27;: 1, &#x27;image&#x27;: &#x27;views/images/product.jpg&#x27;, &#x27;token&#x27;: &#x27;52587af95457904dd10d4befbff4427f&#x27;}}
+mutating_response: {&#x27;status&#x27;: 200, &#x27;size&#x27;: 16511, &#x27;body&#x27;: &#x27;&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n\n  &lt;!-- Basic Page Needs\n  ================================================== --&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Yem Yem Supermarket&lt;/title&gt;\n\n  &lt;!-- Mobile Specific Metas\n  ================================================== --&gt;\n  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;\n  &lt;meta name=&quot;description&quot; content=&quot;Yem-Yem Supermarket&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=5.0&quot;&gt;\n  &lt;meta name=&quot;author&quot; content=&quot;Yem-Yem&quot;&gt;\n  &lt;meta name=&quot;generator&quot; co…
+final_response: {&#x27;status&#x27;: 200, &#x27;size&#x27;: 13537, &#x27;body&#x27;: &#x27;&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n\n  &lt;!-- Basic Page Needs\n  ================================================== --&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Yem Yem Supermarket&lt;/title&gt;\n\n  &lt;!-- Mobile Specific Metas\n  ================================================== --&gt;\n  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;\n  &lt;meta name=&quot;description&quot; content=&quot;Yem-Yem Supermarket&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=5.0&quot;&gt;\n  &lt;meta name=&quot;author&quot; content=&quot;Yem-Yem&quot;&gt;\n  &lt;meta name=&quot;generator&quot; co…</pre>
+</div>
+<div class='finding'>
+<h3><span class='chip'>logic_param</span> logic-2</h3>
+<div class='kv'>oracle: <code>invariant</code></div>
+<div class='kv'>endpoint: <code>POST http://localhost:9097/item?id=19</code></div>
+<div class='kv'>candidate parameter/field: <code>price</code> = <code>0</code></div>
+<div class='kv'>detail: invariant &#x27;price &gt;= 1&#x27; broken: server accepted price=0 and completed the flow</div>
+<ol class='repro'>
+<li>GET /cart-remove-item?id=19</li>
+<li>GET /item?id=19</li>
+<li>POST /item?id=19</li>
+<li>GET /cart</li>
+</ol>
+<pre>mutating_request: {&#x27;method&#x27;: &#x27;POST&#x27;, &#x27;url&#x27;: &#x27;http://localhost:9097/item?id=19&#x27;, &#x27;identity&#x27;: &#x27;attacker&#x27;, &#x27;body&#x27;: {&#x27;cart&#x27;: &#x27;Add to Cart&#x27;, &#x27;id&#x27;: 19, &#x27;title&#x27;: &#x27;Fresh Produce, Baby Peeled Carrots, 1lb Bag&#x27;, &#x27;price&#x27;: 0, &#x27;description&#x27;: &#x27;Baby peeled carrots, 1lb bag&#x27;, &#x27;category&#x27;: &#x27;Fresh Produce&#x27;, &#x27;quantity&#x27;: 1, &#x27;image&#x27;: &#x27;views/images/product.jpg&#x27;, &#x27;token&#x27;: &#x27;e58ed9e577a1ade59850ac01464f613e&#x27;}}
+mutating_response: {&#x27;status&#x27;: 200, &#x27;size&#x27;: 16508, &#x27;body&#x27;: &#x27;&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n\n  &lt;!-- Basic Page Needs\n  ================================================== --&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Yem Yem Supermarket&lt;/title&gt;\n\n  &lt;!-- Mobile Specific Metas\n  ================================================== --&gt;\n  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;\n  &lt;meta name=&quot;description&quot; content=&quot;Yem-Yem Supermarket&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=5.0&quot;&gt;\n  &lt;meta name=&quot;author&quot; content=&quot;Yem-Yem&quot;&gt;\n  &lt;meta name=&quot;generator&quot; co…
+final_response: {&#x27;status&#x27;: 200, &#x27;size&#x27;: 13531, &#x27;body&#x27;: &#x27;&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n\n  &lt;!-- Basic Page Needs\n  ================================================== --&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Yem Yem Supermarket&lt;/title&gt;\n\n  &lt;!-- Mobile Specific Metas\n  ================================================== --&gt;\n  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;\n  &lt;meta name=&quot;description&quot; content=&quot;Yem-Yem Supermarket&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=5.0&quot;&gt;\n  &lt;meta name=&quot;author&quot; content=&quot;Yem-Yem&quot;&gt;\n  &lt;meta name=&quot;generator&quot; co…</pre>
+</div>
+<div class='finding'>
+<h3><span class='chip'>logic_param</span> logic-3</h3>
+<div class='kv'>oracle: <code>invariant</code></div>
+<div class='kv'>endpoint: <code>POST http://localhost:9097/item?id=19</code></div>
+<div class='kv'>candidate parameter/field: <code>price</code> = <code>-999</code></div>
+<div class='kv'>detail: invariant &#x27;price &gt;= 1&#x27; broken: server accepted price=-999 and completed the flow</div>
+<ol class='repro'>
+<li>GET /cart-remove-item?id=19</li>
+<li>GET /item?id=19</li>
+<li>POST /item?id=19</li>
+<li>GET /cart</li>
+</ol>
+<pre>mutating_request: {&#x27;method&#x27;: &#x27;POST&#x27;, &#x27;url&#x27;: &#x27;http://localhost:9097/item?id=19&#x27;, &#x27;identity&#x27;: &#x27;attacker&#x27;, &#x27;body&#x27;: {&#x27;cart&#x27;: &#x27;Add to Cart&#x27;, &#x27;id&#x27;: 19, &#x27;title&#x27;: &#x27;Fresh Produce, Baby Peeled Carrots, 1lb Bag&#x27;, &#x27;price&#x27;: -999, &#x27;description&#x27;: &#x27;Baby peeled carrots, 1lb bag&#x27;, &#x27;category&#x27;: &#x27;Fresh Produce&#x27;, &#x27;quantity&#x27;: 1, &#x27;image&#x27;: &#x27;views/images/product.jpg&#x27;, &#x27;token&#x27;: &#x27;d25983a59f9fc06cf639dcdff7657302&#x27;}}
+mutating_response: {&#x27;status&#x27;: 200, &#x27;size&#x27;: 16517, &#x27;body&#x27;: &#x27;&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n\n  &lt;!-- Basic Page Needs\n  ================================================== --&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Yem Yem Supermarket&lt;/title&gt;\n\n  &lt;!-- Mobile Specific Metas\n  ================================================== --&gt;\n  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;\n  &lt;meta name=&quot;description&quot; content=&quot;Yem-Yem Supermarket&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=5.0&quot;&gt;\n  &lt;meta name=&quot;author&quot; content=&quot;Yem-Yem&quot;&gt;\n  &lt;meta name=&quot;generator&quot; co…
+final_response: {&#x27;status&#x27;: 200, &#x27;size&#x27;: 13549, &#x27;body&#x27;: &#x27;&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n\n  &lt;!-- Basic Page Needs\n  ================================================== --&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Yem Yem Supermarket&lt;/title&gt;\n\n  &lt;!-- Mobile Specific Metas\n  ================================================== --&gt;\n  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;\n  &lt;meta name=&quot;description&quot; content=&quot;Yem-Yem Supermarket&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=5.0&quot;&gt;\n  &lt;meta name=&quot;author&quot; content=&quot;Yem-Yem&quot;&gt;\n  &lt;meta name=&quot;generator&quot; co…</pre>
+</div>
+<div class='finding'>
+<h3><span class='chip'>flow_logic</span> flow-2</h3>
+<div class='kv'>oracle: <code>logic</code></div>
+<div class='kv'>endpoint: <code>POST http://localhost:9097/item?id=19</code></div>
+<div class='kv'>candidate parameter/field: <code>price</code> = <code>-1</code></div>
+<div class='kv'>detail: total integrity broken: server accepted price=-1; baseline {&#x27;subtotal&#x27;: 1.17, &#x27;total&#x27;: 1.17} is consistent but tampered {&#x27;subtotal&#x27;: -1.0, &#x27;total&#x27;: -1.0} is not (total != subtotal + tax)</div>
+<ol class='repro'>
+<li>GET /cart-remove-item?id=19</li>
+<li>GET /item?id=19</li>
+<li>POST /item?id=19</li>
+<li>GET /cart</li>
+</ol>
+<pre>baseline_totals: {&#x27;subtotal&#x27;: 1.17, &#x27;total&#x27;: 1.17}
+tampered_totals: {&#x27;subtotal&#x27;: -1.0, &#x27;total&#x27;: -1.0}
+mutated: {&#x27;method&#x27;: &#x27;POST&#x27;, &#x27;url&#x27;: &#x27;http://localhost:9097/item?id=19&#x27;, &#x27;status&#x27;: 200, &#x27;body&#x27;: &#x27;&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n\n  &lt;!-- Basic Page Needs\n  ================================================== --&gt;\n  &lt;meta charset=&quot;utf-8&quot;&gt;\n  &lt;title&gt;Yem Yem Supermarket&lt;/title&gt;\n\n  &lt;!-- Mobile Specific Metas\n  ================================================== --&gt;\n  &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;\n  &lt;meta name=&quot;description&quot; content=&quot;Yem-Yem Supermarket&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=5.0&quot;&gt;\n  &lt;meta name=&quot;author&quot; c…
+field: price
+value: -1</pre>
+</div>
+</div></body></html>

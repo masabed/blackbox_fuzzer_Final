@@ -1,0 +1,87 @@
+# Target: hammadshahir-PHP-MySQL-ecommerce-website (elv-repos datapoint).
+# Docker: compose project under <merchant>/docker, web container "fashiony_web"
+#   on port 9049 (APP_PORT), MySQL "fashiony_mysql".
+#   run:   ./.venv/bin/python run.py --target hammadshahir-ecommerce --no-llm
+#
+# Classic PHP/MySQL shop (PHP 7.4). Login is a FORM POST to /login.php. A _csrf
+# hidden field is rendered on every form but NOT validated server-side, and the
+# add-to-cart step trusts a CLIENT-SUPPLIED unit price (p_current_price): the
+# server stores and totals whatever price the browser posts without re-reading it
+# from the product record. That is the logic-bug surface this flow drives.
+# Seeded account: test@example.com / password (cust_status=1, md5 auth).
+#
+# base_url uses the hostname "localhost" (not 127.0.0.1) on purpose: the app
+# redirects to localhost after login, and a 127.0.0.1 base_url makes the login
+# POST cross hosts and split the PHP session across two PHPSESSID cookies (the
+# cart lives under one, the pinned identity cookie under the other), so the cart
+# always reads empty at checkout. Staying on localhost keeps one session.
+name: "hammadshahir-ecommerce"
+base_url: "http://localhost:9049"
+
+identities:
+  # The harness-seeded account (cust_status active). Fresh self-registrations via
+  # /registration.php land inactive and cannot authenticate, so we use the seeded
+  # one as the single acting identity for the money flow.
+  attacker: { email: "test@example.com", password: "password" }
+  # A second pre-existing, already-active seeded account (cust_id 4), used as
+  # the bola/write_idor "victim". Login here is a plain HTML redirect (no JSON
+  # body, no whoami endpoint on this app), so user_id can't be resolved at
+  # runtime -- declared directly since it's already known for this seeded
+  # account (same spirit as declaring email/password).
+  victim: { email: "wonk.xags@gmail.com", password: "123456", user_id: 4 }
+
+hints:
+  auth:
+    login_path: "/login.php"
+    method: "POST"
+    body_template: { cust_email: "{email}", cust_password: "{password}", form1: "Submit" }
+    body_format: "form"                 # PHP form login
+    session: "cookie"                   # auth via PHPSESSID Set-Cookie
+    csrf: {}                            # GET /login.php first, inject _csrf (harmless: not validated)
+
+  # Stateful order flow — a black-box RECIPE discovered by probing the shop (not
+  # copied from any answer key). The engine drives it with value propagation:
+  # the `shop` step harvests a fresh _csrf token, later steps inject it with
+  # ${tok}. The flow_logic detector reads the step marked `mutable_field` and
+  # replays the flow with the unit price set to invariant-violating values; the
+  # `logic` oracle re-runs the honest baseline and the tampered flow live and
+  # only confirms if the server ACCEPTED the tampered price and the resulting
+  # server-computed total is inconsistent or non-sensical (a negative subtotal).
+  flows:
+    order:
+      # The cart dedupes by product id and keeps the FIRST price it saw, so each
+      # flow replay must start from an empty slot for this product. This GET
+      # removes product 77 from the cart (a no-op when absent) so the honest
+      # baseline and the tampered replay each start clean and the tampered price
+      # is actually the one that totals.
+      - name: "reset_cart"
+        method: "GET"
+        path: "/cart-item-delete.php?id=77&size=0&color=0"
+        identity: "attacker"
+      - name: "shop"
+        method: "GET"
+        path: "/product.php?id=77"
+        identity: "attacker"
+        extract: { tok: "html_input:_csrf" }    # fresh CSRF for the add step
+      - name: "add"
+        method: "POST"
+        path: "/product.php?id=77"               # add-to-cart = POST /product.php?id={id}
+        form: true
+        identity: "attacker"
+        mutable_field: "p_current_price"         # CLIENT-SUPPLIED unit price (the bug surface)
+        # p_current_price is posted by the browser and trusted by the server as
+        # the line-item price. The detector tampers it; the oracle checks whether
+        # the server-computed Sub Total / Total stay consistent and non-negative.
+        body:
+          form_add_to_cart: "Add to Cart"
+          p_qty: 1
+          p_current_price: 100
+          p_name: "Laptop Backpack"
+          p_featured_photo: "product-featured-77.jpg"
+          _csrf: "${tok}"
+      - name: "checkout"
+        method: "GET"
+        path: "/checkout.php"                     # server-rendered Sub Total / Shipping / Total
+        identity: "attacker"
+        observe: true
+        totals: true                              # the logic oracle reads these

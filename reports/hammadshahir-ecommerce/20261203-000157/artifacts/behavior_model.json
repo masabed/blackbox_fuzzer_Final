@@ -1,0 +1,46 @@
+{
+  "target": "hammadshahir-ecommerce",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "Creation endpoint '/product.php?id=77' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Creation endpoint '/login.php' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /login.php",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "An object addressed by id at '/product.php' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /product.php",
+        "path": "/product.php",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "An object addressed by id at '/product-category.php' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /product-category.php",
+        "path": "/product-category.php",
+        "method": "GET"
+      }
+    }
+  ],
+  "source": "heuristic"
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "method": "PUT",
+    "path": "/api/store/carts/1/update",
+    "param_roles": {
+      "products": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "products"
+    ],
+    "has_object_id": true,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/api/store/carts/generate",
+    "param_roles": {
+      "user": "other",
+      "products": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "user",
+      "products"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/api/store/carts",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/api/signin",
+    "param_roles": {
+      "email": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "email"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/rest/user/whoami",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  }
+]

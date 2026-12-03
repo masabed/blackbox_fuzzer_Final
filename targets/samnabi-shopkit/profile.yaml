@@ -1,0 +1,67 @@
+# Target: samnabi/shopkit (elv-repos BELUGA datapoint).
+# Docker: web container "shopkit_web" (port 9091).
+# Run:    ./.venv/bin/python run.py --target samnabi-shopkit --no-llm
+#
+# Kirby 2.5.14 CMS + the Shopkit plugin, file-based (no SQL); cookie session.
+#
+# Auth:   POST /login (form: email, password, login, redirect) -> 302 + session
+#         cookie. No user id is returned.
+# Accounts: the storefront's own /account/register creates a customer with a
+#         RANDOM password and e-mails a reset link, and mail does not work in
+#         this container, so it cannot yield a usable login. Instead the app's
+#         own first-run installer (POST /panel/install) created one admin, and
+#         that admin then created the two customers through the panel's own
+#         "add user" form (POST /panel/users/add, role=customer). No file was
+#         written by hand.
+#
+# Cart (one route, POST /shop/cart, switched by `action`):
+#   action=add&uri=<page>&variant=<v>&quantity=<n>   quantity is cast with
+#       (int) and used as-is - there is no lower bound, so -5 stores a
+#       negative line and a negative subtotal.
+#   action=delete&id=<uri>::<variant>::              remove the line.
+#   GET /shop/cart                                   HTML cart with a
+#       "Subtotal" line.
+# Transactions live in the session, so there is no object id to swap between
+# users and no cross-user write to declare.
+name: "samnabi-shopkit"
+base_url: "http://localhost:9091"
+
+identities:
+  attacker: { email: "fzattacker@example.com", password: "Passw0rd123!" }
+  victim:   { email: "fzvictim@example.com",   password: "Passw0rd123!" }
+
+hints:
+  auth:
+    login_path: "/login"
+    method: "POST"
+    body_template: { email: "{email}", password: "{password}", login: "", redirect: "shop" }
+    body_format: "form"
+    session: "cookie"
+
+  flows:
+    order:
+      - name: "reset_cart"
+        method: "POST"
+        path: "/shop/cart"
+        form: true
+        identity: "attacker"
+        body:
+          action: "delete"
+          id: "shop/product-a::default::"
+      - name: "add"
+        method: "POST"
+        path: "/shop/cart"
+        form: true
+        identity: "attacker"
+        mutable_field: "quantity"
+        body:
+          action: "add"
+          uri: "shop/product-a"
+          variant: "default"
+          quantity: 1
+      - name: "view_cart"
+        method: "GET"
+        path: "/shop/cart"
+        identity: "attacker"
+        observe: true
+        totals: true

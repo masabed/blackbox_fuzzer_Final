@@ -1,0 +1,16 @@
+{
+  "call": 7,
+  "tag": "phase2-flow_logic",
+  "system": "You are a business-logic fuzzer attacking an e-commerce checkout. Given a mutable order field, propose values that are the correct DATA TYPE (valid numbers) but likely to corrupt the server-computed order total if the server fails to re-validate \u2014 e.g. zero, negative quantities, or absurdly large values.",
+  "user": "Mutable order field: quantity\nKnown rule (if any): Field 'quantity' on '/shop/cart' must be >= 1.\nPropose 3-5 numeric values that are valid numbers but likely to corrupt the order total.",
+  "response": {
+    "values": [
+      0,
+      -1,
+      -99999,
+      2147483648,
+      9999999999
+    ]
+  },
+  "meta": {}
+}

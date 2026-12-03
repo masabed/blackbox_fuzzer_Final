@@ -1,0 +1,57 @@
+{"ts": 1796272277.232977, "kind": "request", "hypothesis_id": "write-idor-1", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/updateUserSettingName", "status": 200, "size": 10}
+{"ts": 1796272277.296465, "kind": "request", "hypothesis_id": "logic-1", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272277.381272, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 601}
+{"ts": 1796272277.451827, "kind": "request", "hypothesis_id": "logic-2", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272277.528998, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 601}
+{"ts": 1796272277.596713, "kind": "request", "hypothesis_id": "logic-3", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272277.676424, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 601}
+{"ts": 1796272277.746832, "kind": "request", "hypothesis_id": "massassign-1", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272277.813408, "kind": "request", "hypothesis_id": "massassign-2", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272277.880575, "kind": "request", "hypothesis_id": "massassign-3", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272277.948416, "kind": "request", "hypothesis_id": "massassign-4", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.0213509, "kind": "request", "hypothesis_id": "massassign-5", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.093813, "kind": "request", "hypothesis_id": "massassign-6", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.164479, "kind": "request", "hypothesis_id": "massassign-7", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.236638, "kind": "request", "hypothesis_id": "massassign-8", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.31416, "kind": "request", "hypothesis_id": "massassign-9", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.413634, "kind": "request", "hypothesis_id": "massassign-10", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.476449, "kind": "request", "hypothesis_id": "massassign-11", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.542645, "kind": "request", "hypothesis_id": "massassign-12", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.609474, "kind": "request", "hypothesis_id": "massassign-13", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.6826172, "kind": "request", "hypothesis_id": "massassign-14", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.764523, "kind": "request", "hypothesis_id": "massassign-15", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272278.840018, "kind": "request", "hypothesis_id": "massassign-16", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272278.917251, "kind": "request", "hypothesis_id": "massassign-17", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272278.9924648, "kind": "request", "hypothesis_id": "massassign-18", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.068599, "kind": "request", "hypothesis_id": "massassign-19", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.146235, "kind": "request", "hypothesis_id": "massassign-20", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.220982, "kind": "request", "hypothesis_id": "massassign-21", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.313874, "kind": "request", "hypothesis_id": "massassign-22", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.3834682, "kind": "request", "hypothesis_id": "massassign-23", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.454931, "kind": "request", "hypothesis_id": "massassign-24", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.527028, "kind": "request", "hypothesis_id": "massassign-25", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.600984, "kind": "request", "hypothesis_id": "massassign-26", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.6749492, "kind": "request", "hypothesis_id": "massassign-27", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.747284, "kind": "request", "hypothesis_id": "massassign-28", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.819117, "kind": "request", "hypothesis_id": "massassign-29", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.898433, "kind": "request", "hypothesis_id": "massassign-30", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/login", "status": 200, "size": 6}
+{"ts": 1796272279.9698749, "kind": "request", "hypothesis_id": "flow-1", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272280.060732, "kind": "request", "hypothesis_id": "flow-1", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 601}
+{"ts": 1796272280.1352808, "kind": "request", "hypothesis_id": "flow-2", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272280.207309, "kind": "request", "hypothesis_id": "flow-2", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 601}
+{"ts": 1796272280.2810502, "kind": "request", "hypothesis_id": "flow-3", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 4}
+{"ts": 1796272280.354288, "kind": "request", "hypothesis_id": "flow-3", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 913}
+{"ts": 1796272280.430532, "kind": "request", "hypothesis_id": "write-idor-1", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/login?phone=13800000002&password=Passw0rd123", "status": 200, "size": 65}
+{"ts": 1796272280.505961, "kind": "request", "hypothesis_id": "write-idor-1", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/updateUserSettingName", "status": 200, "size": 4}
+{"ts": 1796272280.580106, "kind": "request", "hypothesis_id": "write-idor-1", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/login?phone=13800000002&password=Passw0rd123", "status": 200, "size": 75}
+{"ts": 1796272280.580361, "kind": "verify", "vuln_class": "write_idor", "hypothesis": "write-idor-1", "status": "confirmed", "detail": "attacker (attacker) changed victim's 'userName' 'fzvictim' -> 'fz-victim-idorfuzz' (sent 'fz-victim-idorfuzz', set) at /index.php/Home/Index/updateUserSettingName via body field 'uid'='39'"}
+{"ts": 1796272280.646611, "kind": "request", "hypothesis_id": "logic-1", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272280.725611, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 913}
+{"ts": 1796272280.726079, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-1", "status": "false_positive", "detail": "violates=True accepted=False final_ok=True (2xx body matched reject marker 'data error')"}
+{"ts": 1796272280.795132, "kind": "request", "hypothesis_id": "logic-2", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272280.8740711, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 913}
+{"ts": 1796272280.8746612, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-2", "status": "false_positive", "detail": "violates=True accepted=False final_ok=True (2xx body matched reject marker 'data error')"}
+{"ts": 1796272280.9431958, "kind": "request", "hypothesis_id": "logic-3", "method": "POST", "url": "http://localhost:9088/index.php/Home/Index/uploadOrder", "status": 200, "size": 11}
+{"ts": 1796272281.025022, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9088/index.php/Home/Index/getAllOrderData?uid=38", "status": 200, "size": 913}
+{"ts": 1796272281.0252979, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-3", "status": "false_positive", "detail": "violates=True accepted=False final_ok=True (2xx body matched reject marker 'data error')"}
+{"ts": 1796272281.026577, "kind": "score_class", "vuln_class": "write_idor", "confirmed": 1, "scored": false}

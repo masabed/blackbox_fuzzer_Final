@@ -1,0 +1,19 @@
+{
+  "call": 3,
+  "tag": "phase2-bola",
+  "system": "You are an API security tester. Given endpoints that reference an object by id, you identify which are Broken-Object-Level-Authorization (BOLA/IDOR) candidates and why.",
+  "user": "Object-reference endpoints:\n- POST /action.php\n- GET /product.php\n\nWhich are BOLA candidates? Return the endpoint keys.",
+  "response": {
+    "candidates": [
+      {
+        "endpoint": "POST /action.php",
+        "reason": "Action endpoints typically accept an object identifier (e.g., id in body/query) to perform a state-changing operation; without per-object ownership checks, an attacker can substitute another user's id to manipulate resources they don't own."
+      },
+      {
+        "endpoint": "GET /product.php",
+        "reason": "A GET with an object reference (e.g., ?id=) commonly returns a single record by id; if authorization isn't enforced at the object level, an attacker can enumerate or access products/resources belonging to other users or tenants."
+      }
+    ]
+  },
+  "meta": {}
+}

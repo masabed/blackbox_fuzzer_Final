@@ -1,0 +1,133 @@
+[
+  {
+    "method": "POST",
+    "path": "/cart/add/1",
+    "param_roles": {
+      "quantity": "quantity"
+    },
+    "returns": "",
+    "body_fields": [
+      "quantity"
+    ],
+    "has_object_id": true,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/login",
+    "param_roles": {
+      "email": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "email"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/rest/user/whoami",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart/add/{id}",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/products",
+    "param_roles": {
+      "category": "other",
+      "sale": "other"
+    },
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/products/{id}",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/contact",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/user/profile",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/wishlist",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/orders",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  }
+]

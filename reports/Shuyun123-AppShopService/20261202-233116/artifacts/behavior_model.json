@@ -1,0 +1,26 @@
+{
+  "target": "Shuyun123-AppShopService",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "Creation endpoint '/index.php/Home/Index/uploadOrder' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/uploadOrder",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Creation endpoint '/index.php/Home/Index/login' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /index.php/Home/Index/login",
+        "field": "role",
+        "candidate": true
+      }
+    }
+  ],
+  "source": "heuristic"
+}

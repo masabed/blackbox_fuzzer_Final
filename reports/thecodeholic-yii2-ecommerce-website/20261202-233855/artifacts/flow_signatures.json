@@ -1,0 +1,138 @@
+[
+  {
+    "method": "POST",
+    "path": "/cart/add",
+    "param_roles": {
+      "id": "object_id"
+    },
+    "returns": "owner_object",
+    "body_fields": [
+      "id"
+    ],
+    "has_object_id": true,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/cart/change-quantity",
+    "param_roles": {
+      "id": "object_id",
+      "quantity": "quantity"
+    },
+    "returns": "owner_object",
+    "body_fields": [
+      "id",
+      "quantity"
+    ],
+    "has_object_id": true,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart/index",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/site/login",
+    "param_roles": {
+      "email": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "email"
+    ],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/rest/user/whoami",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart/add",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/profile/index",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart/delete",
+    "param_roles": {
+      "id": "object_id"
+    },
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart/checkout",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/profile/update-address",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/profile/update-account",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  }
+]

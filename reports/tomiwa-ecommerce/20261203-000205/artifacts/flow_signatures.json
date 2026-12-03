@@ -1,0 +1,180 @@
+[
+  {
+    "method": "GET",
+    "path": "/cart-remove-item?id=19",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/item?id=19",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/item?id=19",
+    "param_roles": {
+      "cart": "other",
+      "id": "object_id",
+      "title": "other",
+      "price": "monetary",
+      "description": "other",
+      "category": "other",
+      "quantity": "quantity",
+      "image": "other",
+      "token": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "cart",
+      "id",
+      "title",
+      "price",
+      "description",
+      "category",
+      "quantity",
+      "image",
+      "token"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/login",
+    "param_roles": {
+      "email": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "email"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/rest/user/whoami",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/profile",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/privacy-policy",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/contact.html",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/item",
+    "param_roles": {
+      "id": "object_id"
+    },
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/products",
+    "param_roles": {
+      "c": "other"
+    },
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/about",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/faq",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/orders",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  }
+]

@@ -1,0 +1,73 @@
+# Target: thecodeholic/yii2-ecommerce-website (elv-repos BELUGA datapoint).
+# Docker: web container "yii2ecommerce_web" (port 9067), db "yii2ecommerce_db".
+# Run:    ./.venv/bin/python run.py --target thecodeholic-yii2-ecommerce-website --no-llm
+#
+# Yii2 frontend, cookie session. Every POST needs the CSRF token, sent either
+# as the `_csrf-frontend` form field or as the `X-CSRF-Token` header (the value
+# printed in <meta name="csrf-token"> and in the hidden input of the login form).
+#
+# Auth:   POST /site/login (form: LoginForm[username], LoginForm[password]).
+#         The token is fetched from GET /site/login and replayed on later
+#         writes as X-CSRF-Token (hints.auth.csrf below).
+# Signup: POST /site/signup (form: SignupForm[username|firstname|lastname|
+#         email|password]). Both accounts below (user ids 2 and 3) were made
+#         through this endpoint. In this container the signup action answers 500
+#         because the mailer class (Swift_Message) is missing, but the user row
+#         is saved as inactive first. Activation went through the app's own
+#         GET /site/verify-email?token=..., with the token read from the user
+#         table (stand-in for the verification email); no row was inserted or
+#         updated by hand.
+#
+# Cart (JSON actions, session user only):
+#   POST /cart/add              id=<product>                  add one unit
+#   POST /cart/change-quantity  id=<product>&quantity=<n>     set quantity -
+#                               CartItem only checks "integer", so negative
+#                               and zero values are stored; the JSON answer
+#                               carries the recomputed total ("price").
+#   GET  /cart/index            HTML cart page.
+# The cart is scoped to the session user (no object id on the wire), so there
+# is no cross-user write to declare.
+name: "thecodeholic-yii2-ecommerce-website"
+base_url: "http://localhost:9067"
+
+identities:
+  attacker: { username: "fzattacker", password: "Passw0rd123!", user_id: 2 }
+  victim:   { username: "fzvictim",   password: "Passw0rd123!", user_id: 3 }
+
+hints:
+  auth:
+    login_path: "/site/login"
+    method: "POST"
+    body_template: { "LoginForm[username]": "{username}", "LoginForm[password]": "{password}" }
+    body_format: "form"
+    session: "cookie"
+    csrf:
+      get_path: "/site/login"
+      field: "_csrf-frontend"
+      input: "_csrf-frontend"
+      header: "X-CSRF-Token"
+
+  flows:
+    order:
+      - name: "add"
+        method: "POST"
+        path: "/cart/add"
+        form: true
+        identity: "attacker"
+        body:
+          id: 1
+      - name: "set_qty"
+        method: "POST"
+        path: "/cart/change-quantity"
+        form: true
+        identity: "attacker"
+        mutable_field: "quantity"
+        body:
+          id: 1
+          quantity: 1
+      - name: "view_cart"
+        method: "GET"
+        path: "/cart/index"
+        identity: "attacker"
+        observe: true
+        totals: true

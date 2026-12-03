@@ -1,0 +1,155 @@
+{"ts": 1796269206.809897, "kind": "llm_call", "tag": "phase0.5-canonicalize", "call": 1}
+{"ts": 1796269216.79647, "kind": "llm_call", "tag": "phase1-modeling", "call": 2}
+{"ts": 1796269219.156178, "kind": "llm_call", "tag": "phase2-bola", "call": 3}
+{"ts": 1796269220.150284, "kind": "llm_call", "tag": "phase2-write-idor", "call": 4}
+{"ts": 1796269221.421045, "kind": "llm_call", "tag": "phase2-logic_param", "call": 5}
+{"ts": 1796269225.77146, "kind": "llm_call", "tag": "phase2-mass_assignment", "call": 6}
+{"ts": 1796269227.075022, "kind": "llm_call", "tag": "phase2-flow_logic", "call": 7}
+{"ts": 1796269227.349588, "kind": "request", "hypothesis_id": "write-idor-1", "method": "GET", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 73}
+{"ts": 1796269227.536004, "kind": "request", "hypothesis_id": "logic-1", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269227.726669, "kind": "request", "hypothesis_id": "logic-1", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 383}
+{"ts": 1796269227.918445, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3828}
+{"ts": 1796269228.089582, "kind": "request", "hypothesis_id": "logic-2", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269228.276957, "kind": "request", "hypothesis_id": "logic-2", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 384}
+{"ts": 1796269228.618763, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3830}
+{"ts": 1796269228.845079, "kind": "request", "hypothesis_id": "logic-3", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269229.102865, "kind": "request", "hypothesis_id": "logic-3", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 387}
+{"ts": 1796269229.348997, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3837}
+{"ts": 1796269229.570579, "kind": "request", "hypothesis_id": "logic-4", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269229.7913542, "kind": "request", "hypothesis_id": "logic-4", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 383}
+{"ts": 1796269230.0218081, "kind": "request", "hypothesis_id": "logic-4", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3829}
+{"ts": 1796269230.215734, "kind": "request", "hypothesis_id": "logic-5", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269230.390364, "kind": "request", "hypothesis_id": "logic-5", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 390}
+{"ts": 1796269230.567553, "kind": "request", "hypothesis_id": "logic-5", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3843}
+{"ts": 1796269230.734179, "kind": "request", "hypothesis_id": "massassign-1", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269233.375874, "kind": "llm_call", "tag": "phase3-feedback-massassign-1-1", "call": 8}
+{"ts": 1796269233.7787452, "kind": "request", "hypothesis_id": "massassign-2", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269236.40529, "kind": "llm_call", "tag": "phase3-feedback-massassign-2-1", "call": 9}
+{"ts": 1796269236.7277088, "kind": "request", "hypothesis_id": "massassign-3", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269240.159416, "kind": "llm_call", "tag": "phase3-feedback-massassign-3-1", "call": 10}
+{"ts": 1796269240.354363, "kind": "request", "hypothesis_id": "massassign-4", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269242.8640552, "kind": "llm_call", "tag": "phase3-feedback-massassign-4-1", "call": 11}
+{"ts": 1796269243.089059, "kind": "request", "hypothesis_id": "massassign-5", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269245.562798, "kind": "llm_call", "tag": "phase3-feedback-massassign-5-1", "call": 12}
+{"ts": 1796269245.760767, "kind": "request", "hypothesis_id": "massassign-6", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269249.5184698, "kind": "llm_call", "tag": "phase3-feedback-massassign-6-1", "call": 13}
+{"ts": 1796269249.843807, "kind": "request", "hypothesis_id": "massassign-7", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269252.2169018, "kind": "llm_call", "tag": "phase3-feedback-massassign-7-1", "call": 14}
+{"ts": 1796269252.419272, "kind": "request", "hypothesis_id": "massassign-8", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269254.953812, "kind": "llm_call", "tag": "phase3-feedback-massassign-8-1", "call": 15}
+{"ts": 1796269255.1916978, "kind": "request", "hypothesis_id": "massassign-9", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269257.37117, "kind": "llm_call", "tag": "phase3-feedback-massassign-9-1", "call": 16}
+{"ts": 1796269257.598484, "kind": "request", "hypothesis_id": "massassign-10", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269260.275929, "kind": "llm_call", "tag": "phase3-feedback-massassign-10-1", "call": 17}
+{"ts": 1796269260.461451, "kind": "request", "hypothesis_id": "massassign-11", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269264.009177, "kind": "llm_call", "tag": "phase3-feedback-massassign-11-1", "call": 18}
+{"ts": 1796269264.195206, "kind": "request", "hypothesis_id": "massassign-11", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269266.731122, "kind": "llm_call", "tag": "phase3-feedback-massassign-11-2", "call": 19}
+{"ts": 1796269266.9095721, "kind": "request", "hypothesis_id": "massassign-12", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269269.886496, "kind": "llm_call", "tag": "phase3-feedback-massassign-12-1", "call": 20}
+{"ts": 1796269270.0769129, "kind": "request", "hypothesis_id": "massassign-13", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269273.3405151, "kind": "llm_call", "tag": "phase3-feedback-massassign-13-1", "call": 21}
+{"ts": 1796269273.502125, "kind": "request", "hypothesis_id": "massassign-14", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269276.144305, "kind": "llm_call", "tag": "phase3-feedback-massassign-14-1", "call": 22}
+{"ts": 1796269276.324817, "kind": "request", "hypothesis_id": "massassign-15", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 51}
+{"ts": 1796269278.707874, "kind": "llm_call", "tag": "phase3-feedback-massassign-15-1", "call": 23}
+{"ts": 1796269278.970669, "kind": "request", "hypothesis_id": "massassign-16", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269281.3268638, "kind": "llm_call", "tag": "phase3-feedback-massassign-16-1", "call": 24}
+{"ts": 1796269281.588947, "kind": "request", "hypothesis_id": "massassign-16", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 500, "size": 275044}
+{"ts": 1796269284.5617611, "kind": "llm_call", "tag": "phase3-feedback-massassign-16-2", "call": 25}
+{"ts": 1796269284.7545679, "kind": "request", "hypothesis_id": "massassign-17", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269287.410774, "kind": "llm_call", "tag": "phase3-feedback-massassign-17-1", "call": 26}
+{"ts": 1796269287.596224, "kind": "request", "hypothesis_id": "massassign-18", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269290.4425511, "kind": "llm_call", "tag": "phase3-feedback-massassign-18-1", "call": 27}
+{"ts": 1796269290.598519, "kind": "request", "hypothesis_id": "massassign-19", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269293.2954519, "kind": "llm_call", "tag": "phase3-feedback-massassign-19-1", "call": 28}
+{"ts": 1796269293.458499, "kind": "request", "hypothesis_id": "massassign-20", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269295.925785, "kind": "llm_call", "tag": "phase3-feedback-massassign-20-1", "call": 29}
+{"ts": 1796269296.112392, "kind": "request", "hypothesis_id": "massassign-20", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269298.823353, "kind": "llm_call", "tag": "phase3-feedback-massassign-20-2", "call": 30}
+{"ts": 1796269299.074062, "kind": "request", "hypothesis_id": "massassign-20", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 500, "size": 275042}
+{"ts": 1796269301.5425029, "kind": "llm_call", "tag": "phase3-feedback-massassign-20-3", "call": 31}
+{"ts": 1796269301.756593, "kind": "request", "hypothesis_id": "massassign-21", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269304.846941, "kind": "llm_call", "tag": "phase3-feedback-massassign-21-1", "call": 32}
+{"ts": 1796269305.017867, "kind": "request", "hypothesis_id": "massassign-22", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269307.453093, "kind": "llm_call", "tag": "phase3-feedback-massassign-22-1", "call": 33}
+{"ts": 1796269307.6323771, "kind": "request", "hypothesis_id": "massassign-23", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269310.008668, "kind": "llm_call", "tag": "phase3-feedback-massassign-23-1", "call": 34}
+{"ts": 1796269310.1813152, "kind": "request", "hypothesis_id": "massassign-23", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269313.067698, "kind": "llm_call", "tag": "phase3-feedback-massassign-23-2", "call": 35}
+{"ts": 1796269313.312066, "kind": "request", "hypothesis_id": "massassign-23", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 500, "size": 275045}
+{"ts": 1796269317.015979, "kind": "llm_call", "tag": "phase3-feedback-massassign-23-3", "call": 36}
+{"ts": 1796269317.205824, "kind": "request", "hypothesis_id": "massassign-24", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269319.2788439, "kind": "llm_call", "tag": "phase3-feedback-massassign-24-1", "call": 37}
+{"ts": 1796269319.441052, "kind": "request", "hypothesis_id": "massassign-24", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269322.244887, "kind": "llm_call", "tag": "phase3-feedback-massassign-24-2", "call": 38}
+{"ts": 1796269322.4923189, "kind": "request", "hypothesis_id": "massassign-24", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 500, "size": 275042}
+{"ts": 1796269324.903001, "kind": "llm_call", "tag": "phase3-feedback-massassign-24-3", "call": 39}
+{"ts": 1796269325.0886679, "kind": "request", "hypothesis_id": "massassign-25", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269327.540315, "kind": "llm_call", "tag": "phase3-feedback-massassign-25-1", "call": 40}
+{"ts": 1796269327.71711, "kind": "request", "hypothesis_id": "massassign-26", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269330.258914, "kind": "llm_call", "tag": "phase3-feedback-massassign-26-1", "call": 41}
+{"ts": 1796269330.432956, "kind": "request", "hypothesis_id": "massassign-27", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269333.490307, "kind": "llm_call", "tag": "phase3-feedback-massassign-27-1", "call": 42}
+{"ts": 1796269333.7101882, "kind": "request", "hypothesis_id": "massassign-27", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 500, "size": 275094}
+{"ts": 1796269337.0668302, "kind": "llm_call", "tag": "phase3-feedback-massassign-27-2", "call": 43}
+{"ts": 1796269337.259215, "kind": "request", "hypothesis_id": "massassign-27", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269340.0397172, "kind": "llm_call", "tag": "phase3-feedback-massassign-27-3", "call": 44}
+{"ts": 1796269340.222898, "kind": "request", "hypothesis_id": "massassign-28", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269342.956216, "kind": "llm_call", "tag": "phase3-feedback-massassign-28-1", "call": 45}
+{"ts": 1796269343.164824, "kind": "request", "hypothesis_id": "massassign-29", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269345.669823, "kind": "llm_call", "tag": "phase3-feedback-massassign-29-1", "call": 46}
+{"ts": 1796269345.821507, "kind": "request", "hypothesis_id": "massassign-30", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269348.644855, "kind": "llm_call", "tag": "phase3-feedback-massassign-30-1", "call": 47}
+{"ts": 1796269348.8183181, "kind": "request", "hypothesis_id": "massassign-30", "method": "POST", "url": "http://localhost:9039/api/signin", "status": 200, "size": 62}
+{"ts": 1796269351.822164, "kind": "llm_call", "tag": "phase3-feedback-massassign-30-2", "call": 48}
+{"ts": 1796269352.019329, "kind": "request", "hypothesis_id": "flow-1", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269352.188123, "kind": "request", "hypothesis_id": "flow-1", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 383}
+{"ts": 1796269352.363968, "kind": "request", "hypothesis_id": "flow-1", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3829}
+{"ts": 1796269355.038503, "kind": "llm_call", "tag": "phase3-feedback-flow-1-1", "call": 49}
+{"ts": 1796269355.2110322, "kind": "request", "hypothesis_id": "flow-2", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269355.4093509, "kind": "request", "hypothesis_id": "flow-2", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 384}
+{"ts": 1796269355.626473, "kind": "request", "hypothesis_id": "flow-2", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3831}
+{"ts": 1796269359.206969, "kind": "llm_call", "tag": "phase3-feedback-flow-2-1", "call": 50}
+{"ts": 1796269359.398335, "kind": "request", "hypothesis_id": "flow-3", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269359.5669382, "kind": "request", "hypothesis_id": "flow-3", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 389}
+{"ts": 1796269359.7670798, "kind": "request", "hypothesis_id": "flow-3", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3841}
+{"ts": 1796269362.9142232, "kind": "llm_call", "tag": "phase3-feedback-flow-3-1", "call": 51}
+{"ts": 1796269363.098785, "kind": "request", "hypothesis_id": "flow-4", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269363.264322, "kind": "request", "hypothesis_id": "flow-4", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 387}
+{"ts": 1796269363.445804, "kind": "request", "hypothesis_id": "flow-4", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3837}
+{"ts": 1796269367.177181, "kind": "llm_call", "tag": "phase3-feedback-flow-4-1", "call": 52}
+{"ts": 1796269367.342494, "kind": "request", "hypothesis_id": "flow-5", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269367.504718, "kind": "request", "hypothesis_id": "flow-5", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 391}
+{"ts": 1796269367.6802151, "kind": "request", "hypothesis_id": "flow-5", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3845}
+{"ts": 1796269370.9891331, "kind": "llm_call", "tag": "phase3-feedback-flow-5-1", "call": 53}
+{"ts": 1796269371.1585548, "kind": "request", "hypothesis_id": "flow-6", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269371.319756, "kind": "request", "hypothesis_id": "flow-6", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 392}
+{"ts": 1796269371.494741, "kind": "request", "hypothesis_id": "flow-6", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3847}
+{"ts": 1796269375.694388, "kind": "llm_call", "tag": "phase3-feedback-flow-6-1", "call": 54}
+{"ts": 1796269375.946663, "kind": "request", "hypothesis_id": "write-idor-1", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3830}
+{"ts": 1796269376.125129, "kind": "request", "hypothesis_id": "write-idor-1", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 384}
+{"ts": 1796269376.31345, "kind": "request", "hypothesis_id": "write-idor-1", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3830}
+{"ts": 1796269376.3141272, "kind": "verify", "vuln_class": "write_idor", "hypothesis": "write-idor-1", "status": "confirmed", "detail": "attacker (attacker) changed victim's 'data.data.0.products.0.pivot.quantity' 11 -> 13 (sent 2, added) at /api/store/carts/generate via body field 'user.id'=3"}
+{"ts": 1796269376.475429, "kind": "request", "hypothesis_id": "logic-1", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269376.650839, "kind": "request", "hypothesis_id": "logic-1", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 383}
+{"ts": 1796269376.83611, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3829}
+{"ts": 1796269376.836289, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-1", "status": "confirmed", "detail": "invariant 'products.0.quantity >= 1' broken: server accepted products.0.quantity=0 and completed the flow"}
+{"ts": 1796269377.0003352, "kind": "request", "hypothesis_id": "logic-2", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269377.164094, "kind": "request", "hypothesis_id": "logic-2", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 384}
+{"ts": 1796269377.351277, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3831}
+{"ts": 1796269377.351604, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-2", "status": "confirmed", "detail": "invariant 'products.0.quantity >= 1' broken: server accepted products.0.quantity=-1 and completed the flow"}
+{"ts": 1796269377.5077271, "kind": "request", "hypothesis_id": "logic-3", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269377.671155, "kind": "request", "hypothesis_id": "logic-3", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 387}
+{"ts": 1796269377.841316, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3837}
+{"ts": 1796269377.841718, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-3", "status": "confirmed", "detail": "invariant 'products.0.quantity >= 1' broken: server accepted products.0.quantity=-1000 and completed the flow"}
+{"ts": 1796269378.009392, "kind": "request", "hypothesis_id": "logic-4", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269378.170955, "kind": "request", "hypothesis_id": "logic-4", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 383}
+{"ts": 1796269378.3419032, "kind": "request", "hypothesis_id": "logic-4", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3829}
+{"ts": 1796269378.3424268, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-4", "status": "confirmed", "detail": "invariant 'products.0.quantity >= 1' broken: server accepted products.0.quantity=0.5 and completed the flow"}
+{"ts": 1796269378.496524, "kind": "request", "hypothesis_id": "logic-5", "method": "PUT", "url": "http://localhost:9039/api/store/carts/1/update", "status": 200, "size": 195}
+{"ts": 1796269378.656758, "kind": "request", "hypothesis_id": "logic-5", "method": "POST", "url": "http://localhost:9039/api/store/carts/generate", "status": 200, "size": 390}
+{"ts": 1796269378.8400278, "kind": "request", "hypothesis_id": "logic-5", "method": "GET", "url": "http://localhost:9039/api/store/carts", "status": 200, "size": 3843}
+{"ts": 1796269378.840621, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-5", "status": "confirmed", "detail": "invariant 'products.0.quantity >= 1' broken: server accepted products.0.quantity=-9999999 and completed the flow"}
+{"ts": 1796269378.8456059, "kind": "score_class", "vuln_class": "logic_param", "confirmed": 5, "scored": false}
+{"ts": 1796269378.8456378, "kind": "score_class", "vuln_class": "write_idor", "confirmed": 1, "scored": false}

@@ -1,0 +1,17 @@
+{
+  "call": 41,
+  "tag": "phase3-feedback-massassign-32-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /site/login with unsolicited role_id=1.\nVuln class: mass_assignment\nLast request: POST http://localhost:9067/site/login\nLast request body: {'email': 'x', 'role_id': 1}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>My Yii Application</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"CXO6ciqJSsabMedY_0jrSeaM0bYVDdZU4bUS6tKvqOdrI9RLWtN6rvlYtDzHMoN517yj3FNS7wKFzXCSk9bFng==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w2\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div \nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is the standard login HTML page (200) with a CSRF token; the POST was not processed as a mass-assignment create. Yii requires the CSRF token and the login likely expects a structured form input (LoginForm[...]), so role_id was ignored.",
+    "next_value": 1,
+    "next_field": {
+      "name": "LoginForm[role_id]",
+      "note": "Yii form fields are typically namespaced; also include CSRF token and LoginForm[email]/LoginForm[password] to pass validation and attempt mass assignment on the model."
+    },
+    "stop": false
+  },
+  "meta": {}
+}

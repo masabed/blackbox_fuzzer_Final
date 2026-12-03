@@ -1,0 +1,259 @@
+{
+  "target": "tomiwa-ecommerce",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/cart-remove-item?id=19",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": []
+    },
+    {
+      "method": "GET",
+      "path": "/item?id=19",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": []
+    },
+    {
+      "method": "POST",
+      "path": "/item?id=19",
+      "params": [],
+      "body_fields": [
+        "cart",
+        "id",
+        "title",
+        "price",
+        "description",
+        "category",
+        "quantity",
+        "image",
+        "token"
+      ],
+      "is_object_ref": false,
+      "examples": []
+    },
+    {
+      "method": "GET",
+      "path": "/cart",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/cart",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "body_fields": [
+        "email"
+      ],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/login",
+          "status": 200,
+          "request_body": {
+            "email": "123@gmail.com"
+          },
+          "response_body": {}
+        },
+        {
+          "url": "http://localhost:9097/login",
+          "status": 200,
+          "request_body": {
+            "email": "victim@test.local"
+          },
+          "response_body": {}
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/rest/user/whoami",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/profile",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/profile",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/privacy-policy",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/privacy-policy",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/contact.html",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/contact.html",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/item",
+      "params": [
+        "id"
+      ],
+      "body_fields": [],
+      "is_object_ref": true,
+      "examples": [
+        {
+          "url": "http://localhost:9097/item?id=21",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        },
+        {
+          "url": "http://localhost:9097/item?id=34",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        },
+        {
+          "url": "http://localhost:9097/item?id=31",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "params": [
+        "c"
+      ],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/products",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        },
+        {
+          "url": "http://localhost:9097/products?c=Dairy & Eggs",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        },
+        {
+          "url": "http://localhost:9097/products?c=Baking",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/about",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/about",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/faq",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/faq",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9097/orders",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <!-- Basic Page Needs\n  ================================================== -->\n  <meta charset=\"utf-8\">\n  <title>Yem Yem Supermarket</title>\n\n  <!-- Mobile Specific Metas\n  ================================================== -->\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"description\" content=\"Yem-Yem Supermarket\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">\n  <meta name=\"author\" c\u2026"
+        }
+      ]
+    }
+  ]
+}

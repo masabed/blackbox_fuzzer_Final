@@ -1,0 +1,16 @@
+{
+  "call": 5,
+  "tag": "phase2-logic_param",
+  "system": "You are a business-logic fuzzer. Given a numeric field and its invariant, you propose values that are the correct DATA TYPE but semantically abusive \u2014 they satisfy a naive type check yet violate the business rule (e.g. negative or zero quantities, huge values).",
+  "user": "Field: quantity\nKnown invariant: Field 'quantity' on '/cart/add/1' must be >= 1.\nPropose 3-5 numeric values that are valid numbers but violate this invariant to create an abusive order.",
+  "response": {
+    "values": [
+      0,
+      -1,
+      -100,
+      -2147483648,
+      0.0001
+    ]
+  },
+  "meta": {}
+}

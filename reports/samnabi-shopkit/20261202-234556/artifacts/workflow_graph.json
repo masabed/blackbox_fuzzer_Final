@@ -1,0 +1,372 @@
+{
+  "target": "samnabi-shopkit",
+  "steps": [
+    {
+      "endpoint": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "body_fields": [
+          "email"
+        ],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/login",
+            "status": 200,
+            "request_body": {
+              "email": "fzattacker@example.com"
+            },
+            "response_body": {}
+          },
+          {
+            "url": "http://localhost:9091/login",
+            "status": 200,
+            "request_body": {
+              "email": "fzvictim@example.com"
+            },
+            "response_body": {}
+          }
+        ]
+      },
+      "depends_on": [],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Shop &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\">\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step0"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/rest/user/whoami",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/rest/user/whoami",
+            "status": 404,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"Sorry, we couldn&#8217;t find this page for you.\">\n\n\t<title>Page not found &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step1"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/panel/users/fzattacker/edit",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/panel/users/fzattacker/edit",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <meta charset=\"utf-8\" />\n\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n  <title>Test Shop | Panel</title>\n\n  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/panel.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/form.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/plugins/css?v=2.5.14\">\n    \u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step2"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/shop/cart",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/shop/cart",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Cart &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\">\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step3"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/shop/orders",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/shop/orders",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Orders &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step4"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/shop/product-b",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/shop/product-b",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"Default: $4999 / Stylish red sneakers for casual outings.\">\n\n\t<title>Red Sneakers &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<di\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step5"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/contact",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/contact",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Contact &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"use\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step6"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/about",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/about",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>About &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\"\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step7"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/shop/product-a",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/shop/product-a",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"Default: $2500 / A comfortable blue t-shirt for everyday wear.\">\n\n\t<title>Blue T-Shirt &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step8"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/search",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/search",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Search &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step9"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/panel/pages/shop/add",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/panel/pages/shop/add",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Shop &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\">\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step10"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/panel/users/fzattacker/avatar",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/panel/users/fzattacker/avatar",
+            "status": 500,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <meta charset=\"utf-8\" />\n\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n  <title>Test Shop | Panel</title>\n\n  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/panel.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/form.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/plugins/css?v=2.5.14\">\n    \u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step11"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/panel/users/fzattacker/delete",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/panel/users/fzattacker/delete",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <meta charset=\"utf-8\" />\n\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n  <title>Test Shop | Panel</title>\n\n  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/panel.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/form.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/plugins/css?v=2.5.14\">\n    \u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step12"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/panel/search",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/panel/search",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Shop &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\">\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step13"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/panel/users",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/panel/users",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Shop &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\">\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step14"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/panel/",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9091/panel/",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Shop &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\">\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step15"
+      ],
+      "extracts": {}
+    }
+  ]
+}

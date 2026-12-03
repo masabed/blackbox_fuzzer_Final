@@ -1,0 +1,94 @@
+{
+  "call": 1,
+  "tag": "phase0.5-canonicalize",
+  "system": "You are a web-application security analyst. You read a black-box API's observed endpoints and canonicalize each one: assign a semantic ROLE to every path parameter and body field, and classify what the response represents. You never invent endpoints or fields \u2014 you only label the ones given. Roles you may assign: object_id (addresses a specific object), quantity (a count that should stay >= 1), monetary (money that should stay >= 0), privilege_field (role/admin flags a client must not set), or other. Response classes: owner_object (data scoped to one user/owner), collection (a public or multi-owner listing), or other.",
+  "user": "Observed endpoints (templated; {id} already marks a detected object reference):\n- POST /cart/add/1  body_fields=['quantity']  params=[]\n- GET /cart  body_fields=[]  params=[]\n- POST /login  body_fields=['email']  params=[]\n- GET /  body_fields=[]  params=[]\n- GET /rest/user/whoami  body_fields=[]  params=[]\n- GET /products  body_fields=[]  params=['category', 'sale']\n- GET /cart/add/{id}  body_fields=[]  params=[]\n- GET /products/{id}  body_fields=[]  params=[]\n- GET /wishlist  body_fields=[]  params=[]\n- GET /orders  body_fields=[]  params=[]\n- GET /contact  body_fields=[]  params=[]\n- GET /user/profile  body_fields=[]  params=[]\n\nCanonicalize each. Use the exact endpoint keys above as 'endpoint'. Mark has_object_id=true when the path addresses one object, set returns, and give param_roles only for the listed fields/params.",
+  "response": {
+    "signatures": [
+      {
+        "endpoint": "POST /cart/add/1  body_fields=['quantity']  params=[]",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "quantity": "quantity"
+        }
+      },
+      {
+        "endpoint": "GET /cart  body_fields=[]  params=[]",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "POST /login  body_fields=['email']  params=[]",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {
+          "email": "other"
+        }
+      },
+      {
+        "endpoint": "GET /  body_fields=[]  params=[]",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /rest/user/whoami  body_fields=[]  params=[]",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /products  body_fields=[]  params=['category', 'sale']",
+        "has_object_id": false,
+        "returns": "collection",
+        "param_roles": {
+          "category": "other",
+          "sale": "other"
+        }
+      },
+      {
+        "endpoint": "GET /cart/add/{id}  body_fields=[]  params=[]",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "GET /products/{id}  body_fields=[]  params=[]",
+        "has_object_id": true,
+        "returns": "other",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "GET /wishlist  body_fields=[]  params=[]",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /orders  body_fields=[]  params=[]",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /contact  body_fields=[]  params=[]",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /user/profile  body_fields=[]  params=[]",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      }
+    ]
+  },
+  "meta": {}
+}

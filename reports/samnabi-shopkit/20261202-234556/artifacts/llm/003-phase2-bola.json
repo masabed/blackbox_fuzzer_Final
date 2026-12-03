@@ -1,0 +1,23 @@
+{
+  "call": 3,
+  "tag": "phase2-bola",
+  "system": "You are an API security tester. Given endpoints that reference an object by id, you identify which are Broken-Object-Level-Authorization (BOLA/IDOR) candidates and why.",
+  "user": "Object-reference endpoints:\n- POST /shop/cart\n- GET /panel/users/fzattacker/edit\n- GET /panel/users/fzattacker/avatar\n- GET /panel/users/fzattacker/delete\n\nWhich are BOLA candidates? Return the endpoint keys.",
+  "response": {
+    "candidates": [
+      {
+        "endpoint": "GET /panel/users/fzattacker/edit",
+        "reason": "Username 'fzattacker' is a user-controlled object reference in the path; substituting another username could expose/modify another user's edit interface without authorization checks."
+      },
+      {
+        "endpoint": "GET /panel/users/fzattacker/avatar",
+        "reason": "Username in the path is a direct object reference; changing it to another user's identifier may allow unauthorized access to another user's avatar resource."
+      },
+      {
+        "endpoint": "GET /panel/users/fzattacker/delete",
+        "reason": "Username in the path references a specific user object; manipulating it could let an attacker trigger deletion of another user's account without proper ownership/authorization validation."
+      }
+    ]
+  },
+  "meta": {}
+}

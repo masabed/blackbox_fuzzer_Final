@@ -1,0 +1,22 @@
+{
+  "call": 51,
+  "tag": "phase3-feedback-flow-6-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Drive the order flow with 'quantity'=999999999; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).\nVuln class: flow_logic\nLast request: GET http://localhost:9075/cart\nLast request body: None\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>LiberuEcommerce</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\">\n    <meta property=\"og:description\" content=\"Your premier ecommerce destination\">\n    <meta proper\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "GET /cart returned the standard HTML cart page with a CSRF token; no order flow driven yet. Need to POST to add an item with the oversized quantity.",
+    "next_value": 999999999,
+    "next_field": {
+      "method": "POST",
+      "path": "/cart/add",
+      "body": {
+        "product_id": 1,
+        "quantity": 999999999,
+        "_token": "rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H"
+      }
+    },
+    "stop": false
+  },
+  "meta": {}
+}

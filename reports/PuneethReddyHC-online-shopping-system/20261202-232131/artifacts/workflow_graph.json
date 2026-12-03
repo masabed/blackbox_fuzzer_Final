@@ -1,0 +1,155 @@
+{
+  "target": "PuneethReddyHC-online-shopping-system",
+  "steps": [
+    {
+      "endpoint": {
+        "method": "POST",
+        "path": "/login.php",
+        "params": [],
+        "body_fields": [
+          "email"
+        ],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9045/login.php",
+            "status": 200,
+            "request_body": {
+              "email": "fz_attacker@example.com"
+            },
+            "response_body": {}
+          },
+          {
+            "url": "http://localhost:9045/login.php",
+            "status": 200,
+            "request_body": {
+              "email": "fz_victim@example.com"
+            },
+            "response_body": {}
+          }
+        ]
+      },
+      "depends_on": [],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9045/",
+            "status": 200,
+            "request_body": null,
+            "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step0"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/rest/user/whoami",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9045/rest/user/whoami",
+            "status": 404,
+            "request_body": null,
+            "response_body": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on this server.</p>\n<hr>\n<address>Apache/2.4.54 (Debian) Server at localhost Port 9045</address>\n</body></html>\n"
+          }
+        ]
+      },
+      "depends_on": [
+        "step1"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/product.php",
+        "params": [
+          "p"
+        ],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9045/product.php?p=61",
+            "status": 200,
+            "request_body": null,
+            "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+          },
+          {
+            "url": "http://localhost:9045/product.php?p=63",
+            "status": 200,
+            "request_body": null,
+            "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+          },
+          {
+            "url": "http://localhost:9045/product.php?p=79",
+            "status": 200,
+            "request_body": null,
+            "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step2"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/store.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9045/store.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step3"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/cart.php",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9045/cart.php",
+            "status": 200,
+            "request_body": null,
+            "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step4"
+      ],
+      "extracts": {}
+    }
+  ]
+}

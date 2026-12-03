@@ -1,0 +1,15 @@
+{
+  "call": 3,
+  "tag": "phase2-bola",
+  "system": "You are an API security tester. Given endpoints that reference an object by id, you identify which are Broken-Object-Level-Authorization (BOLA/IDOR) candidates and why.",
+  "user": "Object-reference endpoints:\n- POST /cart\n- GET /product/test-product-b\n- GET /product/test-product-a\n- GET /category/electronics\n\nWhich are BOLA candidates? Return the endpoint keys.",
+  "response": {
+    "candidates": [
+      {
+        "endpoint": "POST /cart",
+        "reason": "Cart is a user-owned resource; without proper authorization checks, a request could create or manipulate carts belonging to other users (e.g. via a supplied userId or cartId in the body)."
+      }
+    ]
+  },
+  "meta": {}
+}

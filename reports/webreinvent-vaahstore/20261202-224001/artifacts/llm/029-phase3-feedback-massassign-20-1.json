@@ -1,0 +1,22 @@
+{
+  "call": 29,
+  "tag": "phase3-feedback-massassign-20-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /api/signin with unsolicited isAdmin=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9039/api/signin\nLast request body: {'email': 'x', 'isAdmin': True}\nResponse status: 200\nResponse body (truncated): {'success': False, 'errors': ['The password field is required.']}\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response returned validation error requiring password field; isAdmin was not acknowledged. Request rejected before mass assignment could take effect.",
+    "next_value": {
+      "email": "x@test.com",
+      "password": "Passw0rd!",
+      "isAdmin": true
+    },
+    "next_field": {
+      "name": "isAdmin",
+      "type": "boolean",
+      "value": true
+    },
+    "stop": false
+  },
+  "meta": {}
+}

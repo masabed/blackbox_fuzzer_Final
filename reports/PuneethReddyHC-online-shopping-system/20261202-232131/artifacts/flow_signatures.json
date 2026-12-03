@@ -1,0 +1,98 @@
+[
+  {
+    "method": "POST",
+    "path": "/action.php",
+    "param_roles": {
+      "removeItemFromCart": "other",
+      "rid": "object_id",
+      "addToCart": "other",
+      "proId": "object_id",
+      "updateCartItem": "other",
+      "update_id": "object_id",
+      "qty": "quantity",
+      "Common": "other",
+      "getCartItem": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "removeItemFromCart",
+      "rid",
+      "addToCart",
+      "proId",
+      "updateCartItem",
+      "update_id",
+      "qty",
+      "Common",
+      "getCartItem"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/login.php",
+    "param_roles": {
+      "email": "other"
+    },
+    "returns": "",
+    "body_fields": [
+      "email"
+    ],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/rest/user/whoami",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/product.php",
+    "param_roles": {
+      "p": "other"
+    },
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/store.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart.php",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "heuristic",
+    "evidence": {}
+  }
+]

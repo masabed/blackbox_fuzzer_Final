@@ -1,0 +1,16 @@
+{
+  "call": 4,
+  "tag": "phase2-write-idor",
+  "system": "You are an API security tester. Given endpoints that modify an object addressed by id (PUT/PATCH), you identify which are write-IDOR candidates (owner check likely missing) and which body field an attacker would tamper with to prove impact.",
+  "user": "Object-modifying endpoints:\n- PUT /product.php\n\nWhich are write-IDOR candidates, and which body field would an attacker tamper with? Return endpoint keys.",
+  "response": {
+    "candidates": [
+      {
+        "endpoint": "PUT /product.php",
+        "field": "id",
+        "reason": "The product is addressed by an id passed in the request body; without a server-side ownership/authorization check an attacker can tamper with the id to modify products they do not own (e.g. altering price, name, or stock of another seller's product)."
+      }
+    ]
+  },
+  "meta": {}
+}

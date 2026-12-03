@@ -1,0 +1,85 @@
+{"ts": 1796270662.353369, "kind": "request", "hypothesis_id": "bola-1", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270662.4427679, "kind": "request", "hypothesis_id": "bola-3", "method": "GET", "url": "http://localhost:9100/cart/add/1043", "status": 404, "size": 18162}
+{"ts": 1796270662.5325701, "kind": "request", "hypothesis_id": "bola-4", "method": "GET", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270662.6396968, "kind": "request", "hypothesis_id": "write-idor-1", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270662.739289, "kind": "request", "hypothesis_id": "write-idor-2", "method": "GET", "url": "http://localhost:9100/cart/add/1043", "status": 404, "size": 18162}
+{"ts": 1796270662.8211, "kind": "request", "hypothesis_id": "write-idor-3", "method": "GET", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270662.92592, "kind": "request", "hypothesis_id": "write-idor-4", "method": "GET", "url": "http://localhost:9100/admin.php?controller=user&action=edit", "status": 200, "size": 54038}
+{"ts": 1796270663.022023, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270663.119353, "kind": "request", "hypothesis_id": "logic-1", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 44999}
+{"ts": 1796270663.1948102, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24340}
+{"ts": 1796270663.288888, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270663.382907, "kind": "request", "hypothesis_id": "logic-2", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 44997}
+{"ts": 1796270663.456104, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24324}
+{"ts": 1796270663.544818, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270663.6376672, "kind": "request", "hypothesis_id": "logic-3", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270663.71278, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24354}
+{"ts": 1796270663.809834, "kind": "request", "hypothesis_id": "massassign-1", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270663.91008, "kind": "request", "hypothesis_id": "massassign-2", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.006615, "kind": "request", "hypothesis_id": "massassign-3", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.111852, "kind": "request", "hypothesis_id": "massassign-4", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.2103071, "kind": "request", "hypothesis_id": "massassign-5", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.309133, "kind": "request", "hypothesis_id": "massassign-6", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.4079092, "kind": "request", "hypothesis_id": "massassign-7", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.501407, "kind": "request", "hypothesis_id": "massassign-8", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.597037, "kind": "request", "hypothesis_id": "massassign-9", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.705537, "kind": "request", "hypothesis_id": "massassign-10", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.799603, "kind": "request", "hypothesis_id": "massassign-11", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.897111, "kind": "request", "hypothesis_id": "massassign-12", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270664.991956, "kind": "request", "hypothesis_id": "massassign-13", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270665.082665, "kind": "request", "hypothesis_id": "massassign-14", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270665.178744, "kind": "request", "hypothesis_id": "massassign-15", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270665.260545, "kind": "request", "hypothesis_id": "massassign-16", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270665.342741, "kind": "request", "hypothesis_id": "massassign-17", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270665.425187, "kind": "request", "hypothesis_id": "massassign-18", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270665.509035, "kind": "request", "hypothesis_id": "massassign-19", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270665.5930822, "kind": "request", "hypothesis_id": "massassign-20", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270665.679198, "kind": "request", "hypothesis_id": "massassign-21", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270665.766809, "kind": "request", "hypothesis_id": "massassign-22", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270665.84934, "kind": "request", "hypothesis_id": "massassign-23", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270665.945214, "kind": "request", "hypothesis_id": "massassign-24", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270666.023434, "kind": "request", "hypothesis_id": "massassign-25", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270666.1115232, "kind": "request", "hypothesis_id": "massassign-26", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270666.1956968, "kind": "request", "hypothesis_id": "massassign-27", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270666.2803268, "kind": "request", "hypothesis_id": "massassign-28", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270666.361362, "kind": "request", "hypothesis_id": "massassign-29", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270666.443769, "kind": "request", "hypothesis_id": "massassign-30", "method": "POST", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270666.5376132, "kind": "request", "hypothesis_id": "flow-1", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270666.634856, "kind": "request", "hypothesis_id": "flow-1", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 44997}
+{"ts": 1796270666.711616, "kind": "request", "hypothesis_id": "flow-1", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24324}
+{"ts": 1796270666.8048909, "kind": "request", "hypothesis_id": "flow-2", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270666.8981152, "kind": "request", "hypothesis_id": "flow-2", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 44999}
+{"ts": 1796270666.974124, "kind": "request", "hypothesis_id": "flow-2", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24340}
+{"ts": 1796270667.066441, "kind": "request", "hypothesis_id": "flow-3", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270667.163247, "kind": "request", "hypothesis_id": "flow-3", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45009}
+{"ts": 1796270667.237869, "kind": "request", "hypothesis_id": "flow-3", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24374}
+{"ts": 1796270667.332684, "kind": "request", "hypothesis_id": "bola-1", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270667.422558, "kind": "request", "hypothesis_id": "bola-1", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21431}
+{"ts": 1796270667.4229078, "kind": "verify", "vuln_class": "bola", "hypothesis": "bola-1", "status": "false_positive", "detail": "attacker_ok=True owner_ok=True same_body=False"}
+{"ts": 1796270667.506659, "kind": "request", "hypothesis_id": "bola-4", "method": "GET", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17283}
+{"ts": 1796270667.592167, "kind": "request", "hypothesis_id": "bola-4", "method": "GET", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17292}
+{"ts": 1796270667.592482, "kind": "verify", "vuln_class": "bola", "hypothesis": "bola-4", "status": "false_positive", "detail": "attacker_ok=True owner_ok=True same_body=False"}
+{"ts": 1796270667.685566, "kind": "request", "hypothesis_id": "write-idor-1", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21431}
+{"ts": 1796270667.68591, "kind": "verify", "vuln_class": "write_idor", "hypothesis": "write-idor-1", "status": "false_positive", "detail": "no mutable scalar field found in object"}
+{"ts": 1796270667.775075, "kind": "request", "hypothesis_id": "write-idor-2", "method": "GET", "url": "http://localhost:9100/cart/add/1043", "status": 404, "size": 18187}
+{"ts": 1796270667.775402, "kind": "verify", "vuln_class": "write_idor", "hypothesis": "write-idor-2", "status": "false_positive", "detail": "owner baseline not readable at /cart/add/1043 (status=404)"}
+{"ts": 1796270667.8625112, "kind": "request", "hypothesis_id": "write-idor-3", "method": "GET", "url": "http://localhost:9100/admin.php", "status": 200, "size": 17292}
+{"ts": 1796270667.8628109, "kind": "verify", "vuln_class": "write_idor", "hypothesis": "write-idor-3", "status": "false_positive", "detail": "no mutable scalar field found in object"}
+{"ts": 1796270667.9526231, "kind": "request", "hypothesis_id": "write-idor-4", "method": "GET", "url": "http://localhost:9100/admin.php?controller=user&action=edit&user_id=1043", "status": 200, "size": 22213}
+{"ts": 1796270668.0829701, "kind": "request", "hypothesis_id": "write-idor-4", "method": "POST", "url": "http://localhost:9100/admin.php?controller=user&action=edit", "status": 200, "size": 54038}
+{"ts": 1796270668.1657228, "kind": "request", "hypothesis_id": "write-idor-4", "method": "GET", "url": "http://localhost:9100/admin.php?controller=user&action=edit&user_id=1043", "status": 200, "size": 22217}
+{"ts": 1796270668.166257, "kind": "verify", "vuln_class": "write_idor", "hypothesis": "write-idor-4", "status": "confirmed", "detail": "attacker (attacker) changed victim's 'html_input:address' 'original-address-idorfuzz' -> 'original-address-idorfuzz-b' (sent 'original-address-idorfuzz-b', set) at /admin.php?controller=user&action=edit via body field 'user_id'=1043"}
+{"ts": 1796270668.2562618, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270668.359074, "kind": "request", "hypothesis_id": "logic-1", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 44999}
+{"ts": 1796270668.4320068, "kind": "request", "hypothesis_id": "logic-1", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24340}
+{"ts": 1796270668.432513, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-1", "status": "confirmed", "detail": "invariant 'number_cart >= 1' broken: server accepted number_cart=-1 and completed the flow"}
+{"ts": 1796270668.526208, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270668.621249, "kind": "request", "hypothesis_id": "logic-2", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 44997}
+{"ts": 1796270668.698682, "kind": "request", "hypothesis_id": "logic-2", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24324}
+{"ts": 1796270668.699101, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-2", "status": "confirmed", "detail": "invariant 'number_cart >= 1' broken: server accepted number_cart=0 and completed the flow"}
+{"ts": 1796270668.797164, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9100/cart/delete/1", "status": 200, "size": 21406}
+{"ts": 1796270668.8962822, "kind": "request", "hypothesis_id": "logic-3", "method": "POST", "url": "http://localhost:9100/cart/add/1", "status": 200, "size": 45003}
+{"ts": 1796270668.972925, "kind": "request", "hypothesis_id": "logic-3", "method": "GET", "url": "http://localhost:9100/cart", "status": 200, "size": 24354}
+{"ts": 1796270668.973387, "kind": "verify", "vuln_class": "logic_param", "hypothesis": "logic-3", "status": "confirmed", "detail": "invariant 'number_cart >= 1' broken: server accepted number_cart=-999 and completed the flow"}
+{"ts": 1796270668.979549, "kind": "score_class", "vuln_class": "logic_param", "confirmed": 3, "scored": false}
+{"ts": 1796270668.97958, "kind": "score_class", "vuln_class": "write_idor", "confirmed": 1, "scored": false}

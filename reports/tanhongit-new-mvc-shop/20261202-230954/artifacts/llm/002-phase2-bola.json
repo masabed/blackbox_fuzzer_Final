@@ -1,0 +1,35 @@
+{
+  "call": 2,
+  "tag": "phase2-bola",
+  "system": "You are an API security tester. Given endpoints that reference an object by id, you identify which are Broken-Object-Level-Authorization (BOLA/IDOR) candidates and why.",
+  "user": "Object-reference endpoints:\n- GET /cart/delete/1\n- POST /cart/add/1\n- GET /cart/add/{id}\n- GET /admin.php\n- GET /cart/delete/{id}\n- GET /cart/add/cart/delete/{id}\n- GET /cart/add/cart/add/{id}\n\nWhich are BOLA candidates? Return the endpoint keys.",
+  "response": {
+    "candidates": [
+      {
+        "endpoint": "GET /cart/delete/1",
+        "reason": "Numeric object reference (id=1) in path; deletes a cart resource by id without evident ownership check, allowing enumeration/manipulation of other users' carts."
+      },
+      {
+        "endpoint": "POST /cart/add/1",
+        "reason": "Numeric object reference (id=1) in path targeting a cart item/resource; may permit acting on arbitrary cart objects belonging to other users."
+      },
+      {
+        "endpoint": "GET /cart/add/{id}",
+        "reason": "Direct object reference via {id} path parameter; adding/manipulating a resource by id with no authorization binding the id to the current user."
+      },
+      {
+        "endpoint": "GET /cart/delete/{id}",
+        "reason": "Direct object reference via {id}; deletion keyed solely by id, a classic IDOR allowing removal of other users' cart items."
+      },
+      {
+        "endpoint": "GET /cart/add/cart/delete/{id}",
+        "reason": "Terminal {id} object reference in a cart delete action path; same ownership-check concern, operating on a resource by id."
+      },
+      {
+        "endpoint": "GET /cart/add/cart/add/{id}",
+        "reason": "Terminal {id} object reference in a cart add action path; resource targeted by id without clear per-user authorization."
+      }
+    ]
+  },
+  "meta": {}
+}

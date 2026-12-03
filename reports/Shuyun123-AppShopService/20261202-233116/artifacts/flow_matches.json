@@ -1,0 +1,54 @@
+[
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /index.php/Home/Index/uploadOrder",
+    "signature": {
+      "method": "POST",
+      "path": "/index.php/Home/Index/uploadOrder",
+      "param_roles": {
+        "pid": "object_id",
+        "uid": "object_id",
+        "sum": "other"
+      },
+      "returns": "",
+      "body_fields": [
+        "pid",
+        "uid",
+        "sum"
+      ],
+      "has_object_id": false,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /index.php/Home/Index/login",
+    "signature": {
+      "method": "POST",
+      "path": "/index.php/Home/Index/login",
+      "param_roles": {
+        "email": "other"
+      },
+      "returns": "",
+      "body_fields": [
+        "email"
+      ],
+      "has_object_id": false,
+      "source": "heuristic",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  }
+]

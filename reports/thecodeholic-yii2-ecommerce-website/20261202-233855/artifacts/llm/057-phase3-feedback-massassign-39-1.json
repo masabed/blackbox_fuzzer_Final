@@ -1,0 +1,21 @@
+{
+  "call": 57,
+  "tag": "phase3-feedback-massassign-39-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /site/login with unsolicited superuser=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9067/site/login\nLast request body: {'email': 'x', 'superuser': True}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>My Yii Application</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"hJzxhfmaRZeG4lNqErG3Zgl_vxI1ur199v9wLtQdcqnmzJ-8icB1_-SLAA4qy99WOE_NeHPlhCuShxJWlWQf0A==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w2\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div \nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is the standard login page HTML (200) with a CSRF token, not a JSON/object creation confirmation. The POST was likely rejected or treated as a page render, indicating CSRF protection and no mass-assignment success. Yii login forms typically use nested LoginForm[field] naming, so flat fields won't bind.",
+    "next_value": {
+      "LoginForm[email]": "x@x.com",
+      "LoginForm[superuser]": true,
+      "_csrf-frontend": "hJzxhfmaRZeG4lNqErG3Zgl_vxI1ur199v9wLtQdcqnmzJ-8icB1_-SLAA4qy99WOE_NeHPlhCuShxJWlWQf0A=="
+    },
+    "next_field": {
+      "name": "LoginForm",
+      "note": "Use Yii nested model attribute naming with CSRF token to attempt attribute binding"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

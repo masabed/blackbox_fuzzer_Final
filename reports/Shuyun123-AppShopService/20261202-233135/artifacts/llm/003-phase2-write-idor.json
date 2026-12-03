@@ -1,0 +1,16 @@
+{
+  "call": 3,
+  "tag": "phase2-write-idor",
+  "system": "You are an API security tester. Given endpoints that modify an object addressed by id (PUT/PATCH), you identify which are write-IDOR candidates (owner check likely missing) and which body field an attacker would tamper with to prove impact.",
+  "user": "Object-modifying endpoints:\n- POST /index.php/Home/Index/updateUserSettingName\n\nWhich are write-IDOR candidates, and which body field would an attacker tamper with? Return endpoint keys.",
+  "response": {
+    "candidates": [
+      {
+        "endpoint": "POST /index.php/Home/Index/updateUserSettingName",
+        "field": "userId",
+        "reason": "Endpoint updates a user setting (name) addressed by a user identifier in the body. If the server derives the target user from a tamperable id field (e.g. userId/uid) rather than the authenticated session, an attacker can modify another user's setting, making this a write-IDOR candidate."
+      }
+    ]
+  },
+  "meta": {}
+}

@@ -1,0 +1,120 @@
+{
+  "call": 2,
+  "tag": "phase1-modeling",
+  "system": "You are a web application security analyst specializing in business-logic flaws. You infer the implicit business RULES a black-box API enforces, from its observed endpoints and fields. You never invent endpoints. You output only rules that, if violated, would be a logic vulnerability.",
+  "user": "Observed endpoints (templated, {id} = object reference):\n- GET /cart-remove-item?id=19  object_ref=True  body_fields=[]  params=[]\n- GET /item?id=19  object_ref=True  body_fields=[]  params=[]\n- POST /item?id=19  object_ref=True  body_fields=['cart', 'id', 'title', 'price', 'description', 'category', 'quantity', 'image', 'token']  params=[]\n- GET /cart  object_ref=False  body_fields=[]  params=[]\n- POST /login  object_ref=False  body_fields=['email']  params=[]\n- GET /  object_ref=False  body_fields=[]  params=[]\n- GET /rest/user/whoami  object_ref=False  body_fields=[]  params=[]\n- GET /item  object_ref=True  body_fields=[]  params=['id']\n- GET /privacy-policy  object_ref=False  body_fields=[]  params=[]\n- GET /faq  object_ref=False  body_fields=[]  params=[]\n- GET /contact.html  object_ref=False  body_fields=[]  params=[]\n- GET /about  object_ref=False  body_fields=[]  params=[]\n- GET /profile  object_ref=False  body_fields=[]  params=[]\n- GET /products  object_ref=False  body_fields=[]  params=['c']\n- GET /orders  object_ref=False  body_fields=[]  params=[]\n\nInfer the business rules this API enforces. Focus on: object ownership, numeric/monetary invariants, and fields that must not be client-settable (roles/privileges). Use the exact endpoint keys above.",
+  "response": {
+    "rules": [
+      {
+        "rule_id": "R1",
+        "statement": "POST /item?id={id} must not allow the client to set 'price'; price must be derived server-side from the catalog item identified by {id}, not from the request body.",
+        "kind": "monetary_invariant",
+        "subject": {
+          "endpoint": "POST /item?id=19",
+          "field": "price"
+        }
+      },
+      {
+        "rule_id": "R2",
+        "statement": "POST /item?id={id} 'quantity' must be a positive integer (>=1); negative, zero, or fractional quantities must be rejected to prevent price/total manipulation.",
+        "kind": "numeric_invariant",
+        "subject": {
+          "endpoint": "POST /item?id=19",
+          "field": "quantity"
+        }
+      },
+      {
+        "rule_id": "R3",
+        "statement": "POST /item?id={id} must bind the operation to the authenticated user's own cart; the client-supplied 'cart' field must not allow adding/modifying items in another user's cart.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "POST /item?id=19",
+          "field": "cart"
+        }
+      },
+      {
+        "rule_id": "R4",
+        "statement": "POST /item?id={id} 'id' in the body must match the {id} object reference in the URL; conflicting identifiers must be rejected to prevent operating on a different item than referenced.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "POST /item?id=19",
+          "field": "id"
+        }
+      },
+      {
+        "rule_id": "R5",
+        "statement": "POST /item?id={id} must not trust client-supplied 'title', 'description', 'category', or 'image'; these product attributes must be derived server-side from the catalog, not overwritten by the client.",
+        "kind": "forbidden_field",
+        "subject": {
+          "endpoint": "POST /item?id=19",
+          "fields": [
+            "title",
+            "description",
+            "category",
+            "image"
+          ]
+        }
+      },
+      {
+        "rule_id": "R6",
+        "statement": "POST /item?id={id} 'token' must be validated as the authenticated session/anti-CSRF token and not accepted as an arbitrary client value for impersonation.",
+        "kind": "forbidden_field",
+        "subject": {
+          "endpoint": "POST /item?id=19",
+          "field": "token"
+        }
+      },
+      {
+        "rule_id": "R7",
+        "statement": "GET /cart must only return the cart belonging to the authenticated user; it must not expose or allow access to other users' carts.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /cart"
+        }
+      },
+      {
+        "rule_id": "R8",
+        "statement": "GET /orders must only return orders owned by the authenticated user; cross-user order access must be denied.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /orders"
+        }
+      },
+      {
+        "rule_id": "R9",
+        "statement": "GET /cart-remove-item?id={id} must only allow removing items from the authenticated user's own cart; it must reject removal of items referenced by {id} that belong to another user's cart.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /cart-remove-item?id=19",
+          "field": "id"
+        }
+      },
+      {
+        "rule_id": "R10",
+        "statement": "POST /login authenticates using only 'email'; the endpoint must not permit specifying another user's email to assume their identity without proper credential/verification.",
+        "kind": "privilege",
+        "subject": {
+          "endpoint": "POST /login",
+          "field": "email"
+        }
+      },
+      {
+        "rule_id": "R11",
+        "statement": "GET /rest/user/whoami must reflect only the currently authenticated principal and must not allow a client to assert or escalate role/privilege.",
+        "kind": "privilege",
+        "subject": {
+          "endpoint": "GET /rest/user/whoami"
+        }
+      },
+      {
+        "rule_id": "R12",
+        "statement": "GET /profile must only return the authenticated user's own profile and must not leak other users' profile data via parameter manipulation.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /profile"
+        }
+      }
+    ]
+  },
+  "meta": {}
+}

@@ -1,0 +1,188 @@
+{
+  "target": "webreinvent-vaahstore",
+  "steps": [
+    {
+      "endpoint": {
+        "method": "POST",
+        "path": "/api/signin",
+        "params": [],
+        "body_fields": [
+          "email"
+        ],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9039/api/signin",
+            "status": 200,
+            "request_body": {
+              "email": "test@example.com"
+            },
+            "response_body": {
+              "success": true,
+              "data": {
+                "item": {
+                  "id": 1,
+                  "uuid": "40a3b907-ed3a-11f1-ba01-aa0243daf52f",
+                  "email": "test@example.com",
+                  "username": "testuser",
+                  "display_name": null,
+                  "title": null,
+                  "designation": null,
+                  "first_name": "Test",
+                  "middle_name": null,
+                  "last_name": "User",
+                  "gender": null,
+                  "country_calling_code": null,
+                  "phone": null,
+                  "bio": null,
+                  "website": null,
+                  "timezone": null,
+                  "alternate_email": null,
+                  "avatar_url": null,
+                  "birth": null,
+                  "country": null,
+                  "country_code": null,
+                  "mfa_methods": [],
+                  "last_login_at": "2026-12-03 03:40:02",
+                  "last_login_ip": null,
+                  "api_token": "V13xxMT5ZaAucrg6Zm6JDz5ES4WkX9SJneW4PH38PyqQdxGQrdJ7tbSf3Ty06KkEC7Ia91oHG1Rc7f2z",
+                  "is_active": 1,
+                  "activated_at": "2026-12-01 03:49:47",
+                  "status": "active",
+                  "security_code": null,
+                  "security_code_expired_at": null,
+                  "affiliate_code": null,
+                  "affiliate_code_used_at": null,
+                  "reset_password_code_sent_at": null,
+                  "reset_password_code_used_at": null,
+                  "registration_id": null,
+                  "foreign_user_id": null,
+                  "meta": {
+                    "custom_fields": []
+                  },
+                  "created_ip": null,
+                  "created_by": null,
+                  "updated_by": 1,
+                  "deleted_by": null,
+                  "created_at": "2026-12-01 03:49:47",
+                  "updated_at": "2026-12-03 03:40:02",
+                  "deleted_at": null,
+                  "avatar": "https://www.gravatar.com/avatar/55502f40dc8b7c769880b10874abc9d0.jpg?s=80&d=mp&r=g",
+                  "name": "Test User"
+                }
+              }
+            }
+          },
+          {
+            "url": "http://localhost:9039/api/signin",
+            "status": 200,
+            "request_body": {
+              "email": "victim@example.com"
+            },
+            "response_body": {
+              "success": true,
+              "data": {
+                "item": {
+                  "id": 3,
+                  "uuid": "e25f5d4e-9ed8-46f4-8331-a06f8e42b01c",
+                  "email": "victim@example.com",
+                  "username": "victimtester",
+                  "display_name": null,
+                  "title": null,
+                  "designation": null,
+                  "first_name": "Victim",
+                  "middle_name": null,
+                  "last_name": "Tester",
+                  "gender": null,
+                  "country_calling_code": null,
+                  "phone": null,
+                  "bio": null,
+                  "website": null,
+                  "timezone": null,
+                  "alternate_email": null,
+                  "avatar_url": null,
+                  "birth": null,
+                  "country": null,
+                  "country_code": null,
+                  "mfa_methods": [],
+                  "last_login_at": "2026-12-03 03:40:02",
+                  "last_login_ip": null,
+                  "api_token": "LIeGEMHsqBWrDu8YPi0bhVtClpw6LFk08yjGV4UtjfaPP0k0zbEExX4oR5gNhaMkIS1tYuPQn7gb2drv",
+                  "is_active": 1,
+                  "activated_at": null,
+                  "status": null,
+                  "security_code": null,
+                  "security_code_expired_at": null,
+                  "affiliate_code": null,
+                  "affiliate_code_used_at": null,
+                  "reset_password_code_sent_at": null,
+                  "reset_password_code_used_at": null,
+                  "registration_id": null,
+                  "foreign_user_id": null,
+                  "meta": {
+                    "custom_fields": []
+                  },
+                  "created_ip": "192.168.65.1",
+                  "created_by": 1,
+                  "updated_by": 3,
+                  "deleted_by": null,
+                  "created_at": "2026-12-03 03:22:15",
+                  "updated_at": "2026-12-03 03:40:02",
+                  "deleted_at": null,
+                  "avatar": "https://www.gravatar.com/avatar/5b0cb5d1c411fa2ee2ebbc1a08602bc5.jpg?s=80&d=mp&r=g",
+                  "name": "Victim Tester"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "depends_on": [],
+      "extracts": {
+        "token": "authentication.token"
+      }
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9039/",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>VaahStore</title>\n<style>\n*{margin:0;padding:0;box-sizing:border-box}\nbody{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f5f5;color:#333}\n.header{background:#1a1a2e;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}\n.header h1{font-size:22px;font-weight:600}\n.header .cart-btn\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step0"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/rest/user/whoami",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9039/rest/user/whoami",
+            "status": 404,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n        <title>Not Found</title>\n\n        <style>\n            /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}a{background-color:transparent}code{font-family:monospace,monospace;font-size:1em}[hidden]{display:none}html{font-family:system-ui,-apple-syste\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step1"
+      ],
+      "extracts": {}
+    }
+  ]
+}

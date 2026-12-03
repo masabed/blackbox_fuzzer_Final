@@ -1,0 +1,20 @@
+{
+  "call": 30,
+  "tag": "phase3-feedback-massassign-12-5",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /cart with unsolicited privilege='elevated'.\nVuln class: mass_assignment\nLast request: POST http://localhost:9061/cart\nLast request body: {'id': 'x', 'name': 'x', 'price': 'x', 'quantity': 'x', 'privilege': 'elevated', 'string': True}\nResponse status: 500\nResponse body (truncated): <!-- Please supply a valid price. (500 Internal Server Error) -->\n<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\" />\n        <meta name=\"robots\" content=\"noindex,nofollow\" />\n        <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n        <title>Please supply a valid price. (500 Internal Server Error)</title>\n        <link rel=\"icon\" type=\"image/png\" href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAgCAYAAAABtRhCAAADVUlEQVRIx82XX0jTURTHLYPyqZdefQx66CEo80+aYpoIkqzUikz6Z5klQoWUWYRIJYEUGpQ+lIr9U5dOTLdCtkmWZis3rbnC5fw/neYW002307mX/cZvP3/7o1P\nIteration 5/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": true,
+    "reason": "Server returned 500 with 'Please supply a valid price' \u2014 the price field validation failed because 'x' is non-numeric, blocking object creation before privilege assignment could be tested. The error reveals field-type enforcement, an anomaly worth adapting to.",
+    "next_field": {
+      "id": "x",
+      "name": "x",
+      "price": 9.99,
+      "quantity": 1,
+      "privilege": "elevated"
+    },
+    "next_value": "elevated",
+    "stop": false
+  },
+  "meta": {}
+}

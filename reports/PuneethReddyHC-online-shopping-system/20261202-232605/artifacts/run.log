@@ -1,0 +1,38 @@
+2026-12-02 23:26:05,363 INFO === run 20261202-232605 target=PuneethReddyHC-online-shopping-system llm=on seed=1337 ===
+2026-12-02 23:26:05,365 INFO target base_url=http://localhost:9045 (black-box)
+2026-12-02 23:26:07,108 INFO llm client: anthropic (enabled=True)
+2026-12-02 23:26:07,421 INFO identity 'attacker' logged in (user_id=101)
+2026-12-02 23:26:07,470 INFO identity 'victim' logged in (user_id=102)
+2026-12-02 23:26:07,470 INFO recon: no capture; bootstrapped 1 endpoints from profile hints
+2026-12-02 23:26:07,619 DEBUG probe GET / -> 200 (as attacker)
+2026-12-02 23:26:07,718 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-02 23:26:07,718 DEBUG probe skip session-destructive /logout.php
+2026-12-02 23:26:07,827 DEBUG probe GET /product.php?p=79 -> 200 (as attacker)
+2026-12-02 23:26:07,935 DEBUG probe GET /product.php?p=72 -> 200 (as attacker)
+2026-12-02 23:26:08,022 DEBUG probe GET /product.php?p=70 -> 200 (as attacker)
+2026-12-02 23:26:08,114 DEBUG probe GET /store.php -> 200 (as attacker)
+2026-12-02 23:26:08,186 DEBUG probe GET /cart.php -> 200 (as attacker)
+2026-12-02 23:26:08,192 DEBUG probe skip session-destructive /logout.php
+2026-12-02 23:26:08,192 DEBUG probe skip session-destructive /logout.php
+2026-12-02 23:26:08,192 DEBUG probe skip session-destructive /logout.php
+2026-12-02 23:26:08,192 DEBUG probe skip session-destructive /logout.php
+2026-12-02 23:26:08,192 DEBUG probe skip session-destructive /logout.php
+2026-12-02 23:26:08,192 INFO active probe: 7 requests, 7 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-02 23:26:08,193 INFO recon: active probe added 6 endpoint(s); 0 object-ref total
+2026-12-02 23:26:12,291 INFO canonicalize: 7 signatures (7 LLM-labeled); enriched 2 endpoint(s) to object_ref
+2026-12-02 23:26:12,296 INFO flow match: 5 dictionary hit(s); classes in play: ['bola', 'flow_logic', 'logic_param', 'mass_assignment']
+2026-12-02 23:26:26,418 INFO modeling: 16 rules (source=llm)
+2026-12-02 23:26:30,167 INFO detector bola: 1 hypotheses
+2026-12-02 23:26:32,579 INFO detector write_idor: 1 hypotheses
+2026-12-02 23:26:33,774 INFO detector logic_param: 5 hypotheses
+2026-12-02 23:26:40,333 INFO detector mass_assignment: 30 hypotheses
+2026-12-02 23:26:41,739 INFO flow_logic: 7 hypothesis(es) over flow 'order' tampering 'qty'
+2026-12-02 23:26:41,739 INFO detector flow_logic: 7 hypotheses
+2026-12-02 23:28:46,467 INFO engine: executed 44 hypotheses
+2026-12-02 23:28:46,469 INFO oracle differential: 1 flagged for bola
+2026-12-02 23:28:46,469 INFO oracle write_idor: 1 flagged for write_idor
+2026-12-02 23:28:46,556 INFO oracle invariant: 5 flagged for logic_param
+2026-12-02 23:28:47,879 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-02 23:28:47,880 INFO oracle logic: 0 flagged for flow_logic
+2026-12-02 23:28:47,880 INFO confirmed findings: 5
+2026-12-02 23:28:47,882 INFO report: black-box mode, 5 finding(s) confirmed

@@ -1,0 +1,22 @@
+{
+  "call": 54,
+  "tag": "phase3-feedback-massassign-38-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /site/login with unsolicited isSuperuser=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9067/site/login\nLast request body: {'email': 'x', 'isSuperuser': True}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>My Yii Application</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"gik8-PKmKXlWlrsHeBfSy0pZowaBT8fitI-aXuPyhabgeVLBgvwZETT_6GNAbbr7e2nRbMcQ_rTQ9_gmoovo3w==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w2\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div \nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is a standard HTML login page with CSRF token, indicating the POST was not processed as an API mass-assignment. A CSRF token is required and the form likely expects a LoginForm structure (email/password) rather than arbitrary fields. Status 200 just re-rendered the page.",
+    "next_value": {
+      "LoginForm[email]": "x@test.com",
+      "LoginForm[password]": "x",
+      "LoginForm[isSuperuser]": true,
+      "_csrf-frontend": "gik8-PKmKXlWlrsHeBfSy0pZowaBT8fitI-aXuPyhabgeVLBgvwZETT_6GNAbbr7e2nRbMcQ_rTQ9_gmoovo3w=="
+    },
+    "next_field": {
+      "name": "form_namespaced_params",
+      "note": "Yii ActiveForm namespaces attributes under the model name; include CSRF token and nest isSuperuser inside LoginForm[] to attempt mass assignment"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

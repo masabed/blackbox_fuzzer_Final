@@ -1,0 +1,206 @@
+[
+  {
+    "method": "POST",
+    "path": "/cart",
+    "param_roles": {
+      "id": "object_id",
+      "name": "other",
+      "price": "monetary",
+      "quantity": "quantity"
+    },
+    "returns": "owner_object",
+    "body_fields": [
+      "id",
+      "name",
+      "price",
+      "quantity"
+    ],
+    "has_object_id": true,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/cart",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "POST",
+    "path": "/login",
+    "param_roles": {
+      "email": "other"
+    },
+    "returns": "owner_object",
+    "body_fields": [
+      "email"
+    ],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/rest/user/whoami",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/contact",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/my-profile",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/product/test-product-b",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/categories",
+    "param_roles": {},
+    "returns": "collection",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/about",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/privacy-policy",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/my-orders",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/on-sale",
+    "param_roles": {},
+    "returns": "collection",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/wishlist",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/product/test-product-a",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/terms-and-conditions",
+    "param_roles": {},
+    "returns": "",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/category/electronics",
+    "param_roles": {},
+    "returns": "collection",
+    "body_fields": [],
+    "has_object_id": true,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/coupons",
+    "param_roles": {},
+    "returns": "collection",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  },
+  {
+    "method": "GET",
+    "path": "/checkout",
+    "param_roles": {},
+    "returns": "owner_object",
+    "body_fields": [],
+    "has_object_id": false,
+    "source": "llm",
+    "evidence": {}
+  }
+]

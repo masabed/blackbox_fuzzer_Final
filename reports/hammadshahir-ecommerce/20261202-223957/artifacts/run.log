@@ -1,0 +1,51 @@
+2026-12-02 22:39:57,540 INFO === run 20261202-223957 target=hammadshahir-ecommerce llm=on seed=1337 ===
+2026-12-02 22:39:57,542 INFO target base_url=http://localhost:9049 (black-box)
+2026-12-02 22:39:58,196 INFO llm client: anthropic (enabled=True)
+2026-12-02 22:39:58,229 INFO csrf: no token found at /login.php
+2026-12-02 22:39:58,256 INFO identity 'attacker' logged in (user_id=None)
+2026-12-02 22:39:58,268 INFO csrf: no token found at /login.php
+2026-12-02 22:39:58,286 INFO identity 'victim' logged in (user_id=4)
+2026-12-02 22:39:58,286 INFO recon: no capture; bootstrapped 4 endpoints from profile hints
+2026-12-02 22:39:58,351 DEBUG probe GET / -> 200 (as attacker)
+2026-12-02 22:39:58,415 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-02 22:39:58,490 DEBUG probe GET /product-category.php?id=33&type=end-category -> 200 (as attacker)
+2026-12-02 22:39:58,579 DEBUG probe GET /product-category.php?id=32&type=end-category -> 200 (as attacker)
+2026-12-02 22:39:58,664 DEBUG probe GET /dashboard.php -> 200 (as attacker)
+2026-12-02 22:39:58,746 DEBUG probe GET /product-category.php?id=16&type=end-category -> 200 (as attacker)
+2026-12-02 22:39:58,822 DEBUG probe GET /product.php?id=81 -> 200 (as attacker)
+2026-12-02 22:39:58,904 DEBUG probe GET /product.php?id=77 -> 200 (as attacker)
+2026-12-02 22:39:58,977 DEBUG probe GET /cart.php -> 200 (as attacker)
+2026-12-02 22:39:59,057 DEBUG probe GET /faq.php -> 200 (as attacker)
+2026-12-02 22:39:59,133 DEBUG probe GET /contact.php -> 200 (as attacker)
+2026-12-02 22:39:59,220 DEBUG probe GET /index.php -> 200 (as attacker)
+2026-12-02 22:39:59,296 DEBUG probe GET /about.php -> 200 (as attacker)
+2026-12-02 22:39:59,374 DEBUG probe GET /product.php?id=80 -> 200 (as attacker)
+2026-12-02 22:39:59,462 DEBUG probe GET /search-result.php -> 200 (as attacker)
+2026-12-02 22:39:59,542 DEBUG probe GET /customer-password-update.php -> 200 (as attacker)
+2026-12-02 22:39:59,550 DEBUG probe skip session-destructive /logout.php
+2026-12-02 22:39:59,630 DEBUG probe GET /customer-billing-shipping-update.php -> 200 (as attacker)
+2026-12-02 22:39:59,717 DEBUG probe GET /customer-profile-update.php -> 200 (as attacker)
+2026-12-02 22:39:59,795 DEBUG probe GET /customer-order.php -> 200 (as attacker)
+2026-12-02 22:39:59,802 DEBUG probe skip session-destructive /logout.php
+2026-12-02 22:39:59,802 DEBUG probe skip session-destructive /logout.php
+2026-12-02 22:39:59,802 DEBUG probe skip session-destructive /logout.php
+2026-12-02 22:39:59,803 DEBUG probe skip session-destructive /logout.php
+2026-12-02 22:39:59,803 INFO active probe: 19 requests, 19 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-02 22:39:59,803 INFO recon: active probe added 16 endpoint(s); 2 object-ref total
+2026-12-02 22:40:09,273 INFO canonicalize: 20 signatures (20 LLM-labeled); enriched 3 endpoint(s) to object_ref
+2026-12-02 22:40:09,279 INFO flow match: 8 dictionary hit(s); classes in play: ['bola', 'flow_logic', 'logic_param', 'mass_assignment']
+2026-12-02 22:40:29,809 INFO modeling: 24 rules (source=llm)
+2026-12-02 22:40:32,747 INFO detector bola: 4 hypotheses
+2026-12-02 22:40:35,549 INFO detector write_idor: 4 hypotheses
+2026-12-02 22:40:36,940 INFO detector logic_param: 5 hypotheses
+2026-12-02 22:40:42,146 INFO detector mass_assignment: 30 hypotheses
+2026-12-02 22:40:43,202 INFO flow_logic: 7 hypothesis(es) over flow 'order' tampering 'p_current_price'
+2026-12-02 22:40:43,202 INFO detector flow_logic: 7 hypotheses
+2026-12-02 22:42:52,304 INFO engine: executed 50 hypotheses
+2026-12-02 22:42:52,305 INFO oracle differential: 4 flagged for bola
+2026-12-02 22:42:52,934 INFO oracle write_idor: 4 flagged for write_idor
+2026-12-02 22:42:53,254 INFO oracle invariant: 5 flagged for logic_param
+2026-12-02 22:42:54,810 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-02 22:42:54,815 INFO oracle logic: 3 flagged for flow_logic
+2026-12-02 22:42:56,732 INFO confirmed findings: 8
+2026-12-02 22:42:56,739 INFO report: black-box mode, 8 finding(s) confirmed

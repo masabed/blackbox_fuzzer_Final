@@ -1,0 +1,20 @@
+{
+  "call": 33,
+  "tag": "phase3-feedback-massassign-26-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /index.php/Home/Index/login with unsolicited permission_level=99.\nVuln class: mass_assignment\nLast request: POST http://localhost:9088/index.php/Home/Index/login\nLast request body: {'email': 'x', 'permission_level': 99}\nResponse status: 200\nResponse body (truncated): error!\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response returned generic 'error!' with 200 status, indicating the mass-assignment payload was rejected or validation failed. The field name 'permission_level' may not match the actual model attribute; common alternatives should be tried.",
+    "next_value": 99,
+    "next_field": {
+      "email": "admin@test.com",
+      "password": "test1234",
+      "role": "admin",
+      "is_admin": 1,
+      "permission": 99
+    },
+    "stop": false
+  },
+  "meta": {}
+}

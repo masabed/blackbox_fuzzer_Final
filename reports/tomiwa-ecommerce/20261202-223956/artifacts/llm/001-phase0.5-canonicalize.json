@@ -1,0 +1,121 @@
+{
+  "call": 1,
+  "tag": "phase0.5-canonicalize",
+  "system": "You are a web-application security analyst. You read a black-box API's observed endpoints and canonicalize each one: assign a semantic ROLE to every path parameter and body field, and classify what the response represents. You never invent endpoints or fields \u2014 you only label the ones given. Roles you may assign: object_id (addresses a specific object), quantity (a count that should stay >= 1), monetary (money that should stay >= 0), privilege_field (role/admin flags a client must not set), or other. Response classes: owner_object (data scoped to one user/owner), collection (a public or multi-owner listing), or other.",
+  "user": "Observed endpoints (templated; {id} already marks a detected object reference):\n- GET /cart-remove-item?id=19  body_fields=[]  params=[]\n- GET /item?id=19  body_fields=[]  params=[]\n- POST /item?id=19  body_fields=['cart', 'id', 'title', 'price', 'description', 'category', 'quantity', 'image', 'token']  params=[]\n- GET /cart  body_fields=[]  params=[]\n- POST /login  body_fields=['email']  params=[]\n- GET /  body_fields=[]  params=[]\n- GET /rest/user/whoami  body_fields=[]  params=[]\n- GET /item  body_fields=[]  params=['id']\n- GET /privacy-policy  body_fields=[]  params=[]\n- GET /faq  body_fields=[]  params=[]\n- GET /contact.html  body_fields=[]  params=[]\n- GET /about  body_fields=[]  params=[]\n- GET /profile  body_fields=[]  params=[]\n- GET /products  body_fields=[]  params=['c']\n- GET /orders  body_fields=[]  params=[]\n\nCanonicalize each. Use the exact endpoint keys above as 'endpoint'. Mark has_object_id=true when the path addresses one object, set returns, and give param_roles only for the listed fields/params.",
+  "response": {
+    "signatures": [
+      {
+        "endpoint": "GET /cart-remove-item?id=19",
+        "has_object_id": true,
+        "returns": "owner_object",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "GET /item?id=19",
+        "has_object_id": true,
+        "returns": "other",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "POST /item?id=19",
+        "has_object_id": true,
+        "returns": "other",
+        "param_roles": {
+          "id": "object_id",
+          "cart": "object_id",
+          "title": "other",
+          "price": "monetary",
+          "description": "other",
+          "category": "other",
+          "quantity": "quantity",
+          "image": "other",
+          "token": "privilege_field"
+        }
+      },
+      {
+        "endpoint": "GET /cart",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "POST /login",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {
+          "email": "other"
+        }
+      },
+      {
+        "endpoint": "GET /",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /rest/user/whoami",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /item",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {
+          "id": "object_id"
+        }
+      },
+      {
+        "endpoint": "GET /privacy-policy",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /faq",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /contact.html",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /about",
+        "has_object_id": false,
+        "returns": "other",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /profile",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      },
+      {
+        "endpoint": "GET /products",
+        "has_object_id": false,
+        "returns": "collection",
+        "param_roles": {
+          "c": "other"
+        }
+      },
+      {
+        "endpoint": "GET /orders",
+        "has_object_id": false,
+        "returns": "owner_object",
+        "param_roles": {}
+      }
+    ]
+  },
+  "meta": {}
+}

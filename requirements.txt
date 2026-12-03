@@ -1,0 +1,8 @@
+requests>=2.31
+PyYAML>=6.0
+# Optional — only needed for the respective features:
+anthropic>=0.40        # llm.provider: anthropic
+mitmproxy>=10.0        # recon Phase 0 live capture (mitmdump -s mitm_addon.py)
+pytest>=8.0            # tests/
+beautifulsoup4>=4.12   # active recon HTML/PHP link + form extraction (probe.py)
+lxml>=5.0              # faster HTML parser for beautifulsoup4 (else html.parser)

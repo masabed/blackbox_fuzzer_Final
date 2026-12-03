@@ -1,0 +1,174 @@
+{
+  "target": "liberu-ecommerce-ecommerce-laravel",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "An object addressed by id at '/cart/add/1' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "path": "/cart/add/1",
+        "method": "POST"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Field 'quantity' on '/cart/add/1' must be >= 1.",
+      "kind": "invariant",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "quantity",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/cart/add/1' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "Creation endpoint '/login' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /login",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "An object addressed by id at '/cart/add/{id}' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/add/{id}",
+        "path": "/cart/add/{id}",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "An object addressed by id at '/products/{id}' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /products/{id}",
+        "path": "/products/{id}",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R1",
+      "statement": "POST /cart/add/1 quantity must be a positive integer greater than zero; zero, negative, or fractional quantities must be rejected.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "quantity"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "POST /cart/add/1 quantity must not exceed available stock for the product.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "quantity"
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "A cart item (POST /cart/add/1) may only be added to the cart owned by the authenticated user; a user must not add items to or view another user's cart.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "object_ref": "cart/{id}"
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "GET /cart must only return the cart belonging to the authenticated user, never another user's cart.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /cart"
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "GET /orders must only return orders owned by the authenticated user, enforcing ownership scoping on order listings.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /orders"
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "GET /wishlist must only return the wishlist belonging to the authenticated user.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /wishlist"
+      }
+    },
+    {
+      "rule_id": "R7",
+      "statement": "GET /user/profile must only expose the authenticated user's own profile, not arbitrary users' profiles.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /user/profile"
+      }
+    },
+    {
+      "rule_id": "R8",
+      "statement": "GET /rest/user/whoami must derive identity solely from the server-side session/token and must not allow the client to assert or override the returned user identity or role.",
+      "kind": "privilege_field",
+      "subject": {
+        "endpoint": "GET /rest/user/whoami",
+        "field": "role/identity"
+      }
+    },
+    {
+      "rule_id": "R9",
+      "statement": "POST /login must authenticate via verified credentials and must not grant elevated roles or privileges based on client-supplied email alone.",
+      "kind": "privilege_field",
+      "subject": {
+        "endpoint": "POST /login",
+        "field": "email"
+      }
+    },
+    {
+      "rule_id": "R10",
+      "statement": "GET /products/{id} and GET /cart/add/{id} must reference only existing, visible product objects; non-existent or unauthorized object references must be rejected (no IDOR).",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /products/{id}",
+        "object_ref": "product/{id}"
+      }
+    },
+    {
+      "rule_id": "R11",
+      "statement": "GET /products category and sale params must not alter server-side pricing, discount eligibility, or expose non-public/unlisted products via filter manipulation.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "GET /products",
+        "params": [
+          "category",
+          "sale"
+        ]
+      }
+    },
+    {
+      "rule_id": "R12",
+      "statement": "Product price and sale/discount values must be server-authoritative and must not be client-settable through any cart or product endpoint.",
+      "kind": "privilege_field",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "price/discount"
+      }
+    }
+  ],
+  "source": "llm"
+}

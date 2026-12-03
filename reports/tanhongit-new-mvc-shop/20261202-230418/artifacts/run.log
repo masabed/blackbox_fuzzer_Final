@@ -1,0 +1,66 @@
+2026-12-02 23:04:18,308 INFO === run 20261202-230418 target=tanhongit-new-mvc-shop llm=off seed=1337 ===
+2026-12-02 23:04:18,311 INFO target base_url=http://localhost:9100 (black-box)
+2026-12-02 23:04:18,311 INFO llm client: none (enabled=False)
+2026-12-02 23:04:18,424 INFO identity 'attacker' logged in (user_id=1042)
+2026-12-02 23:04:18,494 INFO identity 'victim' logged in (user_id=1043)
+2026-12-02 23:04:18,494 INFO recon: no capture; bootstrapped 3 endpoints from profile hints
+2026-12-02 23:04:18,582 DEBUG probe GET / -> 200 (as attacker)
+2026-12-02 23:04:18,677 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-02 23:04:18,761 DEBUG probe GET /category/4-dau-va-hat -> 200 (as attacker)
+2026-12-02 23:04:18,851 DEBUG probe GET /feedback -> 200 (as attacker)
+2026-12-02 23:04:18,943 DEBUG probe GET /product/33-sua-tuoi-milo-cacao-dam -> 200 (as attacker)
+2026-12-02 23:04:19,046 DEBUG probe GET /type/3-san-pham-dang-giam-gia -> 200 (as attacker)
+2026-12-02 23:04:19,142 DEBUG probe GET /product/28-mat-na-ngu-bioaqua-vien-thuoc -> 200 (as attacker)
+2026-12-02 23:04:19,244 DEBUG probe GET /product/9-ca-vien-chien-co-the-dat-theo-phan-tuy-chon-gia/ -> 200 (as attacker)
+2026-12-02 23:04:19,336 DEBUG probe GET /product/33-sua-tuoi-milo-cacao-dam/ -> 200 (as attacker)
+2026-12-02 23:04:19,445 DEBUG probe GET /cart/add/33 -> 200 (as attacker)
+2026-12-02 23:04:19,538 DEBUG probe GET /search/ -> 200 (as attacker)
+2026-12-02 23:04:19,641 DEBUG probe GET /product/8-suong-sao-nha-tu-lam-ngon-bo-duong/ -> 200 (as attacker)
+2026-12-02 23:04:19,746 DEBUG probe GET /cart/add/34 -> 200 (as attacker)
+2026-12-02 23:04:19,837 DEBUG probe GET /search -> 200 (as attacker)
+2026-12-02 23:04:19,925 DEBUG probe GET /shop/3-my-pham -> 200 (as attacker)
+2026-12-02 23:04:20,016 DEBUG probe GET /type/1-san-pham-hot -> 200 (as attacker)
+2026-12-02 23:04:20,110 DEBUG probe GET /category/5-an-uong-giai-khat -> 200 (as attacker)
+2026-12-02 23:04:20,223 DEBUG probe GET /admin.php -> 200 (as attacker)
+2026-12-02 23:04:20,382 DEBUG probe GET /admin.php?controller=purchase -> 200 (as attacker)
+2026-12-02 23:04:20,470 DEBUG probe GET /index.php -> 200 (as attacker)
+2026-12-02 23:04:20,562 DEBUG probe GET /home -> 200 (as attacker)
+2026-12-02 23:04:20,679 DEBUG probe GET /admin.php?controller=user&action=info&user_id=1042 -> 200 (as attacker)
+2026-12-02 23:04:20,780 DEBUG probe GET /category/2-do-an-vat -> 200 (as attacker)
+2026-12-02 23:04:20,871 DEBUG probe GET /index.php?controller=product&action=all -> 200 (as attacker)
+2026-12-02 23:04:20,962 DEBUG probe GET /cart -> 200 (as attacker)
+2026-12-02 23:04:20,970 DEBUG probe skip session-destructive /admin.php?controller=home&action=logout
+2026-12-02 23:04:21,048 DEBUG probe GET /shop/1-an-uong -> 200 (as attacker)
+2026-12-02 23:04:21,134 DEBUG probe GET /category/1-banh-xeo -> 200 (as attacker)
+2026-12-02 23:04:21,226 DEBUG probe GET /page/1-about -> 200 (as attacker)
+2026-12-02 23:04:21,319 DEBUG probe GET /type/2-san-pham-moi -> 200 (as attacker)
+2026-12-02 23:04:21,414 DEBUG probe GET /shop/2-lam-dep -> 200 (as attacker)
+2026-12-02 23:04:21,508 DEBUG probe GET /category/8-mat-na-duong-da -> 200 (as attacker)
+2026-12-02 23:04:21,597 DEBUG probe GET /category/shop/1-an-uong -> 404 (as attacker)
+2026-12-02 23:04:21,674 DEBUG probe GET /category/category/1-banh-xeo -> 404 (as attacker)
+2026-12-02 23:04:21,756 DEBUG probe GET /category/product/22-banh-plan--co-the-dat-theo-phan-tuy-chon-gia- -> 404 (as attacker)
+2026-12-02 23:04:21,835 DEBUG probe GET /category/product/2-tra-sua-thai-xanh--chan-chau--pudding--15k--20k -> 404 (as attacker)
+2026-12-02 23:04:21,924 DEBUG probe GET /category/type/1-san-pham-hot -> 404 (as attacker)
+2026-12-02 23:04:22,006 DEBUG probe GET /category/type/2-san-pham-moi -> 404 (as attacker)
+2026-12-02 23:04:22,083 DEBUG probe GET /category/product/4-tra-sua-vi-dau--chan-chau--pudding--15k--20k -> 404 (as attacker)
+2026-12-02 23:04:22,158 DEBUG probe GET /category/shop/2-lam-dep -> 404 (as attacker)
+2026-12-02 23:04:22,235 DEBUG probe GET /category/category/3-tra-sua -> 404 (as attacker)
+2026-12-02 23:04:22,236 INFO active probe: 40 requests, 40 flows, 2 object-ref hits (budget 40 req, depth 3)
+2026-12-02 23:04:22,238 INFO recon: active probe added 36 endpoint(s); 2 object-ref total
+2026-12-02 23:04:22,242 INFO canonicalize: 39 signatures (0 LLM-labeled); enriched 2 endpoint(s) to object_ref
+2026-12-02 23:04:22,246 INFO flow match: 5 dictionary hit(s); classes in play: ['bola', 'mass_assignment']
+2026-12-02 23:04:22,246 INFO modeling: 6 rules (source=heuristic)
+2026-12-02 23:04:22,246 INFO detector bola: 3 hypotheses
+2026-12-02 23:04:22,246 INFO detector write_idor: 4 hypotheses
+2026-12-02 23:04:22,246 INFO detector logic_param: 3 hypotheses
+2026-12-02 23:04:22,250 INFO detector mass_assignment: 30 hypotheses
+2026-12-02 23:04:22,250 INFO flow_logic: 3 hypothesis(es) over flow 'order' tampering 'number_cart'
+2026-12-02 23:04:22,250 INFO detector flow_logic: 3 hypotheses
+2026-12-02 23:04:27,238 INFO engine: executed 43 hypotheses
+2026-12-02 23:04:27,238 INFO oracle differential: 2 flagged for bola
+2026-12-02 23:04:27,592 INFO oracle write_idor: 4 flagged for write_idor
+2026-12-02 23:04:28,166 INFO oracle invariant: 3 flagged for logic_param
+2026-12-02 23:04:28,973 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-02 23:04:28,976 INFO oracle logic: 0 flagged for flow_logic
+2026-12-02 23:04:28,977 INFO confirmed findings: 4
+2026-12-02 23:04:28,985 INFO report: black-box mode, 4 finding(s) confirmed

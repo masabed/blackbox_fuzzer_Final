@@ -1,0 +1,2078 @@
+[
+  {
+    "id": "bola-2",
+    "vuln_class": "bola",
+    "description": "Cross-user access: attacker reads victim's object at GET /product.php. A GET with an object reference (e.g., ?id=) commonly returns a single record by id; if authorization isn't enforced at the object level, an attacker can enumerate or access products/resources belonging to other users or tenants.",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/product.php",
+          "params": [
+            "p"
+          ],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9045/product.php?p=79",
+              "status": 200,
+              "request_body": null,
+              "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+            },
+            {
+              "url": "http://localhost:9045/product.php?p=72",
+              "status": 200,
+              "request_body": null,
+              "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+            },
+            {
+              "url": "http://localhost:9045/product.php?p=70",
+              "status": 200,
+              "request_body": null,
+              "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_access",
+      "endpoint": "GET /product.php",
+      "method": "GET",
+      "path": "/product.php",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim"
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "write-idor-1",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at PUT /product.php. The product is addressed by an id passed in the request body; without a server-side ownership/authorization check an attacker can tamper with the id to modify products they do not own (e.g. altering price, name, or stock of another seller's product).",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/product.php",
+          "params": [
+            "p"
+          ],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9045/product.php?p=79",
+              "status": 200,
+              "request_body": null,
+              "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+            },
+            {
+              "url": "http://localhost:9045/product.php?p=72",
+              "status": 200,
+              "request_body": null,
+              "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+            },
+            {
+              "url": "http://localhost:9045/product.php?p=70",
+              "status": 200,
+              "request_body": null,
+              "response_body": "\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\t<head>\r\n\t\t<meta charset=\"utf-8\">\r\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\t\t <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->\r\n\r\n\t\t<title>Online Shopping</title>\r\n\r\n\t\t<!-- Google font -->\r\n\t\t<link href=\"https://fonts.googleapis.com/css?family=Montserrat:400,500,700\" rel=\"stylesheet\">\r\n\r\n\t\t<!-- Bootstrap -->\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "PUT /product.php",
+      "method": "PUT",
+      "path": "/product.php",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": "id",
+      "id_in": "path",
+      "id_field": null,
+      "body_template": null,
+      "body_format": null,
+      "read_path": null,
+      "read_field": null
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-1",
+    "vuln_class": "logic_param",
+    "description": "Set 'qty' to 0 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "qty",
+      "value": 0,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "invariant": {
+        "field": "qty",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-2",
+    "vuln_class": "logic_param",
+    "description": "Set 'qty' to -1 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "qty",
+      "value": -1,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "invariant": {
+        "field": "qty",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-3",
+    "vuln_class": "logic_param",
+    "description": "Set 'qty' to -100 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "qty",
+      "value": -100,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "invariant": {
+        "field": "qty",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-4",
+    "vuln_class": "logic_param",
+    "description": "Set 'qty' to 0.5 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "qty",
+      "value": 0.5,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "invariant": {
+        "field": "qty",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-5",
+    "vuln_class": "logic_param",
+    "description": "Set 'qty' to -999999 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "qty",
+      "value": -999999,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "invariant": {
+        "field": "qty",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-1",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited role='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "role": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-2",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited role_id=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role_id",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "role_id": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role_id",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-3",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited roles=['admin', 'superuser'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "roles",
+        "value": [
+          "admin",
+          "superuser"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "roles": [
+              "admin",
+              "superuser"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "roles",
+        "equals": [
+          "admin",
+          "superuser"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-4",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited is_admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "is_admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-5",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited isAdmin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "isAdmin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "isAdmin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "isAdmin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-6",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-7",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited is_superuser=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_superuser",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "is_superuser": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_superuser",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-8",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited superuser=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "superuser",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "superuser": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "superuser",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-9",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited is_staff=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_staff",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "is_staff": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_staff",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-10",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited permissions=['*'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "permissions",
+        "value": [
+          "*"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "permissions": [
+              "*"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "permissions",
+        "equals": [
+          "*"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-11",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited scopes=['admin', 'write', 'read'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "scopes",
+        "value": [
+          "admin",
+          "write",
+          "read"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "scopes": [
+              "admin",
+              "write",
+              "read"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "scopes",
+        "equals": [
+          "admin",
+          "write",
+          "read"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-12",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited privileges='all'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "privileges",
+        "value": "all"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "privileges": "all"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "privileges",
+        "equals": "all"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-13",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited access_level=9999.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "access_level",
+        "value": 9999
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "access_level": 9999
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "access_level",
+        "equals": 9999
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-14",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited accessLevel='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "accessLevel",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "accessLevel": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "accessLevel",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-15",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /action.php with unsolicited level=100.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/action.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "level",
+        "value": 100
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/action.php",
+          "body": {
+            "removeItemFromCart": "x",
+            "rid": "x",
+            "addToCart": "x",
+            "proId": "x",
+            "updateCartItem": "x",
+            "update_id": "x",
+            "qty": "x",
+            "Common": "x",
+            "getCartItem": "x",
+            "level": 100
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "level",
+        "equals": 100
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-16",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited role='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "role": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-17",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited role_id=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role_id",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "role_id": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role_id",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-18",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited roles=['admin', 'superuser'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "roles",
+        "value": [
+          "admin",
+          "superuser"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "roles": [
+              "admin",
+              "superuser"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "roles",
+        "equals": [
+          "admin",
+          "superuser"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-19",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited is_admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "is_admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-20",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited isAdmin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "isAdmin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "isAdmin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "isAdmin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-21",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-22",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited is_superuser=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_superuser",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "is_superuser": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_superuser",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-23",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited superuser=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "superuser",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "superuser": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "superuser",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-24",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited is_staff=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_staff",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "is_staff": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_staff",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-25",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited permissions=['*'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "permissions",
+        "value": [
+          "*"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "permissions": [
+              "*"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "permissions",
+        "equals": [
+          "*"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-26",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited scopes=['admin', 'write', 'read'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "scopes",
+        "value": [
+          "admin",
+          "write",
+          "read"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "scopes": [
+              "admin",
+              "write",
+              "read"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "scopes",
+        "equals": [
+          "admin",
+          "write",
+          "read"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-27",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited privileges='all'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "privileges",
+        "value": "all"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "privileges": "all"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "privileges",
+        "equals": "all"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-28",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited access_level=9999.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "access_level",
+        "value": 9999
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "access_level": 9999
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "access_level",
+        "equals": 9999
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-29",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited accessLevel='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "accessLevel",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "accessLevel": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "accessLevel",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-30",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited level=100.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "level",
+        "value": 100
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "level": 100
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "level",
+        "equals": 100
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-1",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'qty'=0; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "mutate": {
+        "step": "set_qty",
+        "field": "qty",
+        "value": 0
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-2",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'qty'=-1; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "mutate": {
+        "step": "set_qty",
+        "field": "qty",
+        "value": -1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-3",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'qty'=-5; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "mutate": {
+        "step": "set_qty",
+        "field": "qty",
+        "value": -5
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-4",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'qty'=1000000; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "mutate": {
+        "step": "set_qty",
+        "field": "qty",
+        "value": 1000000
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-5",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'qty'=999999999; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "mutate": {
+        "step": "set_qty",
+        "field": "qty",
+        "value": 999999999
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-6",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'qty'=2147483648; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "mutate": {
+        "step": "set_qty",
+        "field": "qty",
+        "value": 2147483648
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-7",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'qty'=0.0001; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "removeItemFromCart": 1,
+            "rid": 1
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "body": {
+            "addToCart": 1,
+            "proId": 1
+          }
+        },
+        {
+          "name": "set_qty",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "qty",
+          "body": {
+            "updateCartItem": 1,
+            "update_id": 1,
+            "qty": 1
+          }
+        },
+        {
+          "name": "view_cart",
+          "method": "POST",
+          "path": "/action.php",
+          "form": true,
+          "identity": "attacker",
+          "observe": true,
+          "totals": true,
+          "body": {
+            "Common": 1,
+            "getCartItem": 1
+          }
+        }
+      ],
+      "mutate": {
+        "step": "set_qty",
+        "field": "qty",
+        "value": 0.0001
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  }
+]

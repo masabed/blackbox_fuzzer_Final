@@ -1,0 +1,110 @@
+{
+  "call": 2,
+  "tag": "phase1-modeling",
+  "system": "You are a web application security analyst specializing in business-logic flaws. You infer the implicit business RULES a black-box API enforces, from its observed endpoints and fields. You never invent endpoints. You output only rules that, if violated, would be a logic vulnerability.",
+  "user": "Observed endpoints (templated, {id} = object reference):\n- POST /cart/add  object_ref=True  body_fields=['id']  params=[]\n- POST /cart/change-quantity  object_ref=True  body_fields=['id', 'quantity']  params=[]\n- GET /cart/index  object_ref=False  body_fields=[]  params=[]\n- POST /site/login  object_ref=False  body_fields=['email']  params=[]\n- GET /  object_ref=False  body_fields=[]  params=[]\n- GET /rest/user/whoami  object_ref=False  body_fields=[]  params=[]\n- GET /cart/add  object_ref=False  body_fields=[]  params=[]\n- GET /profile/index  object_ref=False  body_fields=[]  params=[]\n- GET /cart/delete  object_ref=True  body_fields=[]  params=['id']\n- GET /cart/checkout  object_ref=False  body_fields=[]  params=[]\n- GET /profile/update-address  object_ref=False  body_fields=[]  params=[]\n- GET /profile/update-account  object_ref=False  body_fields=[]  params=[]\n\nInfer the business rules this API enforces. Focus on: object ownership, numeric/monetary invariants, and fields that must not be client-settable (roles/privileges). Use the exact endpoint keys above.",
+  "response": {
+    "rules": [
+      {
+        "rule_id": "OWN-01",
+        "statement": "A cart item referenced by id in POST /cart/change-quantity must belong to the authenticated user's own cart; users must not modify quantities of cart items owned by other users.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "POST /cart/change-quantity",
+          "object_ref_field": "id"
+        }
+      },
+      {
+        "rule_id": "OWN-02",
+        "statement": "A cart item referenced by id in GET /cart/delete must belong to the authenticated user's own cart; users must not delete cart items owned by other users.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /cart/delete",
+          "object_ref_field": "id"
+        }
+      },
+      {
+        "rule_id": "OWN-03",
+        "statement": "The product/basket item referenced by id in POST /cart/add must be added to the authenticated user's own cart only, never to another user's cart.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "POST /cart/add",
+          "object_ref_field": "id"
+        }
+      },
+      {
+        "rule_id": "NUM-01",
+        "statement": "The quantity field in POST /cart/change-quantity must be a positive integer (>= 1); zero, negative, or non-integer quantities must be rejected.",
+        "kind": "numeric_invariant",
+        "subject": {
+          "endpoint": "POST /cart/change-quantity",
+          "field": "quantity",
+          "constraint": ">=1 integer"
+        }
+      },
+      {
+        "rule_id": "NUM-02",
+        "statement": "The quantity field in POST /cart/change-quantity must not exceed available stock for the referenced item.",
+        "kind": "numeric_invariant",
+        "subject": {
+          "endpoint": "POST /cart/change-quantity",
+          "field": "quantity",
+          "constraint": "<=available_stock"
+        }
+      },
+      {
+        "rule_id": "NUM-03",
+        "statement": "Monetary totals at GET /cart/checkout must be computed server-side from item prices and quantities and must never be influenced by client-supplied price or total fields.",
+        "kind": "monetary_invariant",
+        "subject": {
+          "endpoint": "GET /cart/checkout",
+          "field": "total/price",
+          "constraint": "server_computed"
+        }
+      },
+      {
+        "rule_id": "PRIV-01",
+        "statement": "Account role/privilege or email-identity fields submitted via POST /site/login must not grant elevated privileges; the email field must not allow authentication bypass or account impersonation.",
+        "kind": "privilege_field",
+        "subject": {
+          "endpoint": "POST /site/login",
+          "field": "email"
+        }
+      },
+      {
+        "rule_id": "PRIV-02",
+        "statement": "GET /profile/update-account must not permit the client to set privileged fields such as role, isAdmin, or account balance; those fields must be server-controlled.",
+        "kind": "privilege_field",
+        "subject": {
+          "endpoint": "GET /profile/update-account",
+          "field": "role/privilege"
+        }
+      },
+      {
+        "rule_id": "OWN-04",
+        "statement": "GET /profile/update-address and GET /profile/update-account must only modify the authenticated user's own profile/address, never another user's.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /profile/update-address"
+        }
+      },
+      {
+        "rule_id": "AUTH-01",
+        "statement": "GET /rest/user/whoami and GET /profile/index must return only the authenticated caller's own identity/profile and require an authenticated session.",
+        "kind": "object_ownership",
+        "subject": {
+          "endpoint": "GET /rest/user/whoami"
+        }
+      },
+      {
+        "rule_id": "AUTH-02",
+        "statement": "Cart and checkout operations (POST /cart/add, POST /cart/change-quantity, GET /cart/delete, GET /cart/checkout, GET /cart/index) must require an authenticated session bound to the acting user.",
+        "kind": "access_control",
+        "subject": {
+          "endpoint": "GET /cart/checkout"
+        }
+      }
+    ]
+  },
+  "meta": {}
+}

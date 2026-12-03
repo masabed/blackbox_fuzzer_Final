@@ -1,0 +1,61 @@
+# Target: Loydtafireyi/ZimCart-Laravel-Ecommerce (BELUGA Table V, 2 ELVs).
+# Docker: web container "zimcart_web" (port 9061), MySQL "zimcart_db".
+# Run:    ./.venv/bin/python run.py --target Loydtafireyi-ZimCart-Laravel-Ecommerce --no-llm
+#
+# Laravel 7, cookie session, CSRF-protected web routes, Gloudemans shopping cart.
+#
+# Accounts: both were registered through the app's own public signup
+#         (POST /register: name, email, password, password_confirmation, _token)
+#         - nothing was inserted by hand. Resulting user ids: attacker 3, victim 4.
+# Auth:   POST /login (form: email, password, _token) -> 302 + session cookie.
+#         hints.auth.csrf {} fetches /login first and injects the _token.
+#
+# Cart:   POST /cart  form fields id, name, quantity, price (+ optional Size, Color).
+#           CartController@store passes `quantity` and `price` straight from the
+#           request into Cart::add() with no validation, so the client chooses the
+#           unit price AND the quantity. A manual probe confirmed quantity=-3 /
+#           price=-5 is accepted and the cart total becomes 15.
+#           Every outcome is a 302 back to /cart, so accepted and rejected look
+#           alike on status alone.
+#         GET /cart renders the cart with a Total.
+#         The flow tampers `quantity` (one mutable field per flow). `price` is
+#         client-supplied as well; it is not tampered here.
+#
+# Ownership: no write endpoint takes an object id. /my-profile updates the logged-in
+#         user only, so no object_ref_write is declared for this app.
+
+name: "Loydtafireyi-ZimCart-Laravel-Ecommerce"
+base_url: "http://localhost:9061"
+
+identities:
+  attacker: { email: "fzattacker@example.com", password: "Passw0rd123!", user_id: 3 }
+  victim:   { email: "fzvictim@example.com",   password: "Passw0rd123!", user_id: 4 }
+
+hints:
+  auth:
+    login_path: "/login"
+    method: "POST"
+    body_template: { email: "{email}", password: "{password}" }
+    body_format: "form"
+    session: "cookie"
+    csrf: {}
+
+  flows:
+    order:
+      - name: "add"
+        method: "POST"
+        path: "/cart"
+        form: true
+        identity: "attacker"
+        mutable_field: "quantity"
+        body:
+          id: 1
+          name: "Test Product A"
+          price: 29.99
+          quantity: 1
+      - name: "view_cart"
+        method: "GET"
+        path: "/cart"
+        identity: "attacker"
+        observe: true
+        totals: true

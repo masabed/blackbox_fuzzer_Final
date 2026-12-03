@@ -1,0 +1,22 @@
+{
+  "call": 38,
+  "tag": "phase3-feedback-massassign-16-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /login with unsolicited role='admin'.\nVuln class: mass_assignment\nLast request: POST http://localhost:9061/login\nLast request body: {'email': 'x', 'role': 'admin'}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>Welcome To | ZimCart</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"The best open source platform in Zimbabwe\">\n<meta name=\"keywords\" content=\"ZimCart, ZimCart\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:90\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is an HTML page (likely login form render), not a JSON API create confirmation. The 200 with HTML suggests the POST to /login is a login form submission, not an object-creation endpoint accepting mass assignment. No evidence role='admin' was persisted.",
+    "next_value": {
+      "email": "x@test.com",
+      "password": "password",
+      "role": "admin",
+      "is_admin": true
+    },
+    "next_field": {
+      "endpoint": "/register",
+      "note": "Registration endpoints are more likely to create objects vulnerable to mass assignment than /login; try common admin flags like role, is_admin, admin, user_type"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

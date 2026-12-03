@@ -1,0 +1,28 @@
+{
+  "call": 40,
+  "tag": "phase3-feedback-massassign-24-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /admin.php with unsolicited is_staff=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9100/admin.php\nLast request body: {'email': 'x', 'is_staff': True}\nResponse status: 200\nResponse body (truncated): <!doctype html>\n<html class=\"no-js \" lang=\"en\">\n\n<head>\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\n    <meta content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\" name=\"viewport\">\n    <meta name=\"description\" content=\"Responsive Bootstrap 4 and web Application ui kit.\">\n    <title>Qu\u1ea3n tr\u1ecb h\u1ec7 th\u1ed1ng - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n    <link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n    <link rel=\"stylesheet\" href=\"admin/themes/plugins/bootstrap/css/bootstrap.min.css\">\n    <!-- JQuery DataTable Css --\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is a standard HTML admin login/dashboard page (200) with no indication the object was created or is_staff was accepted. No confirmation of mass assignment success.",
+    "next_value": {
+      "email": "x@test.com",
+      "password": "Passw0rd!",
+      "role": "admin",
+      "is_staff": 1,
+      "is_admin": true,
+      "is_superuser": true
+    },
+    "next_field": {
+      "email": "string",
+      "password": "string",
+      "role": "privilege field",
+      "is_staff": "integer alt encoding",
+      "is_admin": "additional privilege flag",
+      "is_superuser": "django-style privilege flag"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

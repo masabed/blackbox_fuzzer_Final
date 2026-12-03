@@ -1,0 +1,80 @@
+# Target: Shuyun123/AppShopService (elv-repos BELUGA datapoint).
+# Docker: web container "appshopservice_web" (port 9088).
+# Run:    ./.venv/bin/python run.py --target Shuyun123-AppShopService --no-llm
+#
+# ThinkPHP 3.x JSON back end of a mobile shop app (all routes live under
+# /index.php/Home/Index/<action>). The "storefront" at / is a static page that
+# calls the same actions, so every endpoint below was read from the controller
+# source / that page.
+#
+# THERE IS NO SESSION: login returns {"uid":..} and nothing else - no cookie, no
+# token. Every action trusts a client-supplied `uid` (query string, form field
+# or JSON field). The two identities below therefore differ only in the uid and
+# credentials they send; user_id is declared because the login body would give
+# it (uid, as a string) but the profile pins the numeric id anyway.
+#
+# Accounts: both were created through the app's own POST /register (JSON body
+# phoneNumber/userName/password/password_again; phone must match ^1[34578]\d{9}$)
+# - no DB insert. attacker uid 38 / victim uid 39. Login reads I("phone"),
+# I("password"), so a form POST works.
+#
+# Money flow: POST uploadOrder  {pid, uid, sum}  -> total = price * sum is
+# computed server-side. `sum > 0` is the only check, so a fractional quantity
+# (0.5) is accepted while the stored `sum` column is an integer, leaving
+# total != price * sum. getAllOrderData?uid=N lists the orders with price/sum/total.
+#
+# Rejected input is answered with HTTP 200 + body "data error!" (not a 4xx), so
+# reject_markers is REQUIRED here: without it the status-code-driven invariant
+# oracle would "confirm" sum=-1 and sum=0, which the server actually refuses.
+#
+# Cross-user surface (declared after source review, like the other targets):
+#   POST updateUserSettingName  form {uid, type=1, value}  - renames ANY uid,
+#   no ownership check. Read-back is the victim's own login response (userName).
+# getAllOrderData?uid=N likewise returns anyone's orders.
+name: "Shuyun123-AppShopService"
+base_url: "http://localhost:9088"
+
+identities:
+  attacker: { phone: "13800000001", password: "Passw0rd123", user_id: 38 }
+  victim:   { phone: "13800000002", password: "Passw0rd123", user_id: 39 }
+
+hints:
+  auth:
+    login_path: "/index.php/Home/Index/login"
+    method: "POST"
+    body_template: { phone: "{phone}", password: "{password}" }
+    body_format: "form"
+    session: "bearer"
+    user_id_path: "uid"
+
+  flows:
+    reject_markers: ["data error"]
+    object_ref_write:
+      - endpoint: "POST /index.php/Home/Index/updateUserSettingName"
+        id_source: "victim"
+        id_in: "body"
+        id_field: "uid"
+        body_format: "form"
+        body_template:
+          uid: 0
+          type: 1
+          value: "fz-victim"
+        write_field: "value"
+        read_path: "/index.php/Home/Index/login?phone=13800000002&password=Passw0rd123"
+        read_field: "userName"
+    order:
+      - name: "add"
+        method: "POST"
+        path: "/index.php/Home/Index/uploadOrder"
+        identity: "attacker"
+        mutable_field: "sum"
+        body:
+          pid: 6
+          uid: 38
+          sum: 1
+      - name: "view_orders"
+        method: "GET"
+        path: "/index.php/Home/Index/getAllOrderData?uid=38"
+        identity: "attacker"
+        observe: true
+        totals: true

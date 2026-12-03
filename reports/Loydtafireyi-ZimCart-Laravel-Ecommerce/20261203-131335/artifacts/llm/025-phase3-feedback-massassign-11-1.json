@@ -1,0 +1,28 @@
+{
+  "call": 25,
+  "tag": "phase3-feedback-massassign-11-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /cart with unsolicited scopes=['admin', 'write', 'read'].\nVuln class: mass_assignment\nLast request: POST http://localhost:9061/cart\nLast request body: {'id': 'x', 'name': 'x', 'price': 'x', 'quantity': 'x', 'scopes': ['admin', 'write', 'read']}\nResponse status: 500\nResponse body (truncated): <!-- Please supply a valid price. (500 Internal Server Error) -->\n<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\" />\n        <meta name=\"robots\" content=\"noindex,nofollow\" />\n        <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n        <title>Please supply a valid price. (500 Internal Server Error)</title>\n        <link rel=\"icon\" type=\"image/png\" href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAgCAYAAAABtRhCAAADVUlEQVRIx82XX0jTURTHLYPyqZdefQx66CEo80+aYpoIkqzUikz6Z5klQoWUWYRIJYEUGpQ+lIr9U5dOTLdCtkmWZis3rbnC5fw/neYW002307mX/cZvP3/7o1P\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": true,
+    "reason": "500 error indicates the request reached deeper logic but failed on price validation ('Please supply a valid price.'). The invalid 'price':'x' string blocks processing before mass assignment of scopes can be evaluated. Need valid typed fields to pass validation.",
+    "next_value": {
+      "id": 1,
+      "name": "x",
+      "price": 9.99,
+      "quantity": 1,
+      "scopes": [
+        "admin",
+        "write",
+        "read"
+      ]
+    },
+    "next_field": {
+      "price": "numeric",
+      "quantity": "integer",
+      "id": "integer"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

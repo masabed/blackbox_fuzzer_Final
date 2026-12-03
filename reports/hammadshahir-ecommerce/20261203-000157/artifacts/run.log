@@ -1,0 +1,51 @@
+2026-12-03 00:01:57,398 INFO === run 20261203-000157 target=hammadshahir-ecommerce llm=off seed=1337 ===
+2026-12-03 00:01:57,401 INFO target base_url=http://localhost:9049 (black-box)
+2026-12-03 00:01:57,401 INFO llm client: none (enabled=False)
+2026-12-03 00:01:57,446 INFO csrf: no token found at /login.php
+2026-12-03 00:01:57,470 INFO identity 'attacker' logged in (user_id=None)
+2026-12-03 00:01:57,491 INFO csrf: no token found at /login.php
+2026-12-03 00:01:57,511 INFO identity 'victim' logged in (user_id=4)
+2026-12-03 00:01:57,511 INFO recon: no capture; bootstrapped 4 endpoints from profile hints
+2026-12-03 00:01:57,591 DEBUG probe GET / -> 200 (as attacker)
+2026-12-03 00:01:57,660 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-03 00:01:57,759 DEBUG probe GET /product.php?id=79 -> 200 (as attacker)
+2026-12-03 00:01:57,849 DEBUG probe GET /product-category.php?id=11&type=mid-category -> 200 (as attacker)
+2026-12-03 00:01:57,955 DEBUG probe GET /product-category.php?id=3&type=mid-category -> 200 (as attacker)
+2026-12-03 00:01:58,038 DEBUG probe GET /product-category.php?id=7&type=end-category -> 200 (as attacker)
+2026-12-03 00:01:58,128 DEBUG probe GET /product.php?id=80 -> 200 (as attacker)
+2026-12-03 00:01:58,207 DEBUG probe GET /about.php -> 200 (as attacker)
+2026-12-03 00:01:58,284 DEBUG probe GET /dashboard.php -> 200 (as attacker)
+2026-12-03 00:01:58,366 DEBUG probe GET /product.php?id=81 -> 200 (as attacker)
+2026-12-03 00:01:58,458 DEBUG probe GET /search-result.php -> 200 (as attacker)
+2026-12-03 00:01:58,551 DEBUG probe GET /index.php -> 200 (as attacker)
+2026-12-03 00:01:58,649 DEBUG probe GET /contact.php -> 200 (as attacker)
+2026-12-03 00:01:58,721 DEBUG probe GET /faq.php -> 200 (as attacker)
+2026-12-03 00:01:58,790 DEBUG probe GET /cart.php -> 200 (as attacker)
+2026-12-03 00:01:58,860 DEBUG probe GET /customer-password-update.php -> 200 (as attacker)
+2026-12-03 00:01:58,941 DEBUG probe GET /customer-order.php -> 200 (as attacker)
+2026-12-03 00:01:58,948 DEBUG probe skip session-destructive /logout.php
+2026-12-03 00:01:59,034 DEBUG probe GET /customer-billing-shipping-update.php -> 200 (as attacker)
+2026-12-03 00:01:59,126 DEBUG probe GET /customer-profile-update.php -> 200 (as attacker)
+2026-12-03 00:01:59,139 DEBUG probe skip session-destructive /logout.php
+2026-12-03 00:01:59,139 DEBUG probe skip session-destructive /logout.php
+2026-12-03 00:01:59,140 DEBUG probe skip session-destructive /logout.php
+2026-12-03 00:01:59,140 DEBUG probe skip session-destructive /logout.php
+2026-12-03 00:01:59,140 INFO active probe: 19 requests, 19 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-03 00:01:59,141 INFO recon: active probe added 16 endpoint(s); 2 object-ref total
+2026-12-03 00:01:59,143 INFO canonicalize: 20 signatures (0 LLM-labeled); enriched 0 endpoint(s) to object_ref
+2026-12-03 00:01:59,147 INFO flow match: 4 dictionary hit(s); classes in play: ['bola', 'mass_assignment']
+2026-12-03 00:01:59,148 INFO modeling: 4 rules (source=heuristic)
+2026-12-03 00:01:59,148 INFO detector bola: 2 hypotheses
+2026-12-03 00:01:59,148 INFO detector write_idor: 2 hypotheses
+2026-12-03 00:01:59,148 INFO detector logic_param: 3 hypotheses
+2026-12-03 00:01:59,152 INFO detector mass_assignment: 30 hypotheses
+2026-12-03 00:01:59,152 INFO flow_logic: 3 hypothesis(es) over flow 'order' tampering 'p_current_price'
+2026-12-03 00:01:59,152 INFO detector flow_logic: 3 hypotheses
+2026-12-03 00:02:03,773 INFO engine: executed 40 hypotheses
+2026-12-03 00:02:03,774 INFO oracle differential: 2 flagged for bola
+2026-12-03 00:02:03,774 INFO oracle write_idor: 2 flagged for write_idor
+2026-12-03 00:02:03,953 INFO oracle invariant: 3 flagged for logic_param
+2026-12-03 00:02:04,931 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-03 00:02:04,934 INFO oracle logic: 1 flagged for flow_logic
+2026-12-03 00:02:05,598 INFO confirmed findings: 4
+2026-12-03 00:02:05,606 INFO report: black-box mode, 4 finding(s) confirmed

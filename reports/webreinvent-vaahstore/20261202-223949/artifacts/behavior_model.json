@@ -1,0 +1,36 @@
+{
+  "target": "webreinvent-vaahstore",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "An object addressed by id at '/api/store/carts/1/update' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "PUT /api/store/carts/1/update",
+        "path": "/api/store/carts/1/update",
+        "method": "PUT"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Creation endpoint '/api/store/carts/generate' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /api/store/carts/generate",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/api/signin' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /api/signin",
+        "field": "role",
+        "candidate": true
+      }
+    }
+  ],
+  "source": "heuristic"
+}

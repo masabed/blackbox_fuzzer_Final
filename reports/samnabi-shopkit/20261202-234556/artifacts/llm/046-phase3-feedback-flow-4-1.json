@@ -1,0 +1,20 @@
+{
+  "call": 46,
+  "tag": "phase3-feedback-flow-4-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Drive the order flow with 'quantity'=1000000; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).\nVuln class: flow_logic\nLast request: GET http://localhost:9091/shop/cart\nLast request body: None\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Cart &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\">\n\n    \n  <a class=\"button admin\" href=\"http://localhost:9091/shop/orders\">\n        <svg width=\"1792\"\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "GET on cart page returned normal HTML with status 200; no order flow driven yet, quantity not submitted. Need to POST a quantity=1000000 to the cart/add-to-cart endpoint to test arithmetic consistency.",
+    "next_value": 1000000,
+    "next_field": {
+      "method": "POST",
+      "url": "http://localhost:9091/shop/cart",
+      "field": "quantity",
+      "value": 1000000,
+      "note": "Submit large quantity via add-to-cart to trigger total==subtotal+tax check; may need product id param"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

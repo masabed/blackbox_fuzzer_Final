@@ -1,0 +1,50 @@
+# Unsolicited privilege / trust fields a naive mass-assignment may honor.
+#
+# Target-agnostic dictionary consumed by the `mass_assignment_create` /
+# `mass_assignment_update` flow patterns and by the MassAssignmentDetector. Each
+# entry is a field the client should NOT be able to set; the engine injects it
+# into a create/update request and the privilege oracle confirms whether the
+# response honored it. Order = priority (the detector tries them top-down).
+#
+# Values are scalars on purpose: the oracle confirms a hit by checking the
+# response echoes {name: value} exactly, which is reliable only for scalars.
+fields:
+  # --- direct admin/role escalation (highest value) -----------------------
+  - {name: role,          value: admin}
+  - {name: isAdmin,       value: true}
+  - {name: admin,         value: true}
+  - {name: role,          value: administrator}
+  - {name: role,          value: superadmin}
+  - {name: isAdmin,       value: 1}
+  - {name: is_admin,      value: true}
+  - {name: userType,      value: admin}
+  - {name: type,          value: admin}
+  # --- framework / convention-specific role shapes ------------------------
+  - {name: role,          value: ROLE_ADMIN}      # Spring Security convention
+  - {name: role,          value: 1}               # numeric role id
+  - {name: roleId,        value: 1}
+  - {name: role_id,       value: 1}
+  - {name: roles,         value: admin}
+  - {name: authority,     value: ROLE_ADMIN}
+  - {name: authorities,   value: ROLE_ADMIN}
+  - {name: scope,         value: admin}
+  - {name: accessLevel,   value: admin}
+  - {name: access_level,  value: admin}
+  - {name: group,         value: admin}
+  - {name: permission,    value: all}
+  # --- trust / verification flags (silent privilege gains) ----------------
+  - {name: verified,      value: true}
+  - {name: isVerified,    value: true}
+  - {name: emailVerified, value: true}
+  - {name: email_verified, value: true}
+  - {name: enabled,       value: true}
+  - {name: active,        value: true}
+  - {name: isActive,      value: true}
+  - {name: approved,      value: true}
+  - {name: status,        value: active}
+  # --- account tier / entitlement escalation ------------------------------
+  - {name: isPremium,     value: true}
+  - {name: premium,       value: true}
+  - {name: plan,          value: premium}
+  - {name: accountType,   value: premium}
+  - {name: tier,          value: premium}

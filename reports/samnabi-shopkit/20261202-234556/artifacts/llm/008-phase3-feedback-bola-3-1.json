@@ -1,0 +1,18 @@
+{
+  "call": 8,
+  "tag": "phase3-feedback-bola-3-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Cross-user access: attacker reads victim's object at GET /panel/users/fzattacker/avatar. Username in the path is a direct object reference; changing it to another user's identifier may allow unauthorized access to another user's avatar resource.\nVuln class: bola\nLast request: GET http://localhost:9091/panel/users/fzattacker/avatar\nLast request body: None\nResponse status: 500\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n  <meta charset=\"utf-8\" />\n\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n  <title>Test Shop | Panel</title>\n\n  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/panel.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/assets/css/form.min.css?v=2.5.14\">  <link rel=\"stylesheet\" href=\"http://localhost:9091/panel/plugins/css?v=2.5.14\">\n    <link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/panel.css\">\n<link rel=\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": true,
+    "reason": "Server returned 500 error with HTML panel page instead of avatar resource, suggesting the endpoint exists but the username 'fzattacker' may be invalid or trigger an error. Need to try a valid victim username to test BOLA.",
+    "next_value": "admin",
+    "next_field": {
+      "path": "/panel/users/admin/avatar",
+      "method": "GET",
+      "note": "Replace username with a likely-valid victim identifier to test cross-user object access"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

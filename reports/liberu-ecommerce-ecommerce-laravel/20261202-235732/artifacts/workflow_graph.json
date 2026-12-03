@@ -1,0 +1,283 @@
+{
+  "target": "liberu-ecommerce-ecommerce-laravel",
+  "steps": [
+    {
+      "endpoint": {
+        "method": "POST",
+        "path": "/login",
+        "params": [],
+        "body_fields": [
+          "email"
+        ],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/login",
+            "status": 200,
+            "request_body": {
+              "email": "fzattacker@example.com"
+            },
+            "response_body": {}
+          },
+          {
+            "url": "http://localhost:9075/login",
+            "status": 200,
+            "request_body": {
+              "email": "fzvictim@example.com"
+            },
+            "response_body": {}
+          }
+        ]
+      },
+      "depends_on": [],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>Home</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\">\n    <meta\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step0"
+      ],
+      "extracts": {
+        "token": "authentication.token"
+      }
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/rest/user/whoami",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/rest/user/whoami",
+            "status": 404,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n        <title>Not Found</title>\n\n        <style>\n            /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}a{background-color:transparent}code{font-family:monospace,monospace;font-size:1em}[hidden]{display:none}html{font-family:system-ui,-apple-syste\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step1"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/products",
+        "params": [
+          "category",
+          "sale"
+        ],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/products?category=home",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>LiberuEcommerce</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\"\u2026"
+          },
+          {
+            "url": "http://localhost:9075/products",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>LiberuEcommerce</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\"\u2026"
+          },
+          {
+            "url": "http://localhost:9075/products?category=beauty",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>LiberuEcommerce</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\"\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step2"
+      ],
+      "extracts": {
+        "token": "authentication.token"
+      }
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/cart/add/{id}",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": true,
+        "examples": [
+          {
+            "url": "http://localhost:9075/cart/add/20",
+            "status": 405,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"auto\">\n<!--\nSymfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException: The GET method is not supported for route cart/add/20. Supported methods: POST. in file /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php on line 123\n\n#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php(108): Illuminate\\Routing\\AbstractRouteCollection-&gt;requestMethodNotAllowed(Object(Illuminate\\\u2026"
+          },
+          {
+            "url": "http://localhost:9075/cart/add/21",
+            "status": 405,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"auto\">\n<!--\nSymfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException: The GET method is not supported for route cart/add/21. Supported methods: POST. in file /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php on line 123\n\n#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php(108): Illuminate\\Routing\\AbstractRouteCollection-&gt;requestMethodNotAllowed(Object(Illuminate\\\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step3"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/products/{id}",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": true,
+        "examples": [
+          {
+            "url": "http://localhost:9075/products/19",
+            "status": 500,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"auto\">\n<!--\nSpatie\\LaravelIgnition\\Exceptions\\ViewException: syntax error, unexpected end of file, expecting &quot;elseif&quot; or &quot;else&quot; or &quot;endif&quot; in file /var/www/html/resources/views/products/show.blade.php on line 183\n\n#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate\\Filesystem\\Filesystem::Illuminate\\Filesystem\\{closure}()\n#1 /var/www/html/vendor/laravel/framework/src/Illuminate/Vie\u2026"
+          },
+          {
+            "url": "http://localhost:9075/products/16",
+            "status": 500,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"auto\">\n<!--\nSpatie\\LaravelIgnition\\Exceptions\\ViewException: syntax error, unexpected end of file, expecting &quot;elseif&quot; or &quot;else&quot; or &quot;endif&quot; in file /var/www/html/resources/views/products/show.blade.php on line 183\n\n#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate\\Filesystem\\Filesystem::Illuminate\\Filesystem\\{closure}()\n#1 /var/www/html/vendor/laravel/framework/src/Illuminate/Vie\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step4"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/wishlist",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/wishlist",
+            "status": 500,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"auto\">\n<!--\nSpatie\\LaravelIgnition\\Exceptions\\ViewException: Route [wishlist.share] not defined. in file /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php on line 526\n\n#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(871): Illuminate\\Routing\\UrlGenerator-&gt;route(&#039;wishlist.share&#039;, Array, true)\n#1 /var/www/html/resources/views/wishlist/index.blade.php(11): route(&#039;wishlist.share&#039;\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step5"
+      ],
+      "extracts": {}
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/orders",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/orders",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>LiberuEcommerce</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\"\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step6"
+      ],
+      "extracts": {
+        "token": "authentication.token"
+      }
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/cart",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/cart",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>LiberuEcommerce</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\"\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step7"
+      ],
+      "extracts": {
+        "token": "authentication.token"
+      }
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/contact",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/contact",
+            "status": 200,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"csrf-token\" content=\"rQuOMcQfpJLy7G6xbgzmSvVukV97QwOz4EpgLs0H\">\n\n    <title>LiberuEcommerce</title>\n    <meta name=\"description\" content=\"Your premier ecommerce destination\">\n    <meta name=\"keywords\" content=\"ecommerce, online shopping\">\n\n    <!-- Open Graph / Social Media Meta Tags -->\n    <meta property=\"og:title\" content=\"LiberuEcommerce\"\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step8"
+      ],
+      "extracts": {
+        "token": "authentication.token"
+      }
+    },
+    {
+      "endpoint": {
+        "method": "GET",
+        "path": "/user/profile",
+        "params": [],
+        "body_fields": [],
+        "is_object_ref": false,
+        "examples": [
+          {
+            "url": "http://localhost:9075/user/profile",
+            "status": 500,
+            "request_body": null,
+            "response_body": "<!DOCTYPE html>\n<html lang=\"en\" class=\"auto\">\n<!--\nError: Class &quot;Inertia\\Inertia&quot; not found in file /var/www/html/vendor/laravel/jetstream/src/InertiaManager.php on line 33\n\n#0 /var/www/html/vendor/laravel/jetstream/src/Http/Controllers/Inertia/UserProfileController.php(27): Laravel\\Jetstream\\InertiaManager-&gt;render(Object(Illuminate\\Http\\Request), &#039;Profile/Show&#039;, Array)\n#1 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Controller.php(54): Laravel\\Jetstream\\H\u2026"
+          }
+        ]
+      },
+      "depends_on": [
+        "step9"
+      ],
+      "extracts": {}
+    }
+  ]
+}

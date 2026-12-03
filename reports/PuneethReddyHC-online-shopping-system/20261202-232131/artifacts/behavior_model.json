@@ -1,0 +1,37 @@
+{
+  "target": "PuneethReddyHC-online-shopping-system",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "Field 'qty' on '/action.php' must be >= 1.",
+      "kind": "invariant",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "field": "qty",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Creation endpoint '/action.php' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /action.php",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/login.php' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /login.php",
+        "field": "role",
+        "candidate": true
+      }
+    }
+  ],
+  "source": "heuristic"
+}

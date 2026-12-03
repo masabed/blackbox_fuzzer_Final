@@ -1,0 +1,20 @@
+{
+  "call": 29,
+  "tag": "phase3-feedback-massassign-22-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /index.php/Home/Index/login with unsolicited is_superuser=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9088/index.php/Home/Index/login\nLast request body: {'email': 'x', 'is_superuser': True}\nResponse status: 200\nResponse body (truncated): error!\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response returned 'error!' with HTTP 200, indicating the login/create failed and the mass-assignment payload was not accepted. The field name 'is_superuser' may not match the framework's model attribute.",
+    "next_value": true,
+    "next_field": {
+      "email": "x@test.com",
+      "password": "test123",
+      "is_admin": true,
+      "admin": 1,
+      "role": "admin"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

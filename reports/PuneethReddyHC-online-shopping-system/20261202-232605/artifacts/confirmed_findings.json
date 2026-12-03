@@ -1,0 +1,202 @@
+[
+  {
+    "hypothesis_id": "logic-1",
+    "vuln_class": "logic_param",
+    "status": "confirmed",
+    "evidence": {
+      "mutating_request": {
+        "method": "POST",
+        "url": "http://localhost:9045/action.php",
+        "identity": "attacker",
+        "body": {
+          "updateCartItem": 1,
+          "update_id": 1,
+          "qty": 0
+        }
+      },
+      "mutating_response": {
+        "status": 200,
+        "size": 160,
+        "body": "<div class='alert alert-info'>\r\n\t\t\t\t\t\t<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>\r\n\t\t\t\t\t\t<b>Product is updated</b>\r\n\t\t\t\t</div>"
+      },
+      "final_response": {
+        "status": 200,
+        "size": 585,
+        "body": "\r\n\t\t\t\t\t\r\n                    \r\n                    <div class=\"product-widget\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-img\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<img src=\"product_images/product07.png\" alt=\"\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-body\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h3 class=\"product-name\"><a href=\"#\">Samsung galaxy s7 edge</a></h3>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 class=\"product-price\"><span class=\"qty\">1</span>$5000</h4>\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t\t\t</div><div class=\"cart-summary\">\r\n\t\t\t\t    <small class=\"qty\">1 Item(s) selected</small>\r\n\t\t\t\t    <h5>$5000</h5>\r\n\t\t\t\t</div>\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t"
+      }
+    },
+    "repro_steps": [
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php"
+    ],
+    "oracle": "invariant",
+    "detail": "invariant 'qty >= 1' broken: server accepted qty=0 and completed the flow",
+    "locus": {
+      "endpoint": "POST http://localhost:9045/action.php",
+      "param": "qty",
+      "value": 0
+    }
+  },
+  {
+    "hypothesis_id": "logic-2",
+    "vuln_class": "logic_param",
+    "status": "confirmed",
+    "evidence": {
+      "mutating_request": {
+        "method": "POST",
+        "url": "http://localhost:9045/action.php",
+        "identity": "attacker",
+        "body": {
+          "updateCartItem": 1,
+          "update_id": 1,
+          "qty": -1
+        }
+      },
+      "mutating_response": {
+        "status": 200,
+        "size": 160,
+        "body": "<div class='alert alert-info'>\r\n\t\t\t\t\t\t<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>\r\n\t\t\t\t\t\t<b>Product is updated</b>\r\n\t\t\t\t</div>"
+      },
+      "final_response": {
+        "status": 200,
+        "size": 585,
+        "body": "\r\n\t\t\t\t\t\r\n                    \r\n                    <div class=\"product-widget\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-img\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<img src=\"product_images/product07.png\" alt=\"\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-body\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h3 class=\"product-name\"><a href=\"#\">Samsung galaxy s7 edge</a></h3>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 class=\"product-price\"><span class=\"qty\">1</span>$5000</h4>\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t\t\t</div><div class=\"cart-summary\">\r\n\t\t\t\t    <small class=\"qty\">1 Item(s) selected</small>\r\n\t\t\t\t    <h5>$5000</h5>\r\n\t\t\t\t</div>\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t"
+      }
+    },
+    "repro_steps": [
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php"
+    ],
+    "oracle": "invariant",
+    "detail": "invariant 'qty >= 1' broken: server accepted qty=-1 and completed the flow",
+    "locus": {
+      "endpoint": "POST http://localhost:9045/action.php",
+      "param": "qty",
+      "value": -1
+    }
+  },
+  {
+    "hypothesis_id": "logic-3",
+    "vuln_class": "logic_param",
+    "status": "confirmed",
+    "evidence": {
+      "mutating_request": {
+        "method": "POST",
+        "url": "http://localhost:9045/action.php",
+        "identity": "attacker",
+        "body": {
+          "updateCartItem": 1,
+          "update_id": 1,
+          "qty": -100
+        }
+      },
+      "mutating_response": {
+        "status": 200,
+        "size": 160,
+        "body": "<div class='alert alert-info'>\r\n\t\t\t\t\t\t<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>\r\n\t\t\t\t\t\t<b>Product is updated</b>\r\n\t\t\t\t</div>"
+      },
+      "final_response": {
+        "status": 200,
+        "size": 585,
+        "body": "\r\n\t\t\t\t\t\r\n                    \r\n                    <div class=\"product-widget\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-img\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<img src=\"product_images/product07.png\" alt=\"\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-body\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h3 class=\"product-name\"><a href=\"#\">Samsung galaxy s7 edge</a></h3>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 class=\"product-price\"><span class=\"qty\">1</span>$5000</h4>\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t\t\t</div><div class=\"cart-summary\">\r\n\t\t\t\t    <small class=\"qty\">1 Item(s) selected</small>\r\n\t\t\t\t    <h5>$5000</h5>\r\n\t\t\t\t</div>\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t"
+      }
+    },
+    "repro_steps": [
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php"
+    ],
+    "oracle": "invariant",
+    "detail": "invariant 'qty >= 1' broken: server accepted qty=-100 and completed the flow",
+    "locus": {
+      "endpoint": "POST http://localhost:9045/action.php",
+      "param": "qty",
+      "value": -100
+    }
+  },
+  {
+    "hypothesis_id": "logic-4",
+    "vuln_class": "logic_param",
+    "status": "confirmed",
+    "evidence": {
+      "mutating_request": {
+        "method": "POST",
+        "url": "http://localhost:9045/action.php",
+        "identity": "attacker",
+        "body": {
+          "updateCartItem": 1,
+          "update_id": 1,
+          "qty": 0.5
+        }
+      },
+      "mutating_response": {
+        "status": 200,
+        "size": 160,
+        "body": "<div class='alert alert-info'>\r\n\t\t\t\t\t\t<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>\r\n\t\t\t\t\t\t<b>Product is updated</b>\r\n\t\t\t\t</div>"
+      },
+      "final_response": {
+        "status": 200,
+        "size": 585,
+        "body": "\r\n\t\t\t\t\t\r\n                    \r\n                    <div class=\"product-widget\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-img\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<img src=\"product_images/product07.png\" alt=\"\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-body\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h3 class=\"product-name\"><a href=\"#\">Samsung galaxy s7 edge</a></h3>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 class=\"product-price\"><span class=\"qty\">1</span>$5000</h4>\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t\t\t</div><div class=\"cart-summary\">\r\n\t\t\t\t    <small class=\"qty\">1 Item(s) selected</small>\r\n\t\t\t\t    <h5>$5000</h5>\r\n\t\t\t\t</div>\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t"
+      }
+    },
+    "repro_steps": [
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php"
+    ],
+    "oracle": "invariant",
+    "detail": "invariant 'qty >= 1' broken: server accepted qty=0.5 and completed the flow",
+    "locus": {
+      "endpoint": "POST http://localhost:9045/action.php",
+      "param": "qty",
+      "value": 0.5
+    }
+  },
+  {
+    "hypothesis_id": "logic-5",
+    "vuln_class": "logic_param",
+    "status": "confirmed",
+    "evidence": {
+      "mutating_request": {
+        "method": "POST",
+        "url": "http://localhost:9045/action.php",
+        "identity": "attacker",
+        "body": {
+          "updateCartItem": 1,
+          "update_id": 1,
+          "qty": -999999
+        }
+      },
+      "mutating_response": {
+        "status": 200,
+        "size": 160,
+        "body": "<div class='alert alert-info'>\r\n\t\t\t\t\t\t<a href='#' class='close' data-dismiss='alert' aria-label='close'>&times;</a>\r\n\t\t\t\t\t\t<b>Product is updated</b>\r\n\t\t\t\t</div>"
+      },
+      "final_response": {
+        "status": 200,
+        "size": 585,
+        "body": "\r\n\t\t\t\t\t\r\n                    \r\n                    <div class=\"product-widget\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-img\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<img src=\"product_images/product07.png\" alt=\"\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"product-body\">\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h3 class=\"product-name\"><a href=\"#\">Samsung galaxy s7 edge</a></h3>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\t<h4 class=\"product-price\"><span class=\"qty\">1</span>$5000</h4>\r\n\t\t\t\t\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t\t\t\t\t\r\n\t\t\t\t\t\t\t\t\t\t\t</div><div class=\"cart-summary\">\r\n\t\t\t\t    <small class=\"qty\">1 Item(s) selected</small>\r\n\t\t\t\t    <h5>$5000</h5>\r\n\t\t\t\t</div>\t\t\t\t\r\n\t\t\t\t\r\n\t\t\t"
+      }
+    },
+    "repro_steps": [
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php",
+      "POST /action.php"
+    ],
+    "oracle": "invariant",
+    "detail": "invariant 'qty >= 1' broken: server accepted qty=-999999 and completed the flow",
+    "locus": {
+      "endpoint": "POST http://localhost:9045/action.php",
+      "param": "qty",
+      "value": -999999
+    }
+  }
+]

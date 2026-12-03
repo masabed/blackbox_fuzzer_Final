@@ -1,0 +1,18 @@
+{
+  "call": 50,
+  "tag": "phase3-feedback-flow-2-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Drive the order flow with 'products.0.quantity'=-1; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).\nVuln class: flow_logic\nLast request: GET http://localhost:9039/api/store/carts\nLast request body: None\nResponse status: 200\nResponse body (truncated): {'success': True, 'data': {'current_page': 1, 'data': [{'id': 1, 'uuid': '7c9c4340-1054-4e6d-bac2-db2ceba043b0', 'vh_user_id': 1, 'vh_st_user_id': None, 'name': None, 'slug': None, 'is_active': None, 'meta': None, 'created_by': None, 'updated_by': None, 'deleted_by': None, 'created_at': '2026-12-01 16:52:42', 'updated_at': '2026-12-01 16:52:42', 'deleted_at': None, 'products_count': 1, 'cart_products_count': -1, 'user': {'id': 1, 'uuid': '40a3b907-ed3a-11f1-ba01-aa0243daf52f', 'email': 'test@example.com', 'username': 'testuser', 'display_name': None, 'title': None, 'designation': None, 'first_\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": true,
+    "reason": "The cart listing shows 'cart_products_count': -1, indicating the server accepted a negative quantity (products.0.quantity=-1) without validation. This confirms the flow_logic flaw; next step is to inspect the cart's computed totals to verify arithmetic consistency (total == subtotal + tax) with the negative quantity.",
+    "next_value": -1,
+    "next_field": {
+      "name": "products.0.quantity",
+      "verify": "fetch cart detail/checkout to compare total vs subtotal+tax",
+      "endpoint": "GET http://localhost:9039/api/store/carts/1"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

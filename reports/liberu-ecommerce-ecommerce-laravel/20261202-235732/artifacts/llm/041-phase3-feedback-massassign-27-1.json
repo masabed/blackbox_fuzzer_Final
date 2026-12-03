@@ -1,0 +1,18 @@
+{
+  "call": 41,
+  "tag": "phase3-feedback-massassign-27-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /login with unsolicited privilege='elevated'.\nVuln class: mass_assignment\nLast request: POST http://localhost:9075/login\nLast request body: {'email': 'x', 'privilege': 'elevated'}\nResponse status: 429\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n        <title>Too Many Requests</title>\n\n        <style>\n            /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}a{background-color:transparent}code{font-family:monospace,monospace;font-size:1em}[hidden]{display:none}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color E\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response 429 Too Many Requests indicates rate limiting, not a vulnerability signal. The mass_assignment attempt was not processed. Need to back off and retry with delay, or vary the field name.",
+    "next_value": "elevated",
+    "next_field": {
+      "email": "x",
+      "role": "admin",
+      "is_admin": true
+    },
+    "stop": false
+  },
+  "meta": {}
+}

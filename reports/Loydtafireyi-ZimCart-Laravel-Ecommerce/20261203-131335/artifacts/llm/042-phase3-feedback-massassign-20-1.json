@@ -1,0 +1,21 @@
+{
+  "call": 42,
+  "tag": "phase3-feedback-massassign-20-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /login with unsolicited isAdmin=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9061/login\nLast request body: {'email': 'x', 'isAdmin': True}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>Welcome To | ZimCart</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"The best open source platform in Zimbabwe\">\n<meta name=\"keywords\" content=\"ZimCart, ZimCart\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:90\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is an HTML page (login form), not a JSON object creation confirmation. Status 200 but no indication the mass assignment succeeded or that an object was created. The endpoint appears to render a page rather than accept JSON object creation.",
+    "next_value": true,
+    "next_field": {
+      "email": "fuzz@test.com",
+      "password": "Password123!",
+      "password_confirmation": "Password123!",
+      "isAdmin": true,
+      "role": "admin",
+      "is_admin": true
+    },
+    "stop": false
+  },
+  "meta": {}
+}

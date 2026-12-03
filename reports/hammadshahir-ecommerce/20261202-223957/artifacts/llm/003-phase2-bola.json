@@ -1,0 +1,19 @@
+{
+  "call": 3,
+  "tag": "phase2-bola",
+  "system": "You are an API security tester. Given endpoints that reference an object by id, you identify which are Broken-Object-Level-Authorization (BOLA/IDOR) candidates and why.",
+  "user": "Object-reference endpoints:\n- GET /cart-item-delete.php?id=77&size=0&color=0\n- GET /product.php?id=77\n- POST /product.php?id=77\n- GET /product-category.php\n- GET /product.php\n\nWhich are BOLA candidates? Return the endpoint keys.",
+  "response": {
+    "candidates": [
+      {
+        "endpoint": "GET /cart-item-delete.php?id=77&size=0&color=0",
+        "reason": "Deletes a cart item by id; id likely references a user-owned cart line. Without ownership checks, an attacker could enumerate/delete other users' cart items (state-changing action via GET)."
+      },
+      {
+        "endpoint": "POST /product.php?id=77",
+        "reason": "Mutating operation on a product referenced by id. If this updates/modifies a resource, a user could tamper with objects they do not own without proper authorization checks."
+      }
+    ]
+  },
+  "meta": {}
+}

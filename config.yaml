@@ -1,0 +1,65 @@
+# Global fuzzer configuration (§10). Per-target specifics live in
+# targets/<name>/profile.yaml — never here.
+llm:
+  # --- Which LLM to use -----------------------------------------------------
+  # provider picks the client. Two easy ways:
+  #   * preset name — defaults baked in, just set `model`:
+  #       venice | kimi | openai | anthropic | ollama
+  #   * "custom"    — ANY OpenAI-compatible API: set base_url + model +
+  #                   api_key_env yourself (no code change).
+  #   * "none"      — no LLM; deterministic heuristic baseline (the ablation).
+  provider: "anthropic"
+
+  # --- Endpoint + model -----------------------------------------------------
+  # base_url    : the API URL up to and including /v1 — i.e. what comes before
+  #               "/chat/completions". (Required for provider: custom; for a
+  #               preset it just overrides the built-in default.)
+  # model       : the model name exactly as the provider lists it.
+  # api_key_env : the NAME of the variable in .env holding the key — never the
+  #               key itself. Preset defaults: venice->VENICE_API_KEY,
+  #               kimi->MOONSHOT_API_KEY, openai->OPENAI_API_KEY.
+  #
+  # provider: anthropic uses the Messages API and reads ANTHROPIC_API_KEY from
+  # .env directly; base_url and api_key_env below are ignored for it.
+  model: "claude-opus-4-8"
+
+  # --- Tuning ---------------------------------------------------------------
+  # temperature (0.0-2.0): how random the model's wording is for the SAME input.
+  #   low  (0.0-0.2): focused & repeatable — near-identical output each run.
+  #   high (>0.7)   : more varied/creative, but non-deterministic.
+  # Keep it low: a fuzzer re-run for a report needs reproducible output.
+  temperature: 0.1
+
+  # timeout_s: per-LLM-call read timeout (seconds). On timeout the pipeline
+  # falls back to heuristics instead of failing. Raise for slow models.
+  timeout_s: 90
+
+  # ollama_host: ONLY for provider: ollama (local server). Ignored otherwise.
+  # ollama_host: "http://127.0.0.1:11434"
+
+engine:
+  loop_budget: 5            # max LLM-guided mutation iterations per hypothesis
+  request_delay_ms: 50      # polite throttle; no flooding (ops brief §0)
+  timeout_s: 15
+
+recon:
+  # Phase 0 active discovery: from a minimal profile (login + identities) the
+  # fuzzer exercises the target itself and follows the ids/links its responses
+  # reveal, feeding the same normalize() as a capture. Read-only (GET), origin-
+  # locked, and bounded. Used only when no --capture is given; purely additive
+  # to profile hints. Set enabled:false to disable.
+  probe:
+    enabled: true
+    max_requests: 40        # hard cap on probe GETs (keeps it polite/bounded)
+    max_depth: 3            # how far to follow discovered links
+    seed_paths: []          # optional extra paths to seed the crawl (e.g. ["/api"])
+    # Stage 2 — controlled write discovery. OFF by default (§12). When true, the
+    # probe issues reversible echo-writes (PUT /x/{id} carrying the object's own
+    # body) to discover which object endpoints accept writes, then restores them.
+    # Only ever writes values the server itself returned — never a crafted value.
+    allow_writes: false
+    max_writes: 10          # hard cap on controlled writes when allow_writes:true
+
+run:
+  seed: 1337
+  trials: 3                 # repeat each configuration >= 3x for variance

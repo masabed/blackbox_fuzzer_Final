@@ -1,0 +1,19 @@
+{
+  "call": 19,
+  "tag": "phase3-feedback-massassign-13-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /index.php/Home/Index/uploadOrder with unsolicited access_level='admin'.\nVuln class: mass_assignment\nLast request: POST http://localhost:9088/index.php/Home/Index/uploadOrder\nLast request body: {'pid': 'x', 'uid': 'x', 'sum': 'x', 'access_level': 'admin'}\nResponse status: 200\nResponse body (truncated): data error!\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response 'data error!' indicates the input fields (pid, uid, sum) failed validation, so the mass_assignment payload was never processed. Need to supply valid values for the required fields first.",
+    "next_value": "admin",
+    "next_field": {
+      "pid": "1",
+      "uid": "1",
+      "sum": "100",
+      "access_level": "admin"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

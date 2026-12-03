@@ -1,0 +1,140 @@
+{
+  "target": "thecodeholic-yii2-ecommerce-website",
+  "llm_enabled": true,
+  "per_class": {
+    "logic_param": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "confirmed_findings": [
+    {
+      "hypothesis_id": "logic-1",
+      "vuln_class": "logic_param",
+      "status": "confirmed",
+      "evidence": {
+        "mutating_request": {
+          "method": "POST",
+          "url": "http://localhost:9067/cart/change-quantity",
+          "identity": "attacker",
+          "body": {
+            "id": 1,
+            "quantity": -1
+          }
+        },
+        "mutating_response": {
+          "status": 200,
+          "size": 35,
+          "body": {
+            "quantity": "-1",
+            "price": "-$29.99"
+          }
+        },
+        "final_response": {
+          "status": 200,
+          "size": 3753,
+          "body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title></title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"w0vMugQji6VhBcoo-ba4dzXEF0l8sd5aUqj2pZp3-QehG6KDdHm7zQNsmUzBzNBHBPRlIzru5ww20JTd2w6Ufg==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w0\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div class=\"container\">\n<a class=\"navbar-brand\" href=\"/\">Yii2 E-commerce</a>\n<button type=\"button\" class=\"navbar-toggler\" data-toggle=\"collapse\" data-target=\"#w0-collapse\" aria-controls=\"w0-collapse\" aria-expanded=\"false\" aria-label=\"Toggle navigation\"><span class=\"navbar-toggler-icon\"></span></button>\n<div id=\"w0-collapse\" class=\"collapse navbar-collapse\">\n<ul id=\"w1\" class=\"navbar-nav ml-auto nav\"><li class=\"nav-item\"><a class=\"nav-link active\" href=\"/cart/index\">Cart <span id=\"cart-quantity\" class=\"badge badge-danger\">-1</span></a></li>\n<li class=\"dropdown nav-item\"><a class=\"dropdown-toggle nav-link\" href=\"#\" data-toggle=\"dropdown\">Fz fzattacker</a><div id=\"w2\" class=\"dropdown-menu\"><a class=\"dropdown-item\" href=\"/profile/index\">Profile</a>\n<a class=\"dropdown-item\" href=\"/site/logout\" data-method=\"post\">Logout</a></div></li></ul></div>\n</div>\n</nav>\n    <div class=\"container\">\n                \n\n<div class=\"card\">\n    <div class=\"card-header\">\n        <h3>Your cart items</h3>\n    </div>\n    <div class=\"card-body p-0\">\n\n                <table class=\"table table-hover\">\n            <thead>\n            <tr>\n                <th>Product</th>\n                <th>Image</th>\n                <th>Unit Price</th>\n                <th>Quantity</th>\n                <th>Total Price</th>\n                <th>Action</th>\n            </tr>\n            </thead>\n            <tbody>\n                            <tr data-id=\"1\" data-url=\"/cart/change-quantity\">\n                    <td>Wireless Headphones</td>\n                    <td>\n                        <img src=\"http://localhost:/img/no_image_available.png\"\n                             style=\"width: 50px;\"\n                             alt=\"Wireless Headphones\">\n                    </td>\n                    <td>$29.99</td>\n                    <td>\n                        <input type=\"number\" min=\"1\" class=\"form-control item-quantity\" style=\"width: 60px\" value=\"-1\">\n                    </td>\n                    <td>-$29.99</td>\n                    <td>\n                        <a class=\"btn btn-outline-danger btn-sm\" href=\"/cart/delete?id=1\" data-method=\"post\" data-confirm=\"Are you sure you want to remove this product from cart?\">Delete</a>                    </td>\n                </tr>\n                        </tbody>\n        </table>\n\n        <div class=\"card-body text-right\">\n            <a href=\"/cart/checkout\" class=\"btn btn-primary\">Checkout</a>\n        </div>\n        \n    </div>\n</div>    </div>\n</div>\n\n<footer class=\"footer\">\n    <div class=\"container\">\n        <div class=\"row\">\n            <div class=\"col\">\n                <p class=\"pull-left\">&copy; Yii2 E-commerce 2026</p>\n            </div>\n\n            <div class=\"col text-right\">\n                <p class=\"pull-right\">Created by <a href=\"https://youtube.com/TheCodeholic\" target=\"_blank\">TheCodeholic</a></p>\n            </div>\n        </div>\n    </div>\n</footer>\n\n<script src=\"/assets/7cc56c2c/jquery.js?v=1796097385\"></script>\n<script src=\"/assets/c7866732/yii.js?v=1796097385\"></script>\n<script src=\"/build/app.js?v=1796097382\"></script>\n<script src=\"/assets/d7360d7/js/bootstrap.bundle.js?v=1796097385\"></script></body>\n</html>\n"
+        }
+      },
+      "repro_steps": [
+        "POST /cart/add",
+        "POST /cart/change-quantity",
+        "GET /cart/index"
+      ],
+      "oracle": "invariant",
+      "detail": "invariant 'quantity >= 1' broken: server accepted quantity=-1 and completed the flow",
+      "locus": {
+        "endpoint": "POST http://localhost:9067/cart/change-quantity",
+        "param": "quantity",
+        "value": -1
+      }
+    },
+    {
+      "hypothesis_id": "logic-2",
+      "vuln_class": "logic_param",
+      "status": "confirmed",
+      "evidence": {
+        "mutating_request": {
+          "method": "POST",
+          "url": "http://localhost:9067/cart/change-quantity",
+          "identity": "attacker",
+          "body": {
+            "id": 1,
+            "quantity": 0
+          }
+        },
+        "mutating_response": {
+          "status": 200,
+          "size": 32,
+          "body": {
+            "quantity": "0",
+            "price": "$0.00"
+          }
+        },
+        "final_response": {
+          "status": 200,
+          "size": 3749,
+          "body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title></title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"Ckjlu6oL5FbBdSwuHbCru92a04rAzGIaV54hLfc7fAhoGIuC2lHUPqMcf0olysOL7Kqh4IaTW0wz5kNVtkIRcQ==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w0\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div class=\"container\">\n<a class=\"navbar-brand\" href=\"/\">Yii2 E-commerce</a>\n<button type=\"button\" class=\"navbar-toggler\" data-toggle=\"collapse\" data-target=\"#w0-collapse\" aria-controls=\"w0-collapse\" aria-expanded=\"false\" aria-label=\"Toggle navigation\"><span class=\"navbar-toggler-icon\"></span></button>\n<div id=\"w0-collapse\" class=\"collapse navbar-collapse\">\n<ul id=\"w1\" class=\"navbar-nav ml-auto nav\"><li class=\"nav-item\"><a class=\"nav-link active\" href=\"/cart/index\">Cart <span id=\"cart-quantity\" class=\"badge badge-danger\">0</span></a></li>\n<li class=\"dropdown nav-item\"><a class=\"dropdown-toggle nav-link\" href=\"#\" data-toggle=\"dropdown\">Fz fzattacker</a><div id=\"w2\" class=\"dropdown-menu\"><a class=\"dropdown-item\" href=\"/profile/index\">Profile</a>\n<a class=\"dropdown-item\" href=\"/site/logout\" data-method=\"post\">Logout</a></div></li></ul></div>\n</div>\n</nav>\n    <div class=\"container\">\n                \n\n<div class=\"card\">\n    <div class=\"card-header\">\n        <h3>Your cart items</h3>\n    </div>\n    <div class=\"card-body p-0\">\n\n                <table class=\"table table-hover\">\n            <thead>\n            <tr>\n                <th>Product</th>\n                <th>Image</th>\n                <th>Unit Price</th>\n                <th>Quantity</th>\n                <th>Total Price</th>\n                <th>Action</th>\n            </tr>\n            </thead>\n            <tbody>\n                            <tr data-id=\"1\" data-url=\"/cart/change-quantity\">\n                    <td>Wireless Headphones</td>\n                    <td>\n                        <img src=\"http://localhost:/img/no_image_available.png\"\n                             style=\"width: 50px;\"\n                             alt=\"Wireless Headphones\">\n                    </td>\n                    <td>$29.99</td>\n                    <td>\n                        <input type=\"number\" min=\"1\" class=\"form-control item-quantity\" style=\"width: 60px\" value=\"0\">\n                    </td>\n                    <td>$0.00</td>\n                    <td>\n                        <a class=\"btn btn-outline-danger btn-sm\" href=\"/cart/delete?id=1\" data-method=\"post\" data-confirm=\"Are you sure you want to remove this product from cart?\">Delete</a>                    </td>\n                </tr>\n                        </tbody>\n        </table>\n\n        <div class=\"card-body text-right\">\n            <a href=\"/cart/checkout\" class=\"btn btn-primary\">Checkout</a>\n        </div>\n        \n    </div>\n</div>    </div>\n</div>\n\n<footer class=\"footer\">\n    <div class=\"container\">\n        <div class=\"row\">\n            <div class=\"col\">\n                <p class=\"pull-left\">&copy; Yii2 E-commerce 2026</p>\n            </div>\n\n            <div class=\"col text-right\">\n                <p class=\"pull-right\">Created by <a href=\"https://youtube.com/TheCodeholic\" target=\"_blank\">TheCodeholic</a></p>\n            </div>\n        </div>\n    </div>\n</footer>\n\n<script src=\"/assets/7cc56c2c/jquery.js?v=1796097385\"></script>\n<script src=\"/assets/c7866732/yii.js?v=1796097385\"></script>\n<script src=\"/build/app.js?v=1796097382\"></script>\n<script src=\"/assets/d7360d7/js/bootstrap.bundle.js?v=1796097385\"></script></body>\n</html>\n"
+        }
+      },
+      "repro_steps": [
+        "POST /cart/add",
+        "POST /cart/change-quantity",
+        "GET /cart/index"
+      ],
+      "oracle": "invariant",
+      "detail": "invariant 'quantity >= 1' broken: server accepted quantity=0 and completed the flow",
+      "locus": {
+        "endpoint": "POST http://localhost:9067/cart/change-quantity",
+        "param": "quantity",
+        "value": 0
+      }
+    },
+    {
+      "hypothesis_id": "logic-3",
+      "vuln_class": "logic_param",
+      "status": "confirmed",
+      "evidence": {
+        "mutating_request": {
+          "method": "POST",
+          "url": "http://localhost:9067/cart/change-quantity",
+          "identity": "attacker",
+          "body": {
+            "id": 1,
+            "quantity": -999999
+          }
+        },
+        "mutating_response": {
+          "status": 200,
+          "size": 48,
+          "body": {
+            "quantity": "-999999",
+            "price": "-$29,989,970.01"
+          }
+        },
+        "final_response": {
+          "status": 200,
+          "size": 3771,
+          "body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title></title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"R54P982xkNfHXvIqgVDphBkeZ3fO-hnxYHXvCP84U58lzmHOveugv6U3oU65KoG0KC4VHYilIKcEDY1wvkE-5g==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w0\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div class=\"container\">\n<a class=\"navbar-brand\" href=\"/\">Yii2 E-commerce</a>\n<button type=\"button\" class=\"navbar-toggler\" data-toggle=\"collapse\" data-target=\"#w0-collapse\" aria-controls=\"w0-collapse\" aria-expanded=\"false\" aria-label=\"Toggle navigation\"><span class=\"navbar-toggler-icon\"></span></button>\n<div id=\"w0-collapse\" class=\"collapse navbar-collapse\">\n<ul id=\"w1\" class=\"navbar-nav ml-auto nav\"><li class=\"nav-item\"><a class=\"nav-link active\" href=\"/cart/index\">Cart <span id=\"cart-quantity\" class=\"badge badge-danger\">-999999</span></a></li>\n<li class=\"dropdown nav-item\"><a class=\"dropdown-toggle nav-link\" href=\"#\" data-toggle=\"dropdown\">Fz fzattacker</a><div id=\"w2\" class=\"dropdown-menu\"><a class=\"dropdown-item\" href=\"/profile/index\">Profile</a>\n<a class=\"dropdown-item\" href=\"/site/logout\" data-method=\"post\">Logout</a></div></li></ul></div>\n</div>\n</nav>\n    <div class=\"container\">\n                \n\n<div class=\"card\">\n    <div class=\"card-header\">\n        <h3>Your cart items</h3>\n    </div>\n    <div class=\"card-body p-0\">\n\n                <table class=\"table table-hover\">\n            <thead>\n            <tr>\n                <th>Product</th>\n                <th>Image</th>\n                <th>Unit Price</th>\n                <th>Quantity</th>\n                <th>Total Price</th>\n                <th>Action</th>\n            </tr>\n            </thead>\n            <tbody>\n                            <tr data-id=\"1\" data-url=\"/cart/change-quantity\">\n                    <td>Wireless Headphones</td>\n                    <td>\n                        <img src=\"http://localhost:/img/no_image_available.png\"\n                             style=\"width: 50px;\"\n                             alt=\"Wireless Headphones\">\n                    </td>\n                    <td>$29.99</td>\n                    <td>\n                        <input type=\"number\" min=\"1\" class=\"form-control item-quantity\" style=\"width: 60px\" value=\"-999999\">\n                    </td>\n                    <td>-$29,989,970.01</td>\n                    <td>\n                        <a class=\"btn btn-outline-danger btn-sm\" href=\"/cart/delete?id=1\" data-method=\"post\" data-confirm=\"Are you sure you want to remove this product from cart?\">Delete</a>                    </td>\n                </tr>\n                        </tbody>\n        </table>\n\n        <div class=\"card-body text-right\">\n            <a href=\"/cart/checkout\" class=\"btn btn-primary\">Checkout</a>\n        </div>\n        \n    </div>\n</div>    </div>\n</div>\n\n<footer class=\"footer\">\n    <div class=\"container\">\n        <div class=\"row\">\n            <div class=\"col\">\n                <p class=\"pull-left\">&copy; Yii2 E-commerce 2026</p>\n            </div>\n\n            <div class=\"col text-right\">\n                <p class=\"pull-right\">Created by <a href=\"https://youtube.com/TheCodeholic\" target=\"_blank\">TheCodeholic</a></p>\n            </div>\n        </div>\n    </div>\n</footer>\n\n<script src=\"/assets/7cc56c2c/jquery.js?v=1796097385\"></script>\n<script src=\"/assets/c7866732/yii.js?v=1796097385\"></script>\n<script src=\"/build/app.js?v=1796097382\"></script>\n<script src=\"/assets/d7360d7/js/bootstrap.bundle.js?v=1796097385\"></script></body>\n</html>\n"
+        }
+      },
+      "repro_steps": [
+        "POST /cart/add",
+        "POST /cart/change-quantity",
+        "GET /cart/index"
+      ],
+      "oracle": "invariant",
+      "detail": "invariant 'quantity >= 1' broken: server accepted quantity=-999999 and completed the flow",
+      "locus": {
+        "endpoint": "POST http://localhost:9067/cart/change-quantity",
+        "param": "quantity",
+        "value": -999999
+      }
+    }
+  ],
+  "seed": 1337,
+  "run_id": "20261202-233855",
+  "scored": false,
+  "extra": {}
+}

@@ -1,0 +1,20 @@
+{
+  "call": 8,
+  "tag": "phase3-feedback-bola-2-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Cross-user access: attacker reads victim's object at GET /cart/add/{id}. Takes a user-controlled id referencing a cart/product object; without per-user authorization checks, an attacker can enumerate or manipulate other users' cart resources.\nVuln class: bola\nLast request: GET http://localhost:9075/cart/add/4\nLast request body: None\nResponse status: 405\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\" class=\"auto\">\n<!--\nSymfony\\Component\\HttpKernel\\Exception\\MethodNotAllowedHttpException: The GET method is not supported for route cart/add/4. Supported methods: POST. in file /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php on line 123\n\n#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/AbstractRouteCollection.php(108): Illuminate\\Routing\\AbstractRouteCollection-&gt;requestMethodNotAllowed(Object(Illuminate\\Http\\Request), Array, &#039;GET&#039;)\n#1 /var/www/html/vendor/laravel/framework/src/Illuminate/Routi\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "405 Method Not Allowed: route cart/add/{id} only supports POST, not GET. Need to switch HTTP method to POST to exercise the BOLA.",
+    "next_value": "POST http://localhost:9075/cart/add/4",
+    "next_field": {
+      "method": "POST",
+      "path": "/cart/add/4",
+      "body": {
+        "quantity": 1
+      }
+    },
+    "stop": false
+  },
+  "meta": {}
+}

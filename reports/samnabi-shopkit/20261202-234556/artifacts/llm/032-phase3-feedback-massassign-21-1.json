@@ -1,0 +1,20 @@
+{
+  "call": 32,
+  "tag": "phase3-feedback-massassign-21-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /login with unsolicited is_superuser=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9091/login\nLast request body: {'email': 'x', 'is_superuser': True}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<meta charset=\"utf-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\t<meta name=\"description\" content=\"\">\n\n\t<title>Shop &middot; Test Shop</title>\n\n\t<!-- Styles -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/plugins/shopkit/css/shopkit.000000.000000.css\">\t\t<link rel=\"stylesheet\" href=\"http://localhost:9091/assets/css/custom.css\">\n</head>\n<body>\n\n<div class=\"wrapper\"><div class=\"wrapper-main\">\n  <nav class=\"user\">\n\n    \n  <a class=\"button admin\" href=\"http://localhost:9091/shop/orders\">\n        <svg width=\"1792\"\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is a generic HTML shop page (200) with no indication the login endpoint processed mass assignment; it appears to be the login/shop landing page, not object creation confirmation. The /login endpoint likely isn't the creation target for this field.",
+    "next_value": true,
+    "next_field": {
+      "email": "attacker@test.com",
+      "password": "Passw0rd!",
+      "is_superuser": true,
+      "is_admin": true,
+      "role": "admin"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

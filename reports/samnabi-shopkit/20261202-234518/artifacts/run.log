@@ -1,0 +1,54 @@
+2026-12-02 23:45:18,439 INFO === run 20261202-234518 target=samnabi-shopkit llm=off seed=1337 ===
+2026-12-02 23:45:18,441 INFO target base_url=http://localhost:9091 (black-box)
+2026-12-02 23:45:18,441 INFO llm client: none (enabled=False)
+2026-12-02 23:45:18,715 INFO identity 'attacker' logged in (user_id=None)
+2026-12-02 23:45:18,948 INFO identity 'victim' logged in (user_id=None)
+2026-12-02 23:45:18,949 INFO recon: no capture; bootstrapped 2 endpoints from profile hints
+2026-12-02 23:45:19,067 DEBUG probe GET / -> 200 (as attacker)
+2026-12-02 23:45:19,202 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-02 23:45:19,354 DEBUG probe GET /about -> 200 (as attacker)
+2026-12-02 23:45:19,472 DEBUG probe GET /shop/cart -> 200 (as attacker)
+2026-12-02 23:45:19,660 DEBUG probe GET /panel/pages/shop/add -> 200 (as attacker)
+2026-12-02 23:45:19,835 DEBUG probe GET /search -> 200 (as attacker)
+2026-12-02 23:45:19,955 DEBUG probe GET /contact -> 200 (as attacker)
+2026-12-02 23:45:20,084 DEBUG probe GET /shop/product-a -> 200 (as attacker)
+2026-12-02 23:45:20,218 DEBUG probe GET /shop/orders -> 200 (as attacker)
+2026-12-02 23:45:20,444 DEBUG probe GET /panel/users/fzattacker/edit -> 200 (as attacker)
+2026-12-02 23:45:20,451 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:20,575 DEBUG probe GET /shop/product-b -> 200 (as attacker)
+2026-12-02 23:45:20,580 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:20,580 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:20,581 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:20,581 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:20,581 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:20,581 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:20,581 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:20,747 DEBUG probe GET /panel/search -> 200 (as attacker)
+2026-12-02 23:45:20,901 DEBUG probe GET /panel/users -> 200 (as attacker)
+2026-12-02 23:45:20,905 DEBUG probe skip session-destructive /panel/logout
+2026-12-02 23:45:21,031 DEBUG probe GET /panel/users/fzattacker/delete -> 200 (as attacker)
+2026-12-02 23:45:21,187 DEBUG probe GET /panel/ -> 200 (as attacker)
+2026-12-02 23:45:21,308 DEBUG probe GET /panel/users/fzattacker/avatar -> 500 (as attacker)
+2026-12-02 23:45:21,308 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:21,308 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:21,308 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:21,308 DEBUG probe skip session-destructive /logout
+2026-12-02 23:45:21,309 INFO active probe: 16 requests, 16 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-02 23:45:21,310 INFO recon: active probe added 16 endpoint(s); 0 object-ref total
+2026-12-02 23:45:21,312 INFO canonicalize: 18 signatures (0 LLM-labeled); enriched 0 endpoint(s) to object_ref
+2026-12-02 23:45:21,315 INFO flow match: 4 dictionary hit(s); classes in play: ['flow_logic', 'logic_param', 'mass_assignment']
+2026-12-02 23:45:21,315 INFO modeling: 3 rules (source=heuristic)
+2026-12-02 23:45:21,316 INFO detector bola: 0 hypotheses
+2026-12-02 23:45:21,316 INFO detector write_idor: 0 hypotheses
+2026-12-02 23:45:21,316 INFO detector logic_param: 3 hypotheses
+2026-12-02 23:45:21,319 INFO detector mass_assignment: 30 hypotheses
+2026-12-02 23:45:21,319 INFO flow_logic: 4 hypothesis(es) over flow 'order' tampering 'quantity'
+2026-12-02 23:45:21,319 INFO detector flow_logic: 4 hypotheses
+2026-12-02 23:45:31,312 INFO engine: executed 37 hypotheses
+2026-12-02 23:45:31,312 INFO oracle differential: 0 flagged for bola
+2026-12-02 23:45:31,312 INFO oracle write_idor: 0 flagged for write_idor
+2026-12-02 23:45:31,312 INFO oracle invariant: 3 flagged for logic_param
+2026-12-02 23:45:32,913 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-02 23:45:32,918 INFO oracle logic: 0 flagged for flow_logic
+2026-12-02 23:45:32,919 INFO confirmed findings: 3
+2026-12-02 23:45:32,929 INFO report: black-box mode, 3 finding(s) confirmed

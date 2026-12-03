@@ -1,0 +1,195 @@
+{
+  "target": "thecodeholic-yii2-ecommerce-website",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/cart/add",
+      "params": [],
+      "body_fields": [
+        "id"
+      ],
+      "is_object_ref": false,
+      "examples": []
+    },
+    {
+      "method": "POST",
+      "path": "/cart/change-quantity",
+      "params": [],
+      "body_fields": [
+        "id",
+        "quantity"
+      ],
+      "is_object_ref": false,
+      "examples": []
+    },
+    {
+      "method": "GET",
+      "path": "/cart/index",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/cart/index",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title></title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"f8BLPcREp7kAAea84nvJ1HJcJQScL3rXijkTKeiWR1QdkCUEtB6X0WJotdjaAaHkQ2xXbtpwQ4HuQXFRqe8qLQ==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n   \u2026"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/site/login",
+      "params": [],
+      "body_fields": [
+        "email"
+      ],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/site/login",
+          "status": 200,
+          "request_body": {
+            "email": null
+          },
+          "response_body": {}
+        },
+        {
+          "url": "http://localhost:9067/site/login",
+          "status": 200,
+          "request_body": {
+            "email": null
+          },
+          "response_body": {}
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>My Yii Application</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"Pocw6KTZJyDuK1FbJN9HHtJPW0MiodwCwJayFUr5MZJc117R1IMXSIxCAj8cpS8u438pKWT-5VSk7tBtC4Bc6w==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/rest/user/whoami",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>Not Found (#404)</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"Tday1TQNj65l_wVaz5ANA16T0Zroy01qgAOoMCVqHHQvhtzsRFe_xgeWVj736mUzb6Oj8K6UdDzke8pIZBNxDQ==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/add",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/cart/add",
+          "status": 404,
+          "request_body": null,
+          "response_body": {
+            "name": "Not Found",
+            "message": "Product does not exist",
+            "code": 0,
+            "status": 404
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/profile/index",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/profile/index",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title></title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"labecbw6fCDpBeubVoWWPCYEtII3Am-VkRerDEMTeF739rBIzGBMSItsuP9u__4MFzTG6HFdVsP1b8l0AmoVJw==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n   \u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/delete",
+      "params": [
+        "id"
+      ],
+      "body_fields": [],
+      "is_object_ref": true,
+      "examples": [
+        {
+          "url": "http://localhost:9067/cart/delete?id=1",
+          "status": 405,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>Method Not Allowed (#405)</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"DrVoq7n-YU_MPoG5TJqNXAPhc4KzqSg-HQP21BmYGc9s5QaSyaRRJ65X0t104OVsMtEB6PX2EWh5e5SsWOF0tg==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cart/checkout",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/cart/checkout",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title></title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"VbHrRqM0uBMSMG6UosFWNxiUEjv6hmMET5MNPU5gTqI34YV_026Ie3BZPfCauz4HKaRgUbzZWlIr629FDxkj2w==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n   \u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/profile/update-address",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/profile/update-address",
+          "status": 403,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>Forbidden (#403)</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"efi8-Vwn2tQpjfWz8xIWw77hV6wf3KGbft67MsKLjrIbqNLALH3qvEvkptfLaH7zj9ElxlmDmM0aptlKg_Ljyw==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div c\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/profile/update-account",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9067/profile/update-account",
+          "status": 403,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>Forbidden (#403)</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"TwSF6lO7rFv6m1Znw-oc44gMc2jSvClZhadSWl8hJ70tVOvTI-GcM5jyBQP7kHTTuTwBApTjEA_h3zAiHlhKxA==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div c\u2026"
+        }
+      ]
+    }
+  ]
+}

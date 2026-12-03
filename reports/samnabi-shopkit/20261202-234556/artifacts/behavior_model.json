@@ -1,0 +1,212 @@
+{
+  "target": "samnabi-shopkit",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "An object addressed by id at '/shop/cart' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "POST /shop/cart",
+        "path": "/shop/cart",
+        "method": "POST"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Field 'quantity' on '/shop/cart' must be >= 1.",
+      "kind": "invariant",
+      "subject": {
+        "endpoint": "POST /shop/cart",
+        "field": "quantity",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/shop/cart' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /shop/cart",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "Creation endpoint '/login' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /login",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "An object addressed by id at '/panel/users/fzattacker/edit' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /panel/users/fzattacker/edit",
+        "path": "/panel/users/fzattacker/edit",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "An object addressed by id at '/panel/users/fzattacker/avatar' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /panel/users/fzattacker/avatar",
+        "path": "/panel/users/fzattacker/avatar",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R7",
+      "statement": "An object addressed by id at '/panel/users/fzattacker/delete' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /panel/users/fzattacker/delete",
+        "path": "/panel/users/fzattacker/delete",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R1",
+      "statement": "The cart quantity in POST /shop/cart must be a positive integer; zero, negative, or fractional quantities must be rejected to prevent price/total manipulation.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "POST /shop/cart",
+        "field": "quantity"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "In POST /shop/cart the server must derive price from the referenced product/variant; price must not be settable or influenced by client-supplied fields.",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "POST /shop/cart",
+        "fields": [
+          "id",
+          "variant",
+          "uri"
+        ]
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "The 'id' object reference in POST /shop/cart must point to a valid, in-stock product the user is permitted to add; quantity must not exceed available stock.",
+      "kind": "object_validation",
+      "subject": {
+        "endpoint": "POST /shop/cart",
+        "field": "id"
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "The 'variant' in POST /shop/cart must belong to the product referenced by 'id'; mismatched variant/product combinations must be rejected to prevent cheaper-variant pricing abuse.",
+      "kind": "object_integrity",
+      "subject": {
+        "endpoint": "POST /shop/cart",
+        "fields": [
+          "id",
+          "variant"
+        ]
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "GET /shop/cart must return only the cart owned by the authenticated session, never another user's cart.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /shop/cart"
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "GET /shop/orders must return only orders belonging to the authenticated user.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /shop/orders"
+      }
+    },
+    {
+      "rule_id": "R7",
+      "statement": "POST /login must authenticate via verified credentials; providing only 'email' must not authenticate as that user without proof of identity (no authentication bypass / account takeover).",
+      "kind": "authentication",
+      "subject": {
+        "endpoint": "POST /login",
+        "field": "email"
+      }
+    },
+    {
+      "rule_id": "R8",
+      "statement": "GET /rest/user/whoami must reflect the authenticated identity only and must not allow a user to assume or report another user's identity or role.",
+      "kind": "privilege_control",
+      "subject": {
+        "endpoint": "GET /rest/user/whoami"
+      }
+    },
+    {
+      "rule_id": "R9",
+      "statement": "All /panel/ endpoints must require administrative privileges; non-admin authenticated users must be denied access.",
+      "kind": "authorization",
+      "subject": {
+        "endpoints": [
+          "GET /panel/",
+          "GET /panel/users",
+          "GET /panel/search",
+          "GET /panel/pages/shop/add"
+        ]
+      }
+    },
+    {
+      "rule_id": "R10",
+      "statement": "GET /panel/users/{id}/edit must enforce admin authorization and must not allow a non-admin to edit arbitrary user accounts referenced by {id}.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /panel/users/fzattacker/edit",
+        "object_ref": "id"
+      }
+    },
+    {
+      "rule_id": "R11",
+      "statement": "GET /panel/users/{id}/delete must enforce admin authorization; a user must not be able to delete arbitrary accounts via direct object reference.",
+      "kind": "authorization",
+      "subject": {
+        "endpoint": "GET /panel/users/fzattacker/delete",
+        "object_ref": "id"
+      }
+    },
+    {
+      "rule_id": "R12",
+      "statement": "GET /panel/users/{id}/avatar must enforce access control so that user avatars/resources are only retrievable by authorized principals, not via IDOR on {id}.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /panel/users/fzattacker/avatar",
+        "object_ref": "id"
+      }
+    },
+    {
+      "rule_id": "R13",
+      "statement": "User role/privilege fields must never be client-settable through user-editing flows; privilege escalation via admin panel edit endpoints must be prevented.",
+      "kind": "privilege_control",
+      "subject": {
+        "endpoint": "GET /panel/users/fzattacker/edit"
+      }
+    },
+    {
+      "rule_id": "R14",
+      "statement": "Account creation/editing via /panel/pages/shop/add and user edit must not permit assigning admin or elevated roles without proper authorization.",
+      "kind": "privilege_control",
+      "subject": {
+        "endpoints": [
+          "GET /panel/pages/shop/add",
+          "GET /panel/users/fzattacker/edit"
+        ]
+      }
+    }
+  ],
+  "source": "llm"
+}

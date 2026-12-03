@@ -1,0 +1,23 @@
+{
+  "call": 35,
+  "tag": "phase3-feedback-massassign-23-2",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /api/signin with unsolicited superuser=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9039/api/signin\nLast request body: {'email': 'x', 'superuser': True, 'is_admin': True}\nResponse status: 200\nResponse body (truncated): {'success': False, 'errors': ['The password field is required.']}\nIteration 2/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response returned 200 but with success=false and a validation error requiring the password field; the mass-assignment payload was not accepted because required fields are missing. Need to supply valid credentials to progress past validation.",
+    "next_value": {
+      "email": "attacker@example.com",
+      "password": "Passw0rd!123",
+      "superuser": true,
+      "is_admin": true,
+      "role": "admin"
+    },
+    "next_field": {
+      "name": "password",
+      "note": "add required password field so validation passes, then test if superuser/is_admin/role get mass-assigned"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

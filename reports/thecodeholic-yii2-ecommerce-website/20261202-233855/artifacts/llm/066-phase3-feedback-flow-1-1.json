@@ -1,0 +1,20 @@
+{
+  "call": 66,
+  "tag": "phase3-feedback-flow-1-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Drive the order flow with 'quantity'=0; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).\nVuln class: flow_logic\nLast request: GET http://localhost:9067/cart/index\nLast request body: None\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title></title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"7NJVRV-P_sdcNqCAX75dt_ebZg0YsxBwvcydUG8GrEOOgjt8L9XOrz5f8-RnxDWHxqsUZ17sKSbZtP8oLn_BOg==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w0\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div class=\"container\">\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "GET on cart index returned a normal 200 HTML page with CSRF token; no order flow driven yet and quantity=0 not submitted. This is baseline, not anomalous.",
+    "next_value": 0,
+    "next_field": {
+      "method": "POST",
+      "endpoint": "/cart/add",
+      "field": "quantity",
+      "value": 0,
+      "note": "Submit an add-to-cart (or update) request setting quantity=0 with a valid product_id and CSRF token to observe whether server accepts it and how total is computed."
+    },
+    "stop": false
+  },
+  "meta": {}
+}

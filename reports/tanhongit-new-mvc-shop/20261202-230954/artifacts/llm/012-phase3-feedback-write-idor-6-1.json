@@ -1,0 +1,21 @@
+{
+  "call": 12,
+  "tag": "phase3-feedback-write-idor-6-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Cross-user write: attacker modifies victim's object at PUT /cart/add/cart/add/{id}. Nested cart add route by id; same lack of owner check lets attacker manipulate arbitrary cart item ids.\nVuln class: write_idor\nLast request: GET http://localhost:9100/cart/add/cart/add/1043\nLast request body: None\nResponse status: 404\nResponse body (truncated): <!DOCTYPE html>\n<html>\n\n<head>\n\t<base href=\"/\" />\n\t<meta charset=\"utf-8\">\n\t<title>Trang ch\u1ee7 - Qu\u00e1n Ch\u1ecb K\u00f2i</title>\n\t<meta name=\"keywords\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i - Ph\u00e1t Tri\u1ec3n B\u1edfi TanHongIT\" />\n\t<meta name=\"description\" content=\"Qu\u00e1n Ch\u1ecb K\u00f2i\">\n\t<meta name=\"author\" content=\"chikoiquan.com\">\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<link rel=icon href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" sizes=\"32x32\">\n\t<link rel=\"shortcut icon\" href=\"/public/img/favicon-chikoiquan-tan-hong-it.png\" type=\"image/x-icon\" />\n\t<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "404 with generic HTML homepage; the GET method and doubled path segment don't match the actual route. The vuln is a PUT to /cart/add/{id}, so wrong method and malformed path yield not-found.",
+    "next_value": "http://localhost:9100/cart/add/1043",
+    "next_field": {
+      "method": "PUT",
+      "url": "http://localhost:9100/cart/add/1043",
+      "body": {
+        "quantity": 5,
+        "id": 1043
+      }
+    },
+    "stop": false
+  },
+  "meta": {}
+}

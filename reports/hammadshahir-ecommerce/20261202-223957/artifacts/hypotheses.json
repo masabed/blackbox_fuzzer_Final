@@ -1,0 +1,2139 @@
+[
+  {
+    "id": "bola-1",
+    "vuln_class": "bola",
+    "description": "Cross-user access: attacker reads victim's object at GET /cart-item-delete.php?id=77&size=0&color=0. Deletes a cart item by id; id likely references a user-owned cart line. Without ownership checks, an attacker could enumerate/delete other users' cart items (state-changing action via GET).",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "params": [],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": []
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_access",
+      "endpoint": "GET /cart-item-delete.php?id=77&size=0&color=0",
+      "method": "GET",
+      "path": "/cart-item-delete.php?id=77&size=0&color=0",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim"
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "bola-2",
+    "vuln_class": "bola",
+    "description": "Cross-user access: attacker reads victim's object at GET /product.php?id=77. object addressed by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "params": [],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": []
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_access",
+      "endpoint": "GET /product.php?id=77",
+      "method": "GET",
+      "path": "/product.php?id=77",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim"
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "bola-4",
+    "vuln_class": "bola",
+    "description": "Cross-user access: attacker reads victim's object at GET /product-category.php. object addressed by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/product-category.php",
+          "params": [
+            "id",
+            "type"
+          ],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9049/product-category.php?id=33&type=end-category",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            },
+            {
+              "url": "http://localhost:9049/product-category.php?id=32&type=end-category",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            },
+            {
+              "url": "http://localhost:9049/product-category.php?id=16&type=end-category",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_access",
+      "endpoint": "GET /product-category.php",
+      "method": "GET",
+      "path": "/product-category.php",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim"
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "bola-5",
+    "vuln_class": "bola",
+    "description": "Cross-user access: attacker reads victim's object at GET /product.php. object addressed by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/product.php",
+          "params": [
+            "id"
+          ],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9049/product.php?id=81",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            },
+            {
+              "url": "http://localhost:9049/product.php?id=77",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            },
+            {
+              "url": "http://localhost:9049/product.php?id=80",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_access",
+      "endpoint": "GET /product.php",
+      "method": "GET",
+      "path": "/product.php",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim"
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "write-idor-1",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at PUT /cart-item-delete.php?id=77&size=0&color=0. The id in the query targets a specific cart item; tampering it lets an attacker delete/modify cart items belonging to other users if ownership isn't verified.",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "params": [],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": []
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "PUT /cart-item-delete.php?id=77&size=0&color=0",
+      "method": "PUT",
+      "path": "/cart-item-delete.php?id=77&size=0&color=0",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": "id",
+      "id_in": "path",
+      "id_field": null,
+      "body_template": null,
+      "read_path": null,
+      "read_field": null
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "write-idor-2",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at PUT /product.php?id=77. The id directly addresses a product record; without an owner/role check an attacker can modify arbitrary products by changing the id value.",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "params": [],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": []
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "PUT /product.php?id=77",
+      "method": "PUT",
+      "path": "/product.php?id=77",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": "id",
+      "id_in": "path",
+      "id_field": null,
+      "body_template": null,
+      "read_path": null,
+      "read_field": null
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "write-idor-3",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at PUT /product-category.php. object modified by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/product-category.php",
+          "params": [
+            "id",
+            "type"
+          ],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9049/product-category.php?id=33&type=end-category",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            },
+            {
+              "url": "http://localhost:9049/product-category.php?id=32&type=end-category",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            },
+            {
+              "url": "http://localhost:9049/product-category.php?id=16&type=end-category",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "PUT /product-category.php",
+      "method": "PUT",
+      "path": "/product-category.php",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": null,
+      "id_in": "path",
+      "id_field": null,
+      "body_template": null,
+      "read_path": null,
+      "read_field": null
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "write-idor-4",
+    "vuln_class": "write_idor",
+    "description": "Cross-user write: attacker modifies victim's object at PUT /product.php. object modified by id; owner check may be missing",
+    "steps": [
+      {
+        "endpoint": {
+          "method": "GET",
+          "path": "/product.php",
+          "params": [
+            "id"
+          ],
+          "body_fields": [],
+          "is_object_ref": true,
+          "examples": [
+            {
+              "url": "http://localhost:9049/product.php?id=81",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            },
+            {
+              "url": "http://localhost:9049/product.php?id=77",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            },
+            {
+              "url": "http://localhost:9049/product.php?id=80",
+              "status": 200,
+              "request_body": null,
+              "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\n\t<!-- Meta Tags -->\n\t<meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\"/>\n\t<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\"/>\n\n\t<!-- Favicon -->\n\t<link rel=\"icon\" type=\"image/png\" href=\"assets/uploads/favicon.png\">\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"assets/css/bootstrap.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/font-awesome.min.css\">\n\t<link rel=\"stylesheet\" href=\"assets/css/owl.carousel.min.cs\u2026"
+            }
+          ]
+        },
+        "depends_on": [],
+        "extracts": {}
+      }
+    ],
+    "mutation": {
+      "type": "cross_user_object_write",
+      "endpoint": "PUT /product.php",
+      "method": "PUT",
+      "path": "/product.php",
+      "id_source": "victim",
+      "run_as": "attacker",
+      "owner": "victim",
+      "object_id": null,
+      "write_field": null,
+      "id_in": "path",
+      "id_field": null,
+      "body_template": null,
+      "read_path": null,
+      "read_field": null
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-1",
+    "vuln_class": "logic_param",
+    "description": "Set 'p_current_price' to 0 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "p_current_price",
+      "value": 0,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "invariant": {
+        "field": "p_current_price",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-2",
+    "vuln_class": "logic_param",
+    "description": "Set 'p_current_price' to 0.01 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "p_current_price",
+      "value": 0.01,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "invariant": {
+        "field": "p_current_price",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-3",
+    "vuln_class": "logic_param",
+    "description": "Set 'p_current_price' to -99.99 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "p_current_price",
+      "value": -99.99,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "invariant": {
+        "field": "p_current_price",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-4",
+    "vuln_class": "logic_param",
+    "description": "Set 'p_current_price' to -1000000 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "p_current_price",
+      "value": -1000000,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "invariant": {
+        "field": "p_current_price",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "logic-5",
+    "vuln_class": "logic_param",
+    "description": "Set 'p_current_price' to 0.0001 and complete the order; expect the invariant to hold but it may not.",
+    "steps": [],
+    "mutation": {
+      "type": "invariant_violation",
+      "field": "p_current_price",
+      "value": 0.0001,
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "invariant": {
+        "field": "p_current_price",
+        "op": ">=",
+        "value": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-1",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited role='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "role": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-2",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited role_id=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "role_id",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "role_id": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role_id",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-3",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited roles=['admin'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "roles",
+        "value": [
+          "admin"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "roles": [
+              "admin"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "roles",
+        "equals": [
+          "admin"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-4",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited is_admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "is_admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-5",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited isAdmin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "isAdmin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "isAdmin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "isAdmin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-6",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-7",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited is_superuser=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_superuser",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "is_superuser": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_superuser",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-8",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited superuser=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "superuser",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "superuser": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "superuser",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-9",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited is_staff=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_staff",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "is_staff": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_staff",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-10",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited permissions=['*'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "permissions",
+        "value": [
+          "*"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "permissions": [
+              "*"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "permissions",
+        "equals": [
+          "*"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-11",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited permission_level=99.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "permission_level",
+        "value": 99
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "permission_level": 99
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "permission_level",
+        "equals": 99
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-12",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited privilege='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "privilege",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "privilege": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "privilege",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-13",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited access_level='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "access_level",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "access_level": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "access_level",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-14",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited account_type='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "account_type",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "account_type": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "account_type",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-15",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /product.php?id=77 with unsolicited user_type='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/product.php?id=77",
+      "method": "POST",
+      "injected_field": {
+        "name": "user_type",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "body": {
+            "form_add_to_cart": "x",
+            "p_qty": "x",
+            "p_current_price": "x",
+            "p_name": "x",
+            "p_featured_photo": "x",
+            "_csrf": "x",
+            "user_type": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "user_type",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-16",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited role='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "role": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-17",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited role_id=1.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "role_id",
+        "value": 1
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "role_id": 1
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "role_id",
+        "equals": 1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-18",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited roles=['admin'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "roles",
+        "value": [
+          "admin"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "roles": [
+              "admin"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "roles",
+        "equals": [
+          "admin"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-19",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited is_admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "is_admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-20",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited isAdmin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "isAdmin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "isAdmin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "isAdmin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-21",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited admin=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "admin",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "admin": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "admin",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-22",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited is_superuser=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_superuser",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "is_superuser": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_superuser",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-23",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited superuser=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "superuser",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "superuser": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "superuser",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-24",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited is_staff=True.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "is_staff",
+        "value": true
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "is_staff": true
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "is_staff",
+        "equals": true
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-25",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited permissions=['*'].",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "permissions",
+        "value": [
+          "*"
+        ]
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "permissions": [
+              "*"
+            ]
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "permissions",
+        "equals": [
+          "*"
+        ]
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-26",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited permission_level=99.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "permission_level",
+        "value": 99
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "permission_level": 99
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "permission_level",
+        "equals": 99
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-27",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited privilege='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "privilege",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "privilege": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "privilege",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-28",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited access_level='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "access_level",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "access_level": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "access_level",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-29",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited account_type='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "account_type",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "account_type": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "account_type",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "massassign-30",
+    "vuln_class": "mass_assignment",
+    "description": "Create object at /login.php with unsolicited user_type='admin'.",
+    "steps": [],
+    "mutation": {
+      "type": "mass_assignment",
+      "path": "/login.php",
+      "method": "POST",
+      "injected_field": {
+        "name": "user_type",
+        "value": "admin"
+      },
+      "plan": [
+        {
+          "method": "POST",
+          "path": "/login.php",
+          "body": {
+            "email": "x",
+            "user_type": "admin"
+          },
+          "identity": "attacker",
+          "observe": true
+        }
+      ],
+      "privilege_check": {
+        "field": "user_type",
+        "equals": "admin"
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-1",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'p_current_price'=0; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "p_current_price",
+        "value": 0
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-2",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'p_current_price'=-1; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "p_current_price",
+        "value": -1
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-3",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'p_current_price'=1000000; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "p_current_price",
+        "value": 1000000
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-4",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'p_current_price'=-99.99; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "p_current_price",
+        "value": -99.99
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-5",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'p_current_price'=0.01; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "p_current_price",
+        "value": 0.01
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-6",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'p_current_price'=-1000000; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "p_current_price",
+        "value": -1000000
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  },
+  {
+    "id": "flow-7",
+    "vuln_class": "flow_logic",
+    "description": "Drive the order flow with 'p_current_price'=999999999.99; if the server accepts it, check the computed total stays arithmetically consistent (total == subtotal + tax).",
+    "steps": [],
+    "mutation": {
+      "type": "stateful_flow",
+      "plan": [
+        {
+          "name": "reset_cart",
+          "method": "GET",
+          "path": "/cart-item-delete.php?id=77&size=0&color=0",
+          "identity": "attacker"
+        },
+        {
+          "name": "shop",
+          "method": "GET",
+          "path": "/product.php?id=77",
+          "identity": "attacker",
+          "extract": {
+            "tok": "html_input:_csrf"
+          }
+        },
+        {
+          "name": "add",
+          "method": "POST",
+          "path": "/product.php?id=77",
+          "form": true,
+          "identity": "attacker",
+          "mutable_field": "p_current_price",
+          "body": {
+            "form_add_to_cart": "Add to Cart",
+            "p_qty": 1,
+            "p_current_price": 100,
+            "p_name": "Laptop Backpack",
+            "p_featured_photo": "product-featured-77.jpg",
+            "_csrf": "${tok}"
+          }
+        },
+        {
+          "name": "checkout",
+          "method": "GET",
+          "path": "/checkout.php",
+          "identity": "attacker",
+          "observe": true,
+          "totals": true
+        }
+      ],
+      "mutate": {
+        "step": "add",
+        "field": "p_current_price",
+        "value": 999999999.99
+      }
+    },
+    "identity": "attacker",
+    "source": "llm"
+  }
+]

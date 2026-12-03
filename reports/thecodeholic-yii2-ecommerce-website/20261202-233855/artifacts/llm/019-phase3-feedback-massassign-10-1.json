@@ -1,0 +1,22 @@
+{
+  "call": 19,
+  "tag": "phase3-feedback-massassign-10-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /cart/add with unsolicited is_staff=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9067/cart/add\nLast request body: {'id': 'x', 'is_staff': True}\nResponse status: 404\nResponse body (truncated): {'name': 'Not Found', 'message': 'Product does not exist', 'code': 0, 'status': 404}\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "404 Product does not exist means the 'id' value didn't match a real product, so mass assignment couldn't be tested. Need a valid product id first.",
+    "next_value": {
+      "id": "1",
+      "quantity": 1,
+      "is_staff": true
+    },
+    "next_field": {
+      "id": "1",
+      "quantity": 1,
+      "is_staff": true
+    },
+    "stop": false
+  },
+  "meta": {}
+}

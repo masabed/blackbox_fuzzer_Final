@@ -1,0 +1,27 @@
+2026-12-02 23:31:16,938 INFO === run 20261202-233116 target=Shuyun123-AppShopService llm=off seed=1337 ===
+2026-12-02 23:31:16,940 INFO target base_url=http://localhost:9088 (black-box)
+2026-12-02 23:31:16,940 INFO llm client: none (enabled=False)
+2026-12-02 23:31:16,988 INFO identity 'attacker' logged in (user_id=38)
+2026-12-02 23:31:17,022 INFO identity 'victim' logged in (user_id=39)
+2026-12-02 23:31:17,022 INFO recon: no capture; bootstrapped 2 endpoints from profile hints
+2026-12-02 23:31:17,079 DEBUG probe GET / -> 200 (as attacker)
+2026-12-02 23:31:17,155 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-02 23:31:17,155 INFO active probe: 2 requests, 2 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-02 23:31:17,155 INFO recon: active probe added 3 endpoint(s); 0 object-ref total
+2026-12-02 23:31:17,156 INFO canonicalize: 5 signatures (0 LLM-labeled); enriched 0 endpoint(s) to object_ref
+2026-12-02 23:31:17,160 INFO flow match: 2 dictionary hit(s); classes in play: ['mass_assignment']
+2026-12-02 23:31:17,160 INFO modeling: 2 rules (source=heuristic)
+2026-12-02 23:31:17,160 INFO detector bola: 0 hypotheses
+2026-12-02 23:31:17,160 INFO detector write_idor: 1 hypotheses
+2026-12-02 23:31:17,161 INFO detector logic_param: 3 hypotheses
+2026-12-02 23:31:17,165 INFO detector mass_assignment: 30 hypotheses
+2026-12-02 23:31:17,165 INFO flow_logic: 3 hypothesis(es) over flow 'order' tampering 'sum'
+2026-12-02 23:31:17,165 INFO detector flow_logic: 3 hypotheses
+2026-12-02 23:31:20,354 INFO engine: executed 37 hypotheses
+2026-12-02 23:31:20,354 INFO oracle differential: 0 flagged for bola
+2026-12-02 23:31:20,354 INFO oracle write_idor: 1 flagged for write_idor
+2026-12-02 23:31:20,580 INFO oracle invariant: 3 flagged for logic_param
+2026-12-02 23:31:21,025 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-02 23:31:21,025 INFO oracle logic: 0 flagged for flow_logic
+2026-12-02 23:31:21,025 INFO confirmed findings: 1
+2026-12-02 23:31:21,028 INFO report: black-box mode, 1 finding(s) confirmed

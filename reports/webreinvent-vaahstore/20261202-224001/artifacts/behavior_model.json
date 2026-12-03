@@ -1,0 +1,100 @@
+{
+  "target": "webreinvent-vaahstore",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "An object addressed by id at '/api/store/carts/1/update' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "PUT /api/store/carts/1/update",
+        "path": "/api/store/carts/1/update",
+        "method": "PUT"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Creation endpoint '/api/store/carts/generate' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /api/store/carts/generate",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/api/signin' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /api/signin",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "CART_OWNERSHIP_UPDATE",
+      "statement": "A user may only update a cart they own; PUT /api/store/carts/{id}/update must verify the authenticated user (from GET /rest/user/whoami) owns cart {id} before modifying its products.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "PUT /api/store/carts/1/update",
+        "object_ref": "cart_id",
+        "owner_source": "GET /rest/user/whoami"
+      }
+    },
+    {
+      "rule_id": "CART_GENERATE_USER_BINDING",
+      "statement": "POST /api/store/carts/generate must bind the new cart to the authenticated user; the 'user' field must not be client-settable to an arbitrary user id to create carts on behalf of others.",
+      "kind": "forbidden_client_field",
+      "subject": {
+        "endpoint": "POST /api/store/carts/generate",
+        "field": "user"
+      }
+    },
+    {
+      "rule_id": "CART_LIST_SCOPE",
+      "statement": "GET /api/store/carts must return only carts owned by the authenticated user, not all carts in the system.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /api/store/carts",
+        "owner_source": "GET /rest/user/whoami"
+      }
+    },
+    {
+      "rule_id": "CART_PRODUCT_QUANTITY_NONNEGATIVE",
+      "statement": "Product quantities in cart update/generate must be positive integers; zero or negative quantities must be rejected.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "PUT /api/store/carts/1/update",
+        "field": "products.quantity"
+      }
+    },
+    {
+      "rule_id": "CART_PRODUCT_VALID_REF",
+      "statement": "Products referenced in a cart must reference existing, purchasable product ids; prices must be server-derived and not client-supplied.",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "POST /api/store/carts/generate",
+        "field": "products"
+      }
+    },
+    {
+      "rule_id": "SIGNIN_NO_PRIVILEGE_ESCALATION",
+      "statement": "POST /api/signin must not accept role/privilege or identity-override fields; authentication must not allow a client to set roles or impersonate another email arbitrarily.",
+      "kind": "forbidden_client_field",
+      "subject": {
+        "endpoint": "POST /api/signin",
+        "field": "email"
+      }
+    },
+    {
+      "rule_id": "WHOAMI_IDENTITY_SERVER_DERIVED",
+      "statement": "GET /rest/user/whoami must return identity/role strictly from the authenticated session, not from any client-controllable input.",
+      "kind": "forbidden_client_field",
+      "subject": {
+        "endpoint": "GET /rest/user/whoami",
+        "field": "role"
+      }
+    }
+  ],
+  "source": "llm"
+}

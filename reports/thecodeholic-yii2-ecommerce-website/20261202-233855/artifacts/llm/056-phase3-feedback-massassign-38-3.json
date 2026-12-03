@@ -1,0 +1,19 @@
+{
+  "call": 56,
+  "tag": "phase3-feedback-massassign-38-3",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /site/login with unsolicited isSuperuser=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9067/site/login\nLast request body: {'email': 'x', 'isSuperuser': True, 'LoginForm[isSuperuser]': True}\nResponse status: 200\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <title>My Yii Application</title>\n    <meta name=\"csrf-param\" content=\"_csrf-frontend\">\n<meta name=\"csrf-token\" content=\"9aI3lW4IpeDyw7TZJzPbLk4Q_INDb7jtD4DXjJOqHLWX8lmsHlKViJCq570fSbMefyCO6QUwgbtr-LX00tNxzA==\">\n\n<link href=\"/build/app.css?v=1796097382\" rel=\"stylesheet\"></head>\n<body>\n\n<div class=\"wrap\">\n    <nav id=\"w2\" class=\"navbar-expand-lg navbar-dark bg-dark fixed-top navbar\">\n<div \nIteration 3/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response is a standard Yii login page with CSRF token; the form was not processed (likely missing CSRF token and proper LoginForm attributes). No indication isSuperuser was accepted. The field 'isSuperuser' is not a valid LoginForm attribute, so mass assignment attempt failed.",
+    "next_value": true,
+    "next_field": {
+      "_csrf-frontend": "9aI3lW4IpeDyw7TZJzPbLk4Q_INDb7jtD4DXjJOqHLWX8lmsHlKViJCq570fSbMefyCO6QUwgbtr-LX00tNxzA==",
+      "LoginForm[username]": "admin",
+      "LoginForm[password]": "admin",
+      "LoginForm[isSuperuser]": true
+    },
+    "stop": false
+  },
+  "meta": {}
+}

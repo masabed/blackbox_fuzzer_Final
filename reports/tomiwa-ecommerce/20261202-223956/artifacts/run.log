@@ -1,0 +1,55 @@
+2026-12-02 22:39:56,391 INFO === run 20261202-223956 target=tomiwa-ecommerce llm=on seed=1337 ===
+2026-12-02 22:39:56,394 INFO target base_url=http://localhost:9097 (black-box)
+2026-12-02 22:39:57,059 INFO llm client: anthropic (enabled=True)
+2026-12-02 22:39:57,150 INFO identity 'attacker' logged in (user_id=None)
+2026-12-02 22:39:57,238 INFO identity 'victim' logged in (user_id=11)
+2026-12-02 22:39:57,238 INFO recon: no capture; bootstrapped 4 endpoints from profile hints
+2026-12-02 22:39:57,296 DEBUG probe GET / -> 200 (as attacker)
+2026-12-02 22:39:57,363 DEBUG probe GET /rest/user/whoami -> 404 (as attacker)
+2026-12-02 22:39:57,426 DEBUG probe GET /cart -> 200 (as attacker)
+2026-12-02 22:39:57,492 DEBUG probe GET /item?id=22 -> 200 (as attacker)
+2026-12-02 22:39:57,559 DEBUG probe GET /item?id=30 -> 200 (as attacker)
+2026-12-02 22:39:57,624 DEBUG probe GET /privacy-policy -> 200 (as attacker)
+2026-12-02 22:39:57,686 DEBUG probe GET /faq -> 200 (as attacker)
+2026-12-02 22:39:57,750 DEBUG probe GET /item?id=27 -> 200 (as attacker)
+2026-12-02 22:39:57,812 DEBUG probe GET /contact.html -> 404 (as attacker)
+2026-12-02 22:39:57,873 DEBUG probe GET /about -> 200 (as attacker)
+2026-12-02 22:39:57,943 DEBUG probe GET /profile -> 200 (as attacker)
+2026-12-02 22:39:58,018 DEBUG probe GET /products -> 200 (as attacker)
+2026-12-02 22:39:58,022 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,022 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,088 DEBUG probe GET /products?c=Dairy & Eggs -> 200 (as attacker)
+2026-12-02 22:39:58,090 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,165 DEBUG probe GET /products?c=V-Day Candy -> 200 (as attacker)
+2026-12-02 22:39:58,168 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,168 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,168 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,235 DEBUG probe GET /products?c=Deli Hot Case -> 200 (as attacker)
+2026-12-02 22:39:58,238 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,238 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,296 DEBUG probe GET /orders -> 200 (as attacker)
+2026-12-02 22:39:58,298 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,298 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,298 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,298 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,298 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,298 DEBUG probe skip session-destructive /logout
+2026-12-02 22:39:58,298 INFO active probe: 16 requests, 16 flows, 0 object-ref hits (budget 40 req, depth 3)
+2026-12-02 22:39:58,298 INFO recon: active probe added 11 endpoint(s); 1 object-ref total
+2026-12-02 22:40:05,397 INFO canonicalize: 15 signatures (15 LLM-labeled); enriched 3 endpoint(s) to object_ref
+2026-12-02 22:40:05,403 INFO flow match: 7 dictionary hit(s); classes in play: ['bola', 'flow_logic', 'logic_param', 'mass_assignment']
+2026-12-02 22:40:19,244 INFO modeling: 20 rules (source=llm)
+2026-12-02 22:40:23,421 INFO detector bola: 3 hypotheses
+2026-12-02 22:40:26,376 INFO detector write_idor: 3 hypotheses
+2026-12-02 22:40:27,789 INFO detector logic_param: 5 hypotheses
+2026-12-02 22:40:32,971 INFO detector mass_assignment: 30 hypotheses
+2026-12-02 22:40:34,334 INFO flow_logic: 6 hypothesis(es) over flow 'order' tampering 'price'
+2026-12-02 22:40:34,340 INFO detector flow_logic: 6 hypotheses
+2026-12-02 22:42:34,170 INFO engine: executed 47 hypotheses
+2026-12-02 22:42:34,171 INFO oracle differential: 2 flagged for bola
+2026-12-02 22:42:34,485 INFO oracle write_idor: 3 flagged for write_idor
+2026-12-02 22:42:34,687 INFO oracle invariant: 5 flagged for logic_param
+2026-12-02 22:42:36,196 INFO oracle privilege: 0 flagged for mass_assignment
+2026-12-02 22:42:36,198 INFO oracle logic: 1 flagged for flow_logic
+2026-12-02 22:42:36,754 INFO confirmed findings: 6
+2026-12-02 22:42:36,763 INFO report: black-box mode, 6 finding(s) confirmed

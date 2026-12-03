@@ -1,0 +1,231 @@
+{
+  "target": "tanhongit-new-mvc-shop",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "An object addressed by id at '/cart/delete/1' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/delete/1",
+        "path": "/cart/delete/1",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "An object addressed by id at '/cart/add/1' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "path": "/cart/add/1",
+        "method": "POST"
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "Creation endpoint '/cart/add/1' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "Creation endpoint '/admin.php' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /admin.php",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "An object addressed by id at '/cart/add/{id}' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/add/{id}",
+        "path": "/cart/add/{id}",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "An object addressed by id at '/admin.php' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /admin.php",
+        "path": "/admin.php",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R7",
+      "statement": "An object addressed by id at '/cart/delete/{id}' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/delete/{id}",
+        "path": "/cart/delete/{id}",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R8",
+      "statement": "An object addressed by id at '/cart/add/cart/delete/{id}' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/add/cart/delete/{id}",
+        "path": "/cart/add/cart/delete/{id}",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R9",
+      "statement": "An object addressed by id at '/cart/add/cart/add/{id}' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart/add/cart/add/{id}",
+        "path": "/cart/add/cart/add/{id}",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R1",
+      "statement": "A cart item may only be deleted by the user who owns the cart it belongs to; GET /cart/delete/{id} must verify that {id} references an item in the requesting user's cart.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /cart/delete/{id}",
+        "object_ref": "id"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "Items added to a cart via POST /cart/add/1 must be associated with the authenticated user's cart; number_cart must not allow targeting another user's cart.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "fields": [
+          "number_cart",
+          "slug"
+        ]
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "The number_cart field in POST /cart/add/1 must not be client-settable to an arbitrary cart identifier belonging to another user.",
+      "kind": "client_settable_field",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "number_cart"
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "The quantity/number_cart value when adding to cart must be a positive integer and bounded (no zero, negative, or oversized values that could manipulate totals).",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "field": "number_cart"
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "The slug in POST /cart/add/1 must correspond to the product referenced by the path object_ref; price must be derived server-side from the product, never from the client.",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "POST /cart/add/1",
+        "fields": [
+          "slug"
+        ]
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "Admin controller/action operations on admin.php must require administrative privileges; the controller and action params must not grant access to admin functions for non-admin users.",
+      "kind": "privilege_escalation",
+      "subject": {
+        "endpoint": "POST /admin.php",
+        "params": [
+          "controller",
+          "action"
+        ]
+      }
+    },
+    {
+      "rule_id": "R7",
+      "statement": "The user_id parameter on GET /admin.php must not be client-settable to operate on or impersonate arbitrary users without admin authorization (IDOR).",
+      "kind": "client_settable_field",
+      "subject": {
+        "endpoint": "GET /admin.php",
+        "params": [
+          "user_id",
+          "controller",
+          "action"
+        ]
+      }
+    },
+    {
+      "rule_id": "R8",
+      "statement": "GET /admin.php actions targeting a specific user_id must verify both admin role and that the action is permitted on that user object.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /admin.php",
+        "object_ref": "user_id"
+      }
+    },
+    {
+      "rule_id": "R9",
+      "statement": "The email field submitted to POST /admin.php must not allow a user to assign or escalate roles/privileges or reassign account identity.",
+      "kind": "privilege_escalation",
+      "subject": {
+        "endpoint": "POST /admin.php",
+        "field": "email"
+      }
+    },
+    {
+      "rule_id": "R10",
+      "statement": "GET /rest/user/whoami must return only the identity of the currently authenticated session and must not be influenceable by client-supplied identifiers.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /rest/user/whoami"
+      }
+    },
+    {
+      "rule_id": "R11",
+      "statement": "GET /cart must display only the authenticated user's cart contents and totals, not another user's cart.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /cart"
+      }
+    },
+    {
+      "rule_id": "R12",
+      "statement": "GET /cart/add/{id} must validate {id} references a real purchasable product and must not permit path-nested/recursive references like /cart/add/cart/delete/{id} to perform unintended operations.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /cart/add/{id}",
+        "object_ref": "id"
+      }
+    },
+    {
+      "rule_id": "R13",
+      "statement": "Nested cart manipulation paths (GET /cart/add/cart/delete/{id}, GET /cart/add/cart/add/{id}) must not bypass ownership or integrity checks applied to the canonical cart operations.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /cart/add/cart/delete/{id}",
+        "object_ref": "id"
+      }
+    },
+    {
+      "rule_id": "R14",
+      "statement": "Cart totals and applied discounts (e.g. san-pham-dang-giam-gia) must be computed server-side from authoritative product/type pricing and not overridable by client input.",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "GET /type/3-san-pham-dang-giam-gia"
+      }
+    }
+  ],
+  "source": "llm"
+}

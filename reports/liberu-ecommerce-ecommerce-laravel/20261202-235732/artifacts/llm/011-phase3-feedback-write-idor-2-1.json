@@ -1,0 +1,25 @@
+{
+  "call": 11,
+  "tag": "phase3-feedback-write-idor-2-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Cross-user write: attacker modifies victim's object at PUT /products/{id}. Product id is directly addressable; without an owner/seller check an attacker can modify another seller's product, tampering price to prove unauthorized write impact.\nVuln class: write_idor\nLast request: GET http://localhost:9075/products/4\nLast request body: None\nResponse status: 500\nResponse body (truncated): <!DOCTYPE html>\n<html lang=\"en\" class=\"auto\">\n<!--\nSpatie\\LaravelIgnition\\Exceptions\\ViewException: syntax error, unexpected end of file, expecting &quot;elseif&quot; or &quot;else&quot; or &quot;endif&quot; in file /var/www/html/resources/views/products/show.blade.php on line 183\n\n#0 /var/www/html/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate\\Filesystem\\Filesystem::Illuminate\\Filesystem\\{closure}()\n#1 /var/www/html/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(57): Illuminate\\Filesystem\\Filesystem-&gt;getRequire(&#039;/tmp/bviews/895..\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": true,
+    "reason": "GET returned a 500 Blade view compilation error, indicating the product exists and routes resolve, but the show view is broken. This is incidental; we need to pivot to the actual write vector (PUT) to test cross-user write IDOR.",
+    "next_value": "PUT http://localhost:9075/products/4",
+    "next_field": {
+      "method": "PUT",
+      "url": "http://localhost:9075/products/4",
+      "body": {
+        "price": 1,
+        "_method": "PUT"
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      }
+    },
+    "stop": false
+  },
+  "meta": {}
+}

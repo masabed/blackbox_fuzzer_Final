@@ -1,0 +1,81 @@
+# Target: PuneethReddyHC/online-shopping-system (elv-repos BELUGA datapoint).
+# Docker: web container "onlineshop_web" (port 9045), db "onlineshop_db".
+# Run:    ./.venv/bin/python run.py --target PuneethReddyHC-online-shopping-system --no-llm
+#
+# Plain PHP + mysqli storefront, cookie session (PHPSESSID). Endpoints and
+# parameter names were read from the app's own served pages / source.
+#
+# Auth:   POST /login.php  (form: email, password) -> body "login_success" and
+#         a PHPSESSID cookie. The login never returns a user id.
+# Signup: POST /register.php (form: f_name,l_name,email,password,repassword,
+#         mobile,address1,address2). Password >= 9 chars, mobile 10 digits,
+#         and the email must match the app's regex (a ".local" TLD is rejected,
+#         use ".com"). Both accounts below were created through this endpoint
+#         (user ids 101 and 102); no DB insert.
+#
+# Cart (everything is one front controller, POST /action.php, switched by the
+# presence of a flag parameter):
+#   addToCart=1&proId=<product>           add a product (qty defaults to 1)
+#   updateCartItem=1&update_id=<product>&qty=<n>   set quantity - NO bound check
+#   removeItemFromCart=1&rid=<product>    delete the line
+#   Common=1&getCartItem=1                HTML cart summary with a "$<total>" line
+# Every action answers HTTP 200 with a small HTML alert, so acceptance has to
+# be judged by the cart read-back, not by the status code.
+#
+# Checkout (checkout_process.php) takes total_price, prod_price_N and
+# prod_qty_N straight from the POSTed form - the client states what it owes.
+# That form is only produced by a cart page render, so it is not part of the
+# money flow below.
+name: "PuneethReddyHC-online-shopping-system"
+base_url: "http://localhost:9045"
+
+identities:
+  attacker: { email: "fz_attacker@example.com", password: "Passw0rd123!", user_id: 101 }
+  victim:   { email: "fz_victim@example.com",   password: "Passw0rd123!", user_id: 102 }
+
+hints:
+  auth:
+    login_path: "/login.php"
+    method: "POST"
+    body_template: { email: "{email}", password: "{password}" }
+    body_format: "form"
+    session: "cookie"
+
+  flows:
+    order:
+      - name: "reset_cart"
+        method: "POST"
+        path: "/action.php"
+        form: true
+        identity: "attacker"
+        body:
+          removeItemFromCart: 1
+          rid: 1
+      - name: "add"
+        method: "POST"
+        path: "/action.php"
+        form: true
+        identity: "attacker"
+        body:
+          addToCart: 1
+          proId: 1
+      - name: "set_qty"
+        method: "POST"
+        path: "/action.php"
+        form: true
+        identity: "attacker"
+        mutable_field: "qty"
+        body:
+          updateCartItem: 1
+          update_id: 1
+          qty: 1
+      - name: "view_cart"
+        method: "POST"
+        path: "/action.php"
+        form: true
+        identity: "attacker"
+        observe: true
+        totals: true
+        body:
+          Common: 1
+          getCartItem: 1

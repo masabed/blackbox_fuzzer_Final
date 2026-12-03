@@ -1,0 +1,300 @@
+{
+  "target": "Loydtafireyi-ZimCart-Laravel-Ecommerce",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/cart",
+      "params": [],
+      "body_fields": [
+        "id",
+        "name",
+        "price",
+        "quantity"
+      ],
+      "is_object_ref": false,
+      "examples": []
+    },
+    {
+      "method": "GET",
+      "path": "/cart",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/cart",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>\n\t \n\t\tfzattacker 's Cart\n\t</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"The best open source platform in Zimbabwe\">\n<meta name=\"keywords\" content=\"The best open source platform in Zimbabwe, The best open source platform in Zimbabwe\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href\u2026"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/login",
+      "params": [],
+      "body_fields": [
+        "email"
+      ],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/login",
+          "status": 200,
+          "request_body": {
+            "email": "fzattacker@example.com"
+          },
+          "response_body": {}
+        },
+        {
+          "url": "http://localhost:9061/login",
+          "status": 200,
+          "request_body": {
+            "email": "fzvictim@example.com"
+          },
+          "response_body": {}
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>Welcome To | ZimCart</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"The best open source platform in Zimbabwe\">\n<meta name=\"keywords\" content=\"ZimCart, ZimCart\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,7\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/rest/user/whoami",
+          "status": 404,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n        <title>Not Found</title>\n\n        <!-- Fonts -->\n        <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\">\n        <link href=\"https://fonts.googleapis.com/css2?family=Nunito&display=swap\" rel=\"stylesheet\">\n\n        <style>\n            /*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */html{line-height:1.1\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/my-orders",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/my-orders",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>\n\t \n\t\tfzattacker 's Orders\n\t</title>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9061/frontend/css/all.\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/contact",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/contact",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<title>Contact</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"Login\">\n<meta name=\"keywords\" content=\"login, sign\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n <style>\n      /* Set the size of the div element that contains the map */\n      #map {\n        height: 100%;  /* The height is 400 pixels */\n        width: 100%;  /* The width is the width of the web page */\n       }\n    </style>\n\n\n\n\n<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\t<!-- Favicon -->\n\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/product/test-product-b",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/product/test-product-b",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>Test Product B | ZimCart</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"\">\n<meta name=\"keywords\" content=\"\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/terms-and-conditions",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/terms-and-conditions",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9061/frontend/css/all.css\"/>\n\n\t<link rel=\"stylesheet\" href=\"http://localhost:9061/css/toastr.min.css\"/>\n\t<!-- font-owesome icons link -->\n    <link href=\"http://l\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/on-sale",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/on-sale",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>ZimCart | Products On Sale</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"ZimCart, products on sale. The best open source platform in Zimbabwe\">\n<meta name=\"keywords\" content=\"ZimCart, The best open source platform in Zimbabwe\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/categories",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/categories",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>ZimCart | Product Categories</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"The best open source platform in Zimbabwe\">\n<meta name=\"keywords\" content=\"The best open source platform in Zimbabwe, The best open source platform in Zimbabwe\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link hr\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/my-profile",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/my-profile",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>fzattacker 's | Profile</title>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9061/frontend/css/all.css\"/\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/category/electronics",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/category/electronics",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>Electronics | Product Category</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"Electronics\">\n<meta name=\"keywords\" content=\"Electronics, Electronics\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/privacy-policy",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/privacy-policy",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9061/frontend/css/all.css\"/>\n\n\t<link rel=\"stylesheet\" href=\"http://localhost:9061/css/toastr.min.css\"/>\n\t<!-- font-owesome icons link -->\n    <link href=\"http://l\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/about",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/about",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<link rel=\"stylesheet\" href=\"http://localhost:9061/frontend/css/all.css\"/>\n\n\t<link rel=\"stylesheet\" href=\"http://localhost:9061/css/toastr.min.css\"/>\n\t<!-- font-owesome icons link -->\n    <link href=\"http://l\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/product/test-product-a",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/product/test-product-a",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>Test Product A | ZimCart</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"\">\n<meta name=\"keywords\" content=\"\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https://fonts.googleapis.com/css?family=Josefin+Sans:300,300i,400,400i,700,700i\" rel=\"stylesheet\">\n\n\n\t<!-- Stylesheets -->\n\t<\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/wishlist",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/wishlist",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>\n\t \n\t\tfzattacker 's Wishlist\n\t</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"The best open source platform in Zimbabwe\">\n<meta name=\"keywords\" content=\"The best open source platform in Zimbabwe, The best open source platform in Zimbabwe\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link \u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/checkout",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/checkout",
+          "status": 200,
+          "request_body": null,
+          "response_body": "<!DOCTYPE html>\n<html lang=\"zxx\"> \n<head>\n\t\n<title>ZimCart | Checkout</title>\n<meta charset=\"UTF-8\">\n<meta name=\"description\" content=\"The best open source platform in Zimbabwe\">\n<meta name=\"keywords\" content=\"The best open source platform in Zimbabwe, The best open source platform in Zimbabwe\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n\t<!-- Favicon -->\n\t<link href=\"/storage/frontend/img/no-image.png\" rel=\"shortcut icon\"/>\n\n\t<!-- Google Font -->\n\t<link href=\"https:\u2026"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/coupons",
+      "params": [],
+      "body_fields": [],
+      "is_object_ref": false,
+      "examples": [
+        {
+          "url": "http://localhost:9061/coupons",
+          "status": 405,
+          "request_body": null,
+          "response_body": "<!-- The GET method is not supported for this route. Supported methods: POST, DELETE. (405 Method Not Allowed) -->\n<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\" />\n        <meta name=\"robots\" content=\"noindex,nofollow\" />\n        <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n        <title>The GET method is not supported for this route. Supported methods: POST, DELETE. (405 Method Not Allowed)</title>\n        <link rel=\"icon\" type=\"image/png\" h\u2026"
+        }
+      ]
+    }
+  ]
+}

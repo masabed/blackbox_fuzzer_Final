@@ -1,0 +1,225 @@
+{
+  "target": "hammadshahir-ecommerce",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "statement": "An object addressed by id at '/cart-item-delete.php?id=77&size=0&color=0' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /cart-item-delete.php?id=77&size=0&color=0",
+        "path": "/cart-item-delete.php?id=77&size=0&color=0",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R2",
+      "statement": "An object addressed by id at '/product.php?id=77' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /product.php?id=77",
+        "path": "/product.php?id=77",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R3",
+      "statement": "An object addressed by id at '/product.php?id=77' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "path": "/product.php?id=77",
+        "method": "POST"
+      }
+    },
+    {
+      "rule_id": "R4",
+      "statement": "Creation endpoint '/product.php?id=77' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R5",
+      "statement": "Creation endpoint '/login.php' must ignore any client-supplied privilege/role fields.",
+      "kind": "immutable_field",
+      "subject": {
+        "endpoint": "POST /login.php",
+        "field": "role",
+        "candidate": true
+      }
+    },
+    {
+      "rule_id": "R6",
+      "statement": "An object addressed by id at '/product-category.php' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /product-category.php",
+        "path": "/product-category.php",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "R7",
+      "statement": "An object addressed by id at '/product.php' is accessible only to its owner.",
+      "kind": "ownership",
+      "subject": {
+        "endpoint": "GET /product.php",
+        "path": "/product.php",
+        "method": "GET"
+      }
+    },
+    {
+      "rule_id": "PRICE_SERVER_AUTHORITATIVE",
+      "statement": "The product price used when adding to cart must be derived server-side from the product {id}, not accepted from the client-submitted p_current_price field.",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "field": "p_current_price",
+        "object_ref_field": "id"
+      }
+    },
+    {
+      "rule_id": "NAME_SERVER_AUTHORITATIVE",
+      "statement": "The product name (p_name) must be resolved server-side from the product {id} and never trusted from the client body.",
+      "kind": "integrity_invariant",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "field": "p_name"
+      }
+    },
+    {
+      "rule_id": "PHOTO_SERVER_AUTHORITATIVE",
+      "statement": "The featured photo reference (p_featured_photo) must be resolved server-side from the product {id} and never trusted from the client body.",
+      "kind": "integrity_invariant",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "field": "p_featured_photo"
+      }
+    },
+    {
+      "rule_id": "QTY_POSITIVE_INTEGER",
+      "statement": "Cart quantity (p_qty) must be a positive integer greater than zero; zero, negative, or fractional quantities must be rejected to prevent negative totals.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "field": "p_qty"
+      }
+    },
+    {
+      "rule_id": "QTY_STOCK_LIMIT",
+      "statement": "Cart quantity (p_qty) must not exceed available stock for the referenced product.",
+      "kind": "numeric_invariant",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "field": "p_qty"
+      }
+    },
+    {
+      "rule_id": "CSRF_REQUIRED_ADD_TO_CART",
+      "statement": "Adding to cart must require a valid _csrf token bound to the authenticated session.",
+      "kind": "anti_automation",
+      "subject": {
+        "endpoint": "POST /product.php?id=77",
+        "field": "_csrf"
+      }
+    },
+    {
+      "rule_id": "CART_DELETE_OWNERSHIP",
+      "statement": "Deleting a cart item must only affect items in the current authenticated user's own cart; the item {id} must belong to the requesting session.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /cart-item-delete.php?id=77&size=0&color=0",
+        "object_ref_field": "id"
+      }
+    },
+    {
+      "rule_id": "CART_DELETE_VARIANT_MATCH",
+      "statement": "The size and color parameters on cart item deletion must match an existing cart line owned by the user; mismatched variants must not delete other lines.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /cart-item-delete.php?id=77&size=0&color=0",
+        "fields": [
+          "size",
+          "color"
+        ]
+      }
+    },
+    {
+      "rule_id": "CART_DELETE_STATE_CHANGE_NOT_GET",
+      "statement": "A state-changing cart deletion should not be exposed via an idempotent GET request vulnerable to CSRF/prefetch; it should require POST with a CSRF token.",
+      "kind": "unsafe_method",
+      "subject": {
+        "endpoint": "GET /cart-item-delete.php?id=77&size=0&color=0"
+      }
+    },
+    {
+      "rule_id": "CHECKOUT_AUTH_REQUIRED",
+      "statement": "Checkout must require an authenticated session and must recompute order totals server-side from the owned cart, ignoring any client-supplied pricing.",
+      "kind": "monetary_invariant",
+      "subject": {
+        "endpoint": "GET /checkout.php"
+      }
+    },
+    {
+      "rule_id": "ORDER_HISTORY_OWNERSHIP",
+      "statement": "Customer order history must only return orders belonging to the authenticated user.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /customer-order.php"
+      }
+    },
+    {
+      "rule_id": "PROFILE_UPDATE_OWNERSHIP",
+      "statement": "Profile updates must only modify the authenticated user's own profile and must not allow setting privilege/role fields from the client.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /customer-profile-update.php"
+      }
+    },
+    {
+      "rule_id": "BILLING_UPDATE_OWNERSHIP",
+      "statement": "Billing/shipping updates must be scoped to the authenticated user's own records.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /customer-billing-shipping-update.php"
+      }
+    },
+    {
+      "rule_id": "PASSWORD_UPDATE_OWNERSHIP",
+      "statement": "Password changes must apply only to the authenticated user and require proof of current identity.",
+      "kind": "object_ownership",
+      "subject": {
+        "endpoint": "GET /customer-password-update.php"
+      }
+    },
+    {
+      "rule_id": "DASHBOARD_PRIVILEGE_REQUIRED",
+      "statement": "The dashboard must only be accessible to users with the appropriate privilege/role, which must be determined server-side and not from a client-settable field.",
+      "kind": "privilege_escalation",
+      "subject": {
+        "endpoint": "GET /dashboard.php"
+      }
+    },
+    {
+      "rule_id": "WHOAMI_IDENTITY_FROM_SESSION",
+      "statement": "The identity returned by whoami must be derived from the server session, not influenced by client-supplied parameters.",
+      "kind": "privilege_escalation",
+      "subject": {
+        "endpoint": "GET /rest/user/whoami"
+      }
+    },
+    {
+      "rule_id": "LOGIN_NO_PASSWORDLESS_AUTH",
+      "statement": "Login must require a credential beyond email alone; authenticating with only an email field must be rejected.",
+      "kind": "authentication",
+      "subject": {
+        "endpoint": "POST /login.php",
+        "field": "email"
+      }
+    }
+  ],
+  "source": "llm"
+}

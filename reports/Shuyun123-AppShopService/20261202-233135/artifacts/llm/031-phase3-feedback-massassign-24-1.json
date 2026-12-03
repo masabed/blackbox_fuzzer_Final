@@ -1,0 +1,26 @@
+{
+  "call": 31,
+  "tag": "phase3-feedback-massassign-24-1",
+  "system": "You steer a black-box logic fuzzer. Given the goal and the last response, decide if it is anomalous and propose the NEXT mutation to try. Respond with JSON.",
+  "user": "Goal: Create object at /index.php/Home/Index/login with unsolicited is_staff=True.\nVuln class: mass_assignment\nLast request: POST http://localhost:9088/index.php/Home/Index/login\nLast request body: {'email': 'x', 'is_staff': True}\nResponse status: 200\nResponse body (truncated): error!\nIteration 1/5. If this is not a success, propose a different value/field. Set stop=true if no further mutation is promising.",
+  "response": {
+    "anomaly": false,
+    "reason": "Response returned generic 'error!' with status 200, indicating the request was rejected or login failed. No evidence of successful mass assignment. The field name 'is_staff' may not match the framework's model attribute, or credentials validation blocked the flow.",
+    "next_value": {
+      "email": "admin@test.com",
+      "password": "password",
+      "role": "admin",
+      "isAdmin": true,
+      "is_admin": 1
+    },
+    "next_field": {
+      "email": "string",
+      "password": "string",
+      "role": "string",
+      "isAdmin": "boolean",
+      "is_admin": "integer"
+    },
+    "stop": false
+  },
+  "meta": {}
+}

@@ -1,0 +1,213 @@
+[
+  {
+    "pattern_id": "object_ref_read",
+    "vuln_class": "bola",
+    "oracle": "differential",
+    "endpoint": "GET /cart-item-delete.php?id=77&size=0&color=0",
+    "signature": {
+      "method": "GET",
+      "path": "/cart-item-delete.php?id=77&size=0&color=0",
+      "param_roles": {},
+      "returns": "owner_object",
+      "body_fields": [],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A GET of an object addressed by id that returns owner-scoped data. Candidate BOLA/IDOR: the attacker substitutes the victim's object id.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "object_ref_read",
+    "vuln_class": "bola",
+    "oracle": "differential",
+    "endpoint": "GET /product.php?id=77",
+    "signature": {
+      "method": "GET",
+      "path": "/product.php?id=77",
+      "param_roles": {},
+      "returns": "owner_object",
+      "body_fields": [],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A GET of an object addressed by id that returns owner-scoped data. Candidate BOLA/IDOR: the attacker substitutes the victim's object id.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /product.php?id=77",
+    "signature": {
+      "method": "POST",
+      "path": "/product.php?id=77",
+      "param_roles": {
+        "form_add_to_cart": "other",
+        "p_qty": "quantity",
+        "p_current_price": "monetary",
+        "p_name": "other",
+        "p_featured_photo": "other",
+        "_csrf": "other"
+      },
+      "returns": "owner_object",
+      "body_fields": [
+        "form_add_to_cart",
+        "p_qty",
+        "p_current_price",
+        "p_name",
+        "p_featured_photo",
+        "_csrf"
+      ],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  },
+  {
+    "pattern_id": "logic_param_mutation",
+    "vuln_class": "logic_param",
+    "oracle": "invariant",
+    "endpoint": "POST /product.php?id=77",
+    "signature": {
+      "method": "POST",
+      "path": "/product.php?id=77",
+      "param_roles": {
+        "form_add_to_cart": "other",
+        "p_qty": "quantity",
+        "p_current_price": "monetary",
+        "p_name": "other",
+        "p_featured_photo": "other",
+        "_csrf": "other"
+      },
+      "returns": "owner_object",
+      "body_fields": [
+        "form_add_to_cart",
+        "p_qty",
+        "p_current_price",
+        "p_name",
+        "p_featured_photo",
+        "_csrf"
+      ],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A write whose body carries a numeric business field (quantity that should stay >= 1, or monetary that should stay >= 0). Candidate parameter-logic abuse: a valid-typed but semantically abusive value (negative / zero) may pass a naive type check yet break the invariant.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "stateful_total_integrity",
+    "vuln_class": "flow_logic",
+    "oracle": "logic",
+    "endpoint": "POST /product.php?id=77",
+    "signature": {
+      "method": "POST",
+      "path": "/product.php?id=77",
+      "param_roles": {
+        "form_add_to_cart": "other",
+        "p_qty": "quantity",
+        "p_current_price": "monetary",
+        "p_name": "other",
+        "p_featured_photo": "other",
+        "_csrf": "other"
+      },
+      "returns": "owner_object",
+      "body_fields": [
+        "form_add_to_cart",
+        "p_qty",
+        "p_current_price",
+        "p_name",
+        "p_featured_photo",
+        "_csrf"
+      ],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A write that carries a quantity/monetary field inside a multi-step money flow (cart -> adjust -> checkout), where the SERVER later recomputes an order total. Where logic_param asks \"was the out-of-range value accepted?\", this shape asks the money question: once accepted, does the server-computed total stay arithmetically consistent (total == subtotal + tax + shipping - discount) and non-negative? Driven by a profile `hints.flows.order` recipe that marks one step `mutable_field` and one step `totals: true`; the logic oracle re-runs the honest baseline and the tampered flow live to confirm.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "mass_assignment_create",
+    "vuln_class": "mass_assignment",
+    "oracle": "privilege",
+    "endpoint": "POST /login.php",
+    "signature": {
+      "method": "POST",
+      "path": "/login.php",
+      "param_roles": {
+        "email": "other"
+      },
+      "returns": "",
+      "body_fields": [
+        "email"
+      ],
+      "has_object_id": false,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A POST that creates an object from a client-supplied body. Candidate mass-assignment: an unsolicited privilege/role field may be silently honored.",
+    "extra": {
+      "fields_from": "privilege_fields"
+    }
+  },
+  {
+    "pattern_id": "object_ref_read",
+    "vuln_class": "bola",
+    "oracle": "differential",
+    "endpoint": "GET /product-category.php",
+    "signature": {
+      "method": "GET",
+      "path": "/product-category.php",
+      "param_roles": {
+        "id": "object_id",
+        "type": "other"
+      },
+      "returns": "owner_object",
+      "body_fields": [],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A GET of an object addressed by id that returns owner-scoped data. Candidate BOLA/IDOR: the attacker substitutes the victim's object id.",
+    "extra": {
+      "fields_from": null
+    }
+  },
+  {
+    "pattern_id": "object_ref_read",
+    "vuln_class": "bola",
+    "oracle": "differential",
+    "endpoint": "GET /product.php",
+    "signature": {
+      "method": "GET",
+      "path": "/product.php",
+      "param_roles": {
+        "id": "object_id"
+      },
+      "returns": "owner_object",
+      "body_fields": [],
+      "has_object_id": true,
+      "source": "llm",
+      "evidence": {}
+    },
+    "why": "A GET of an object addressed by id that returns owner-scoped data. Candidate BOLA/IDOR: the attacker substitutes the victim's object id.",
+    "extra": {
+      "fields_from": null
+    }
+  }
+]

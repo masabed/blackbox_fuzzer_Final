@@ -1,0 +1,26 @@
+{
+  "call": 4,
+  "tag": "phase2-write-idor",
+  "system": "You are an API security tester. Given endpoints that modify an object addressed by id (PUT/PATCH), you identify which are write-IDOR candidates (owner check likely missing) and which body field an attacker would tamper with to prove impact.",
+  "user": "Object-modifying endpoints:\n- PUT /panel/users/fzattacker/edit\n- PUT /panel/users/fzattacker/avatar\n- PUT /panel/users/fzattacker/delete\n\nWhich are write-IDOR candidates, and which body field would an attacker tamper with? Return endpoint keys.",
+  "response": {
+    "candidates": [
+      {
+        "endpoint": "PUT /panel/users/fzattacker/edit",
+        "field": "role",
+        "reason": "User identifier in path with no owner check; tampering role/privilege field on another user's record enables privilege escalation and account takeover."
+      },
+      {
+        "endpoint": "PUT /panel/users/fzattacker/avatar",
+        "field": "avatar_url",
+        "reason": "User identifier in path addressable without owner enforcement; changing avatar_url on another user's profile proves unauthorized write access."
+      },
+      {
+        "endpoint": "PUT /panel/users/fzattacker/delete",
+        "field": "id",
+        "reason": "User identifier in path controls which account is deleted; without owner check an attacker can delete arbitrary users by tampering the target id."
+      }
+    ]
+  },
+  "meta": {}
+}
