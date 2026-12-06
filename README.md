@@ -156,49 +156,106 @@ python -m pytest tests/ -q
 
 ---
 
-## 2. Workflow
+## 2. Architecture and workflow
 
-```
- target app (black box, HTTP only)
-        │
-        ▼
- ┌──────────────┐   login as attacker + victim, passive capture (HAR/mitm)
- │ 1. Recon     │   and bounded active GET crawl (origin-locked, read-only)
- └──────┬───────┘
-        ▼
- ┌──────────────┐   raw requests → endpoint inventory (path templates,
- │ 2. Canonical │   parameters, object ids, roles)          ── LLM ① names fields
- │    -ize      │   deterministic normalization first, LLM only labels
- └──────┬───────┘
-        ▼
- ┌──────────────┐   match endpoint signatures against the catalog
- │ 3. Flow match│   of known vulnerable-flow patterns
- └──────┬───────┘
-        ▼
- ┌──────────────┐   behavior model + workflow graph                ── LLM ② enriches
- │ 4. Modeling  │   (which objects, which owner, which mutable fields)
- └──────┬───────┘
-        ▼
- ┌──────────────┐   bola · write_idor · mass_assignment ·          ── LLM ③ proposes
- │ 5. Hypotheses│   logic_param · flow_logic                          hypotheses
- └──────┬───────┘
-        ▼
- ┌──────────────┐   executes each hypothesis with the right identity,
- │ 6. Engine    │   mutation loop with feedback                    ── LLM ④ next mutation
- └──────┬───────┘   (budget: engine.loop_budget)
-        ▼
- ┌──────────────┐   differential · write_idor · privilege ·
- │ 7. Oracles   │   invariant · logic         (deterministic code, no LLM)
- └──────┬───────┘
-        ▼
- ┌──────────────┐   every candidate is re-requested live and must
- │ 8. Re-verify │   reproduce, otherwise it is dropped
- └──────┬───────┘
-        ▼
-   report.md / .html / .json  +  full LLM and request trace
+> The diagrams render on GitHub and in the VS Code preview. The full set (detector
+> to oracle pairing, dictionaries, LLM/ablation paths, the pluggable boundary) is in
+> **[ARCHITECTURE.md](ARCHITECTURE.md)**. Source of truth: `fuzzer/orchestrator.py`
+> (`run_once()`).
+
+### Design principles
+
+1. **The orchestrator is deterministic; the LLM is a component, not the engine.**
+2. **LLM proposes, code disposes.** Every finding is re-confirmed by a deterministic
+   check with a live request, never reported on the LLM's word.
+3. **Reproducible.** Low temperature, seeded RNG, every prompt and response logged.
+4. **Ablation is first-class.** `--no-llm` runs the same pipeline with zero API calls.
+5. **Target-agnostic core.** Detectors and oracles only touch the generic contracts in
+   `fuzzer/models.py`; everything target-specific lives in `targets/<name>/`.
+
+### Pipeline
+
+```mermaid
+flowchart TD
+    subgraph P0["Phase 0 · Recon (deterministic)"]
+        A1["Log in identities<br/>attacker / victim"] --> A2{"surface source?"}
+        A2 -->|"--capture HAR/mitm"| A3["load_flows"]
+        A2 -->|"hints + active probe"| A4["crawl GET read-only<br/>(optional Stage 2:<br/>reversible echo-write)"]
+        A3 --> A5["normalize →<br/>EndpointInventory + WorkflowGraph"]
+        A4 --> A5
+    end
+
+    A5 --> B1
+
+    subgraph P05["Phase 0.5 / 0.6 · Canonicalize + Flow-match"]
+        B1["canonicalize()<br/>Endpoint → FlowSignature<br/>(field roles: object_id / quantity /<br/>monetary / privilege_field)"] --> B2["match_flows()<br/>match against the<br/>vulnerable-flow dictionary"]
+        B2 --> B3["enriched inventory<br/>(enrich-only: object_ref flags<br/>may be added, never removed)"]
+    end
+
+    B3 --> C1
+
+    subgraph P1["Phase 1 · Modeling"]
+        C1["build_behavior_model()<br/>→ BehaviorModel<br/>('quantity ≥ 1', 'owner-only', ...)"]
+    end
+
+    C1 --> D1
+
+    subgraph P2["Phase 2 · Hypotheses (5 detectors)"]
+        D1["bola"] & D2["write_idor"] & D3["logic_param"] & D4["mass_assignment"] & D5["flow_logic"]
+    end
+
+    D1 & D2 & D3 & D4 & D5 --> E1
+
+    subgraph P3["Phase 3 · Engine execute"]
+        E1["run_hypothesis()<br/>multi-identity requests<br/>+ LLM feedback loop (budget N)"]
+    end
+
+    E1 --> F1
+
+    subgraph P4["Phase 4 · Oracle (flag → verify)"]
+        F1["oracle.flag()<br/>mark candidates from signals"] --> F2["oracle.verify()<br/>RE-RUN a real request →<br/>confirmed | false_positive"]
+    end
+
+    F2 --> G1["Phase 5 · Score<br/>confirmed_findings + report<br/>(.json / .md / .html)"]
+
+    style P0 fill:#e8f0fe,stroke:#4285f4
+    style P05 fill:#fef7e0,stroke:#f9ab00
+    style P1 fill:#e6f4ea,stroke:#34a853
+    style P2 fill:#fce8e6,stroke:#ea4335
+    style P3 fill:#f3e8fd,stroke:#a142f4
+    style P4 fill:#e6f4ea,stroke:#34a853
+    style G1 fill:#e8eaed,stroke:#5f6368
 ```
 
-### 2.1 Stages
+The LLM is called at four optional, schema-validated points: canonicalize (0.5),
+modeling (1), hypothesis/payload proposal inside each detector (2), and the
+mutation-steering loop (3). Recon (0), the oracle's flag-then-verify step (4) and the
+report (5) never call the LLM.
+
+| Phase | Module | In → Out |
+|---|---|---|
+| 0 | `recon/` | target → `EndpointInventory`, `WorkflowGraph` |
+| 0.5 | `canonicalize.py` | inventory → `FlowSignature[]` (LLM ①) |
+| 0.6 | `flow_match.py` | signatures → `MatchedFlow[]` (evidence) |
+| 1 | `modeling.py` | inventory + graph → `BehaviorModel` (LLM ②) |
+| 2 | `hypotheses/` | model + inventory → `Hypothesis[]` (LLM ③) |
+| 3 | `engine.py` | hypotheses → `Observation[]` (LLM ④ feedback loop) |
+| 4 | `oracles/` | observations → `Finding[]` (flagged → confirmed) |
+| 5 | `scoring.py` | findings → `report.{json,md,html}` |
+
+### Detectors and oracles
+
+Each vulnerability class has one detector (builds hypotheses) and one oracle (decides).
+
+| Class | Attack name | Oracle | How it confirms |
+|---|---|---|---|
+| `bola` | BOLA / IDOR (read) | `differential` | attacker's token receives the victim's object |
+| `write_idor` | IDOR (write / modify) | `write_idor` | victim-read, attacker-write, victim-read: value changed |
+| `logic_param` | Business-logic parameter tampering | `invariant` | server accepts a value that breaks a rule (`quantity < 1`, `price < 0`) |
+| `mass_assignment` | Mass assignment | `privilege` | an unsolicited privilege field (`role=admin`) is honored |
+| `flow_logic` | Stateful business-flow abuse (total integrity) | `logic` | honest vs. tampered order replay; server total no longer equals `subtotal + tax + shipping - discount` or goes negative |
+
+### Stage details
 
 1. **Recon** (`fuzzer/recon/`): logs in as the two identities, optionally ingests a
    capture (`capture.py`), and runs a bounded active probe (`probe.py`, GET only,
@@ -231,7 +288,7 @@ python -m pytest tests/ -q
 8. **Re-verify + report** (`orchestrator.py`, `scoring.py`): each confirmed finding
    is replayed live; only reproducible findings are written to the report.
 
-### 2.2 LLM on/off
+### LLM on/off
 
 | | `--no-llm` (baseline) | `--llm` |
 |---|---|---|
@@ -247,7 +304,7 @@ run continues (the log records the fallback).
 All prompts live next to the code that uses them (`canonicalize.py`, `modeling.py`,
 `hypotheses/*.py`, `engine.py`); clients are in `fuzzer/llm/`.
 
-### 2.3 Safety rules
+### Safety rules
 
 - No LLM output is ever treated as a finding without an oracle plus a live replay.
 - Recon is read-only (GET). Controlled writes (`recon.probe.allow_writes`) are off by
@@ -263,6 +320,7 @@ All prompts live next to the code that uses them (`canonicalize.py`, `modeling.p
 run.py                 CLI entry point
 config.yaml            global config (LLM, engine, recon, run)
 .env.bak               template for .env (dummy values)
+ARCHITECTURE.md        full architecture diagrams (pipeline, detector-oracle, LLM, boundary)
 mitm_addon.py          mitmproxy addon for live capture
 fuzzer/
   orchestrator.py      pipeline driver + report
