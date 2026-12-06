@@ -177,55 +177,75 @@ python -m pytest tests/ -q
 
 ```mermaid
 flowchart TD
-    subgraph P0["Phase 0 · Recon (deterministic)"]
-        A1["Log in identities<br/>attacker / victim"] --> A2{"surface source?"}
-        A2 -->|"--capture HAR/mitm"| A3["load_flows"]
-        A2 -->|"hints + active probe"| A4["crawl GET read-only<br/>(optional Stage 2:<br/>reversible echo-write)"]
-        A3 --> A5["normalize →<br/>EndpointInventory + WorkflowGraph"]
-        A4 --> A5
+    T(["target app<br/>(owned / authorized)"]) --> MODE{"run mode<br/>python run.py --target X ..."}
+    MODE -->|"--no-llm"| MA["METHOD A · baseline<br/>NoLLMClient: zero API calls<br/>fully deterministic"]
+    MODE -->|"--llm"| MB["METHOD B · LLM-assisted<br/>provider from config.yaml<br/>LLM only proposes"]
+
+    MA --> P0
+    MB --> P0
+
+    subgraph P0["Phase 0 · Recon — identical in both methods"]
+        direction LR
+        R1["log in identities<br/>attacker / victim"] --> R2["--capture HAR/mitm<br/>or read-only GET crawl<br/>→ endpoint_inventory + workflow_graph"]
     end
 
-    A5 --> B1
-
+    P0 --> P05
     subgraph P05["Phase 0.5 / 0.6 · Canonicalize + Flow-match"]
-        B1["canonicalize()<br/>Endpoint → FlowSignature<br/>(field roles: object_id / quantity /<br/>monetary / privilege_field)"] --> B2["match_flows()<br/>match against the<br/>vulnerable-flow dictionary"]
-        B2 --> B3["enriched inventory<br/>(enrich-only: object_ref flags<br/>may be added, never removed)"]
+        direction LR
+        A05["A · regex + vocabulary<br/>field roles"]
+        B05["B · LLM ① semantic<br/>field roles"]
     end
 
-    B3 --> C1
-
+    P05 --> P1
     subgraph P1["Phase 1 · Modeling"]
-        C1["build_behavior_model()<br/>→ BehaviorModel<br/>('quantity ≥ 1', 'owner-only', ...)"]
+        direction LR
+        A1["A · template<br/>business rules"]
+        B1["B · LLM ② infers<br/>business rules"]
     end
 
-    C1 --> D1
-
-    subgraph P2["Phase 2 · Hypotheses (5 detectors)"]
-        D1["bola"] & D2["write_idor"] & D3["logic_param"] & D4["mass_assignment"] & D5["flow_logic"]
+    P1 --> P2
+    subgraph P2["Phase 2 · Hypotheses · 5 detectors<br/>bola · write_idor · logic_param · mass_assignment · flow_logic"]
+        direction LR
+        A2["A · fixed dictionary<br/>boundary values + fields"]
+        B2["B · LLM ③ proposes<br/>target-specific values"]
     end
 
-    D1 & D2 & D3 & D4 & D5 --> E1
-
-    subgraph P3["Phase 3 · Engine execute"]
-        E1["run_hypothesis()<br/>multi-identity requests<br/>+ LLM feedback loop (budget N)"]
+    P2 --> P3
+    subgraph P3["Phase 3 · Engine execute (multi-identity requests)"]
+        direction LR
+        A3["A · planned mutations only<br/>no feedback loop"]
+        B3["B · LLM ④ feedback loop<br/>steers next mutation (budget N)"]
     end
 
-    E1 --> F1
+    P3 --> P4["Phase 4 · Oracle flag → verify (deterministic)<br/>RE-RUN a real request → confirmed | false_positive<br/>IDENTICAL for A and B"]
+    P4 --> P5["Phase 5 · Report (deterministic)<br/>confirmed findings + evidence<br/>report.md / .json / .html"]
 
-    subgraph P4["Phase 4 · Oracle (flag → verify)"]
-        F1["oracle.flag()<br/>mark candidates from signals"] --> F2["oracle.verify()<br/>RE-RUN a real request →<br/>confirmed | false_positive"]
-    end
+    B05 -. "LLM fails or times out →<br/>falls back to A for that step" .-> A05
 
-    F2 --> G1["Phase 5 · Score<br/>confirmed_findings + report<br/>(.json / .md / .html)"]
-
+    style MA fill:#e8eaed,stroke:#5f6368
+    style MB fill:#fff3bf,stroke:#f08c00
     style P0 fill:#e8f0fe,stroke:#4285f4
     style P05 fill:#fef7e0,stroke:#f9ab00
     style P1 fill:#e6f4ea,stroke:#34a853
     style P2 fill:#fce8e6,stroke:#ea4335
     style P3 fill:#f3e8fd,stroke:#a142f4
     style P4 fill:#e6f4ea,stroke:#34a853
-    style G1 fill:#e8eaed,stroke:#5f6368
+    style P5 fill:#e8eaed,stroke:#5f6368
+    style A05 fill:#ffffff,stroke:#5f6368
+    style A1 fill:#ffffff,stroke:#5f6368
+    style A2 fill:#ffffff,stroke:#5f6368
+    style A3 fill:#ffffff,stroke:#5f6368
+    style B05 fill:#fff3bf,stroke:#f08c00
+    style B1 fill:#fff3bf,stroke:#f08c00
+    style B2 fill:#fff3bf,stroke:#f08c00
+    style B3 fill:#fff3bf,stroke:#f08c00
 ```
+
+**Two methods, one pipeline.** In every phase except 0, 4 and 5 there are two lanes:
+**A** (`--no-llm`, white) and **B** (`--llm`, yellow). A run uses only one method.
+Phases 0, 4 and 5 are plain code and identical in both, so a finding is always
+confirmed by a live request, never by model output. Method B is a superset of A:
+if an LLM call fails, that step falls back to its A heuristic and the run continues.
 
 The LLM is called at four optional, schema-validated points: canonicalize (0.5),
 modeling (1), hypothesis/payload proposal inside each detector (2), and the
@@ -293,8 +313,9 @@ Each vulnerability class has one detector (builds hypotheses) and one oracle (de
 | | `--no-llm` (baseline) | `--llm` |
 |---|---|---|
 | field labeling | heuristics | LLM ① + heuristics as fallback |
+| business rules | template rules | LLM ② infers rules from the inventory |
 | hypotheses | fixed dictionaries | LLM ③ adds target-specific hypotheses |
-| mutation loop | fixed list | LLM ④ adapts from responses |
+| mutation loop | none: planned mutations only | LLM ④ adapts the next mutation from responses |
 | verdicts | oracles | **same oracles** |
 | reproducibility | deterministic | `temperature: 0.1`, every prompt stored in `artifacts/llm/` |
 
