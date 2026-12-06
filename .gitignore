@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+.env
+local_targets/*/codes/
+local_targets/*/docker/.env

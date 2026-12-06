@@ -1,5 +1,5 @@
 # Target: liberu-ecommerce/ecommerce-laravel (elv-repos BELUGA datapoint).
-# Docker: web container "liberu_ecom_web" (port 9075), MySQL "db".
+# Docker: web container "liberu_ecom_web" (port 9076), MySQL "db".
 # Run:    ./.venv/bin/python run.py --target liberu-ecommerce-ecommerce-laravel --no-llm
 #
 # Laravel + Jetstream/Fortify, cookie session, CSRF-protected web routes.
@@ -29,7 +29,7 @@
 #         The write goes to /update/{id} (POST only) and is read back from
 #         /edit/{id} (GET), hence a separate read_path.
 name: "liberu-ecommerce-ecommerce-laravel"
-base_url: "http://localhost:9075"
+base_url: "http://localhost:9076"
 
 identities:
   attacker: { email: "fzattacker@example.com", password: "Passw0rd123!", user_id: 3 }

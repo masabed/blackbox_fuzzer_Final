@@ -1,0 +1,37 @@
+# Initial profile from the named merchant package; validate login and live flow before interpreting findings.
+name: mohsinenur-E-Commerce-Website-Using-PHP
+base_url: http://localhost:9051
+identities:
+  attacker:
+    email: test@example.com
+    password: password
+    user_id: 100
+hints:
+  auth:
+    login_path: /login.php
+    method: POST
+    body_template:
+      email: '{email}'
+      password: '{password}'
+      login: Log In
+    body_format: form
+    session: cookie
+  flows:
+    order:
+    - name: 3_order_product_A_qty2
+      method: POST
+      path: /orderform.php?poid=10
+      identity: attacker
+      form: true
+      body:
+        quantity: '2'
+        mobile: '01700000000'
+        address: Test Address Dhaka
+        order: Confirm Order
+      mutable_field: quantity
+    - name: 6_view_account
+      method: GET
+      path: /settings.php
+      identity: attacker
+      observe: true
+      totals: true

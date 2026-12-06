@@ -113,7 +113,7 @@ class IdentityManager:
         # One Session so the GET-for-CSRF and the POST share cookies (the
         # server ties the CSRF token to the session it sets on that GET).
         session = requests.Session()
-        headers: dict[str, str] = {}
+        headers: dict[str, str] = dict(self.auth_cfg.get("headers") or {})
         # CSRF-protected form logins (Laravel/Django/Rails) reject a blind POST
         # with 419/403. When the profile sets hints.auth.csrf, fetch the login
         # page first, lift the token, and resend it as a field (and/or header).
@@ -125,8 +125,9 @@ class IdentityManager:
             cfg = csrf_cfg if isinstance(csrf_cfg, dict) else {}
             token = self._fetch_csrf(session, cfg)
             if token:
-                if isinstance(body, dict):
-                    body = {**body, cfg.get("field", "_token"): token}
+                field_name = cfg.get("field", "_token")
+                if isinstance(body, dict) and field_name:
+                    body = {**body, field_name: token}
                 hname = cfg.get("header")
                 if hname:
                     headers[hname] = token
@@ -147,7 +148,12 @@ class IdentityManager:
         # the now-authenticated session so the token we replay on later writes
         # matches the cookie we keep.
         if csrf_header and isinstance(csrf_cfg, dict):
-            fresh = self._fetch_csrf(session, csrf_cfg)
+            cookie_name = csrf_cfg.get("cookie")
+            if cookie_name:
+                raw = session.cookies.get(cookie_name)
+                fresh = unquote(raw) if raw else None
+            else:
+                fresh = self._fetch_csrf(session, csrf_cfg)
             if fresh:
                 csrf_token = fresh
         # Cookie-session logins often answer with a redirect/HTML, not JSON.
@@ -168,6 +174,8 @@ class IdentityManager:
                          user_id=user_id, email=creds.get("email"),
                          cookies=cookies,
                          extra={"login_response": data})
+        if self.auth_cfg.get("headers"):
+            ident.extra["headers"] = dict(self.auth_cfg["headers"])
         if csrf_header and csrf_token:
             ident.extra["csrf_header"] = csrf_header
             ident.extra["csrf_token"] = csrf_token

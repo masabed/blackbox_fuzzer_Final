@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+from urllib.parse import parse_qs, urlsplit
 
 from ..identities import dotted_get
 from ..models import Finding, Hypothesis, Observation
@@ -94,6 +95,8 @@ class InvariantOracle:
         for o in obs:
             b = o.request.body
             if isinstance(b, dict) and dotted_get(b, field) == value:
+                match = o
+            elif str(value) in parse_qs(urlsplit(o.request.url).query).get(field, []):
                 match = o
         if match is not None:
             return match

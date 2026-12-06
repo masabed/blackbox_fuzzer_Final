@@ -1,0 +1,45 @@
+# Initial profile from the named merchant package; validate login and live flow before interpreting findings.
+name: funson86-funshop
+base_url: http://localhost:9059
+identities:
+  attacker:
+    email: test@example.com
+    password: password
+hints:
+  auth:
+    login_path: /site/login
+    method: POST
+    body_template:
+      LoginForm[username]: '{email}'
+      LoginForm[password]: '{password}'
+      LoginForm[rememberMe]: 0
+    body_format: form
+    session: cookie
+    csrf:
+      field: _csrf
+      input: _csrf
+      header: X-CSRF-Token
+  flows:
+    order:
+    - name: csrf_page
+      method: GET
+      path: /
+      identity: attacker
+      extract:
+        csrf: meta:csrf-token
+    - name: 2_add_product_A_to_cart
+      method: POST
+      path: /cart/ajax-add
+      identity: attacker
+      form: true
+      body:
+        _csrf: ${csrf}
+        productId: '2'
+        number: '1'
+      mutable_field: number
+    - name: 4_view_cart
+      method: GET
+      path: /cart
+      identity: attacker
+      observe: true
+      totals: true

@@ -1,0 +1,37 @@
+# Initial profile from the named merchant package; validate login and live flow before interpreting findings.
+name: mithunjmistry-ecommerce-React-Redux-Laravel
+base_url: http://localhost:9082
+identities:
+  attacker:
+    email: test@example.com
+    password: password
+hints:
+  auth:
+    login_path: /oauth/token
+    method: POST
+    body_template:
+      grant_type: password
+      client_id: '2'
+      client_secret: Q7lIuJAmiWf5ZjBqZsOUui0sI6R3Q1KpgTZN8Q9d
+      username: '{email}'
+      password: '{password}'
+      scope: '*'
+    body_format: json
+    session: bearer
+    token_path: access_token
+  flows:
+    order:
+    - name: 2_add_product_A_to_cart
+      method: POST
+      path: /api/addtocart
+      identity: attacker
+      body:
+        product_id: 1
+        quantity: 1
+      mutable_field: quantity
+    - name: 4_view_cart
+      method: GET
+      path: /api/getusercart
+      identity: attacker
+      observe: true
+      totals: true

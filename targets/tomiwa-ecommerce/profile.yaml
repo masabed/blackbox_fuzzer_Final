@@ -16,7 +16,7 @@
 #                                              'quantity'=>$_POST['quantity'], ...)
 # The cart/checkout then totals price*quantity straight from that trusted blob,
 # so a client-chosen price (0, negative) yields a zero/negative order total.
-# Seeded account: 123@gmail.com / password (bcrypt, upserted on container start).
+# Seeded account in the isolated Compose run: test@example.com / password.
 name: "tomiwa-ecommerce"
 base_url: "http://localhost:9097"
 
@@ -24,7 +24,7 @@ identities:
   # The single acting identity. Login only establishes one stable PHPSESSID so
   # the GET-for-CSRF, the add, and the totals read all share one server session
   # (the cart lives in that session).
-  attacker: { email: "123@gmail.com", password: "password" }
+  attacker: { email: "test@example.com", password: "password", user_id: 11 }
   # A second real account for bola/write_idor, registered through the app's
   # own /register flow (not seeded data) -- email is this app's actual
   # ownership key (order-details.php scopes by $_SESSION['email'], not a
@@ -32,7 +32,7 @@ identities:
   # non-null owner.user_id to run at all, so the `users.id` row this
   # registration produced is declared directly (login/whoami return no JSON
   # body on this app, so it can't be resolved at runtime).
-  victim: { email: "victim@test.local", password: "Victim123!", user_id: 11 }
+  victim: { email: "victim@test.local", password: "Victim123!", user_id: 12 }
 
 hints:
   auth:

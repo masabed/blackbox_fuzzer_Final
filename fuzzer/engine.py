@@ -19,7 +19,7 @@ import random
 import re
 import time
 from typing import Any, Optional
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit, urlunsplit, parse_qsl, urlencode
 
 import requests
 
@@ -53,6 +53,8 @@ class Engine:
         hdrs = dict(headers or {})
         cookies = None
         if identity:
+            for key, value in (identity.extra.get("headers") or {}).items():
+                hdrs.setdefault(key, value)
             hdrs.update(identity.auth_header())
             # Pass cookies per-request (overriding the shared jar for same-named
             # cookies) so attacker/victim sessions never cross-contaminate.
@@ -385,6 +387,9 @@ def _apply_step_mutation(plan: list[dict], mut: dict) -> None:
     step, field, value = mut.get("step"), mut.get("field"), mut.get("value")
     for action in plan:
         if action.get("name") == step:
+            if action.get("mutable_in") == "query":
+                _set_query_field(action, field, value)
+                return
             body = copy.deepcopy(action.get("body") or {})
             dotted_set(body, field, value)
             action["body"] = body
@@ -401,8 +406,20 @@ def _apply_field_mutation(plan: list[dict], field: str, value: Any) -> None:
     for action in plan:
         if action.get("mutable_field") == field or \
                 (flat and isinstance(action.get("body"), dict) and field in action["body"]):
+            if action.get("mutable_in") == "query":
+                _set_query_field(action, field, value)
+                continue
             action.setdefault("body", {})
             dotted_set(action["body"], field, value)
+
+
+def _set_query_field(action: dict, field: str, value: Any) -> None:
+    """Replace a declared mutable query parameter while retaining the route."""
+    parts = urlsplit(action["path"])
+    query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    query[field] = str(value)
+    action["path"] = urlunsplit((parts.scheme, parts.netloc, parts.path,
+                                  urlencode(query), parts.fragment))
 
 
 def _looks_successful(hyp: Hypothesis, observations: list[Observation]) -> bool:

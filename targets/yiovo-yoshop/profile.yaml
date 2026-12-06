@@ -1,0 +1,36 @@
+# Initial profile from the named merchant package; validate login and live flow before interpreting findings.
+name: yiovo-yoshop
+base_url: http://localhost:9066
+identities:
+  attacker:
+    username: admin
+    password: password
+hints:
+  auth:
+    login_path: /index.php?s=/store/passport/login
+    method: POST
+    body_template:
+      User[user_name]: '{username}'
+      User[password]: '{password}'
+    body_format: form
+    session: cookie
+    headers:
+      X-Requested-With: XMLHttpRequest
+  flows:
+    order:
+    - name: 2_add_product_A_to_cart
+      method: POST
+      path: /index.php?s=/api/cart/add&wxapp_id=10001&token=beluga_test_token
+      identity: attacker
+      form: true
+      body:
+        goods_id: '10001'
+        goods_num: '1'
+        goods_sku_id: '10001'
+      mutable_field: goods_num
+    - name: 4_view_cart
+      method: GET
+      path: /index.php?s=/api/cart/lists&wxapp_id=10001&token=beluga_test_token
+      identity: attacker
+      observe: true
+      totals: true

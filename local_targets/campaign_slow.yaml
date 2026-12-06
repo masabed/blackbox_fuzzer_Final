@@ -1,0 +1,13 @@
+engine:
+  loop_budget: 5
+  request_delay_ms: 50
+  timeout_s: 45
+recon:
+  probe:
+    enabled: true
+    max_requests: 40
+    max_depth: 3
+    allow_writes: false
+    max_writes: 10
+run:
+  seed: 1337
