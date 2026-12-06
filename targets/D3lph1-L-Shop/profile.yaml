@@ -1,0 +1,46 @@
+# Initial profile from the named merchant package; validate login and live flow before interpreting findings.
+name: D3lph1-L-Shop
+base_url: http://localhost:9074
+identities:
+  attacker:
+    username: user
+    password: password
+hints:
+  auth:
+    login_path: /spa/login
+    method: POST
+    body_template:
+      username: '{username}'
+      password: '{password}'
+    body_format: json
+    session: cookie
+    csrf:
+      get_path: /
+      header: X-CSRF-TOKEN
+      field: _token
+  flows:
+    order:
+    - name: add_product_a
+      method: PUT
+      path: /spa/cart
+      identity: attacker
+      body:
+        product: 1
+    - name: add_product_b
+      method: PUT
+      path: /spa/cart
+      identity: attacker
+      body:
+        product: 2
+    - name: purchase
+      method: POST
+      path: /spa/cart/1
+      identity: attacker
+      mutable_field: items.1
+      body:
+        items:
+          '1': 128
+          '2': 16
+        username: user
+      observe: true
+      totals: true

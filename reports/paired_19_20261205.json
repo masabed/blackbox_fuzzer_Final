@@ -1,0 +1,341 @@
+{
+  "campaign": "llm_19_targets",
+  "provider": "anthropic",
+  "model": "claude-opus-4-8",
+  "target_count": 19,
+  "baseline_confirmations": 57,
+  "llm_confirmations": 81,
+  "baseline_by_class": {
+    "flow_logic": 4,
+    "logic_param": 49,
+    "write_idor": 4
+  },
+  "llm_by_class": {
+    "flow_logic": 6,
+    "logic_param": 71,
+    "write_idor": 4
+  },
+  "targets_with_more": 16,
+  "targets_with_equal": 2,
+  "targets_with_fewer": 1,
+  "successful_llm_calls": 1041,
+  "targets": [
+    {
+      "merchant": "webreinvent/vaahstore",
+      "profile": "webreinvent-vaahstore",
+      "baseline_run_id": "20261203-205832",
+      "llm_run_id": "20261204-171751",
+      "baseline_confirmations": 4,
+      "llm_confirmations": 5,
+      "difference": 1,
+      "llm_calls": 49,
+      "baseline_by_class": {
+        "logic_param": 3,
+        "write_idor": 1
+      },
+      "llm_by_class": {
+        "logic_param": 4,
+        "write_idor": 1
+      }
+    },
+    {
+      "merchant": "PuneethReddyHC/online-shopping-system",
+      "profile": "PuneethReddyHC-online-shopping-system",
+      "baseline_run_id": "20261203-203032",
+      "llm_run_id": "20261204-172104",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 5,
+      "difference": 2,
+      "llm_calls": 50,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 5
+      }
+    },
+    {
+      "merchant": "hammadshahir/PHP-MySQL-ecommerce-website",
+      "profile": "hammadshahir-ecommerce",
+      "baseline_run_id": "20261203-202551",
+      "llm_run_id": "20261204-172412",
+      "baseline_confirmations": 4,
+      "llm_confirmations": 7,
+      "difference": 3,
+      "llm_calls": 43,
+      "baseline_by_class": {
+        "flow_logic": 1,
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "flow_logic": 2,
+        "logic_param": 5
+      }
+    },
+    {
+      "merchant": "mohsinenur/E-Commerce-Website-Using-PHP",
+      "profile": "mohsinenur-E-Commerce-Website-Using-PHP",
+      "baseline_run_id": "20261203-210659",
+      "llm_run_id": "20261204-172716",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 5,
+      "difference": 2,
+      "llm_calls": 47,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 5
+      }
+    },
+    {
+      "merchant": "nafiesl/grosir-obat",
+      "profile": "nafiesl-grosir-obat",
+      "baseline_run_id": "20261203-211253",
+      "llm_run_id": "20261204-173059",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 5,
+      "difference": 2,
+      "llm_calls": 69,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 5
+      }
+    },
+    {
+      "merchant": "funson86/funshop",
+      "profile": "funson86-funshop",
+      "baseline_run_id": "20261203-210415",
+      "llm_run_id": "20261204-170527",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 4,
+      "difference": 1,
+      "llm_calls": 101,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 4
+      }
+    },
+    {
+      "merchant": "Loydtafireyi/ZimCart-Laravel-Ecommerce",
+      "profile": "Loydtafireyi-ZimCart-Laravel-Ecommerce",
+      "baseline_run_id": "20261203-204941",
+      "llm_run_id": "20261204-204018",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 4,
+      "difference": 1,
+      "llm_calls": 65,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 4
+      }
+    },
+    {
+      "merchant": "yiovo/yoshop",
+      "profile": "yiovo-yoshop",
+      "baseline_run_id": "20261203-211518",
+      "llm_run_id": "20261204-181304",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 4,
+      "difference": 1,
+      "llm_calls": 41,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 4
+      }
+    },
+    {
+      "merchant": "thecodeholic/yii2-ecommerce-website",
+      "profile": "thecodeholic-yii2-ecommerce-website",
+      "baseline_run_id": "20261203-205643",
+      "llm_run_id": "20261204-181636",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 3,
+      "difference": 0,
+      "llm_calls": 75,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 3
+      }
+    },
+    {
+      "merchant": "webdevmatics/webmall",
+      "profile": "webdevmatics-webmall",
+      "baseline_run_id": "20261203-212653",
+      "llm_run_id": "20261204-182344",
+      "baseline_confirmations": 5,
+      "llm_confirmations": 6,
+      "difference": 1,
+      "llm_calls": 36,
+      "baseline_by_class": {
+        "flow_logic": 2,
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "flow_logic": 3,
+        "logic_param": 3
+      }
+    },
+    {
+      "merchant": "D3lph1/L-Shop",
+      "profile": "D3lph1-L-Shop",
+      "baseline_run_id": "20261203-213500",
+      "llm_run_id": "20261204-204108",
+      "baseline_confirmations": 1,
+      "llm_confirmations": 1,
+      "difference": 0,
+      "llm_calls": 54,
+      "baseline_by_class": {
+        "logic_param": 1
+      },
+      "llm_by_class": {
+        "logic_param": 1
+      }
+    },
+    {
+      "merchant": "liberu-ecommerce/ecommerce-laravel",
+      "profile": "liberu-ecommerce-ecommerce-laravel",
+      "baseline_run_id": "20261203-195327",
+      "llm_run_id": "20261204-205636",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 5,
+      "difference": 2,
+      "llm_calls": 49,
+      "baseline_by_class": {
+        "logic_param": 2,
+        "write_idor": 1
+      },
+      "llm_by_class": {
+        "logic_param": 4,
+        "write_idor": 1
+      }
+    },
+    {
+      "merchant": "GiantVlad/laravel_shop_cart",
+      "profile": "GiantVlad-laravel_shop_cart",
+      "baseline_run_id": "20261203-214226",
+      "llm_run_id": "20261204-190625",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 4,
+      "difference": 1,
+      "llm_calls": 48,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 4
+      }
+    },
+    {
+      "merchant": "mithunjmistry/ecommerce-React-Redux-Laravel",
+      "profile": "mithunjmistry-ecommerce-React-Redux-Laravel",
+      "baseline_run_id": "20261203-213522",
+      "llm_run_id": "20261204-191318",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 5,
+      "difference": 2,
+      "llm_calls": 47,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 5
+      }
+    },
+    {
+      "merchant": "Shuyun123/AppShopService",
+      "profile": "Shuyun123-AppShopService",
+      "baseline_run_id": "20261203-202833",
+      "llm_run_id": "20261204-191836",
+      "baseline_confirmations": 1,
+      "llm_confirmations": 2,
+      "difference": 1,
+      "llm_calls": 44,
+      "baseline_by_class": {
+        "write_idor": 1
+      },
+      "llm_by_class": {
+        "logic_param": 1,
+        "write_idor": 1
+      }
+    },
+    {
+      "merchant": "samnabi/shopkit",
+      "profile": "samnabi-shopkit",
+      "baseline_run_id": "20261203-204823",
+      "llm_run_id": "20261204-192029",
+      "baseline_confirmations": 3,
+      "llm_confirmations": 5,
+      "difference": 2,
+      "llm_calls": 50,
+      "baseline_by_class": {
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "logic_param": 5
+      }
+    },
+    {
+      "merchant": "Tomiwa-Ot/e-commerce",
+      "profile": "tomiwa-ecommerce",
+      "baseline_run_id": "20261203-203914",
+      "llm_run_id": "20261204-210137",
+      "baseline_confirmations": 4,
+      "llm_confirmations": 6,
+      "difference": 2,
+      "llm_calls": 47,
+      "baseline_by_class": {
+        "flow_logic": 1,
+        "logic_param": 3
+      },
+      "llm_by_class": {
+        "flow_logic": 1,
+        "logic_param": 5
+      }
+    },
+    {
+      "merchant": "fordiquez/laravel-store",
+      "profile": "fordiquez-laravel-store",
+      "baseline_run_id": "20261203-225423",
+      "llm_run_id": "20261204-195232",
+      "baseline_confirmations": 1,
+      "llm_confirmations": 2,
+      "difference": 1,
+      "llm_calls": 56,
+      "baseline_by_class": {
+        "logic_param": 1
+      },
+      "llm_by_class": {
+        "logic_param": 2
+      }
+    },
+    {
+      "merchant": "tanhongit/new-mvc-shop",
+      "profile": "tanhongit-new-mvc-shop",
+      "baseline_run_id": "20261203-210320",
+      "llm_run_id": "20261205-204321",
+      "baseline_confirmations": 4,
+      "llm_confirmations": 3,
+      "difference": -1,
+      "llm_calls": 70,
+      "baseline_by_class": {
+        "logic_param": 3,
+        "write_idor": 1
+      },
+      "llm_by_class": {
+        "logic_param": 2,
+        "write_idor": 1
+      }
+    }
+  ]
+}

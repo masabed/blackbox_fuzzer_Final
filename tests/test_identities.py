@@ -18,6 +18,9 @@ class _Cookies:
     def get_dict(self):
         return dict(self._d)
 
+    def get(self, key):
+        return self._d.get(key)
+
 
 class _Resp:
     def __init__(self, status, body, cookies=None, json_ok=True):
@@ -117,3 +120,26 @@ def test_cookie_session_login(monkeypatch):
     assert ident.is_authed()
     # The login request was form-encoded, not JSON.
     assert fake.calls[0]["data"] is not None and fake.calls[0]["json"] is None
+
+
+def test_cookie_csrf_header_without_form_field(monkeypatch):
+    def handler(url, json, data):
+        assert data == {"email": "a@t.local", "password": "pw"}
+        return _Resp(200, None, cookies={"XSRF-TOKEN": "encrypted-token",
+                                          "session": "COOKIEVAL"}, json_ok=False)
+
+    fake = _FakeRequests(handler)
+    monkeypatch.setattr(id_mod, "requests", fake)
+    auth = {
+        "login_path": "/login",
+        "body_template": {"email": "{email}", "password": "{password}"},
+        "body_format": "form",
+        "session": "cookie",
+        "csrf": {"cookie": "XSRF-TOKEN", "header": "X-XSRF-TOKEN",
+                 "field": None},
+    }
+    mgr = IdentityManager(_profile(auth))
+    monkeypatch.setattr(mgr, "_fetch_csrf", lambda session, cfg: "encrypted-token")
+    ident = mgr.login("attacker", {"email": "a@t.local", "password": "pw"})
+    assert fake.calls[0]["headers"]["X-XSRF-TOKEN"] == "encrypted-token"
+    assert ident.extra["csrf_token"] == "encrypted-token"

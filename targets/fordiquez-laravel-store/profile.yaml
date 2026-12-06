@@ -1,0 +1,40 @@
+# Initial profile from the named merchant package; validate login and live flow before interpreting findings.
+name: fordiquez-laravel-store
+base_url: http://localhost:9099
+identities:
+  attacker:
+    email: test@example.com
+    password: password
+hints:
+  auth:
+    login_path: /login
+    method: POST
+    body_template:
+      email: '{email}'
+      password: '{password}'
+    body_format: form
+    session: cookie
+    csrf:
+      cookie: XSRF-TOKEN
+      header: X-XSRF-TOKEN
+      field: null
+  flows:
+    order:
+    - name: reset_cart
+      method: DELETE
+      path: /cart/delete/test-product-a
+      identity: attacker
+    - name: 2_add_product_A_to_cart
+      method: POST
+      path: /cart/store/test-product-a
+      identity: attacker
+      form: true
+      body:
+        quantity: '1'
+      mutable_field: quantity
+    - name: 4_view_cart
+      method: GET
+      path: /checkout
+      identity: attacker
+      observe: true
+      totals: true

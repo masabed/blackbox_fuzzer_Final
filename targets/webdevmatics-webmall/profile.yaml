@@ -1,0 +1,35 @@
+# Initial profile from the named merchant package; validate login and add a live flow before interpreting zero findings.
+name: webdevmatics-webmall
+base_url: http://localhost:9068
+identities:
+  attacker:
+    email: test@example.com
+    password: password
+hints:
+  auth:
+    login_path: /login
+    method: POST
+    body_template:
+      email: '{email}'
+      password: '{password}'
+    body_format: form
+    session: cookie
+    csrf: {}
+  flows:
+    order:
+    - name: add_product
+      method: GET
+      path: /add-to-cart/1
+      identity: attacker
+    - name: update_quantity
+      method: GET
+      path: /cart/update/1?quantity=1
+      identity: attacker
+      mutable_field: quantity
+      mutable_in: query
+    - name: view_cart
+      method: GET
+      path: /cart
+      identity: attacker
+      observe: true
+      totals: true

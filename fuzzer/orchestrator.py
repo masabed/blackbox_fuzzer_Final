@@ -131,7 +131,9 @@ def run_once(target: str, *, llm_enabled: bool, config: dict,
 
     # identities — logged in before recon so the active probe can exercise the
     # target as a real principal (Phase 0 discovery from a minimal profile).
-    ids = IdentityManager(profile, logger=logger)
+    ids = IdentityManager(profile,
+                          timeout_s=int(config.get("engine", {}).get("timeout_s", 15)),
+                          logger=logger)
     ids.login_all()
     if not ids.identities:
         logger.warning("no identities logged in; findings will be limited")

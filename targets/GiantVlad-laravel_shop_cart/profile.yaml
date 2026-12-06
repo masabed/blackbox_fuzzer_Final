@@ -1,0 +1,35 @@
+# Initial profile from the named merchant package; validate login and live flow before interpreting findings.
+name: GiantVlad-laravel_shop_cart
+base_url: http://localhost:9079
+identities:
+  attacker:
+    email: test@example.com
+    password: password
+hints:
+  auth:
+    login_path: /login
+    method: POST
+    body_template:
+      email: '{email}'
+      password: '{password}'
+    body_format: form
+    session: cookie
+    csrf:
+      cookie: XSRF-TOKEN
+      header: X-XSRF-TOKEN
+  flows:
+    order:
+    - name: 2_add_product_A_to_cart
+      method: POST
+      path: /cart/add-to-cart
+      identity: attacker
+      body:
+        productId: 1
+        productQty: 1
+      mutable_field: productQty
+    - name: 4_view_cart
+      method: GET
+      path: /cart
+      identity: attacker
+      observe: true
+      totals: true

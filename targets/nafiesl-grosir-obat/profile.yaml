@@ -1,0 +1,53 @@
+# Local profile; draft key and CSRF tokens are harvested from live app responses.
+name: nafiesl-grosir-obat
+base_url: http://localhost:9055
+identities:
+  attacker:
+    username: admin
+    password: secret
+hints:
+  auth:
+    login_path: /login
+    method: POST
+    body_template:
+      username: '{username}'
+      password: '{password}'
+    body_format: form
+    session: cookie
+    csrf:
+      cookie: XSRF-TOKEN
+      header: X-XSRF-TOKEN
+  flows:
+    order:
+    - name: dashboard
+      method: GET
+      path: /
+      identity: attacker
+      extract:
+        csrf: meta:csrf-token
+    - name: create_draft
+      method: POST
+      path: /cart/add-draft
+      identity: attacker
+      form: true
+      body:
+        create-cash-draft: '1'
+        _token: ${csrf}
+      extract:
+        draft_key: regex:href="[^"]*/drafts/([A-Za-z0-9]+)
+        csrf2: meta:csrf-token
+    - name: add_item
+      method: POST
+      path: /cart/add-draft-item/${draft_key}/1
+      identity: attacker
+      form: true
+      body:
+        qty: 1
+        _token: ${csrf2}
+      mutable_field: qty
+    - name: view_draft
+      method: GET
+      path: /drafts/${draft_key}
+      identity: attacker
+      observe: true
+      totals: true
